@@ -11,5 +11,6 @@
   "total": "NSGo 合計  %.1f KiB",
   "category": "介面",
   "description": "插件控制中心與記憶體用量",
-  "apply": "語言偏好已儲存。請用 /reload 套用。"
+  "apply": "語言偏好已儲存。請用 /reload 套用。",
+  "listTitle": "整合中心"
 }

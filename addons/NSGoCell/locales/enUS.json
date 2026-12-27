@@ -26,5 +26,6 @@
   "waiting": "Waiting",
   "notReady": "Not ready",
   "offline": "Offline",
-  "dead": "Dead"
+  "dead": "Dead",
+  "listTitle": "Cell Raid Frames"
 }

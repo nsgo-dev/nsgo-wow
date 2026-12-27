@@ -1,4 +1,5 @@
 {
   "category": "介面",
-  "description": "可拖曳的幀率、延遲與時間列"
+  "description": "可拖曳的幀率、延遲與時間列",
+  "listTitle": "效能列"
 }

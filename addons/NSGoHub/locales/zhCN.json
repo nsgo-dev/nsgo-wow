@@ -11,5 +11,6 @@
   "total": "NSGo 合计  %.1f KiB",
   "category": "界面",
   "description": "插件控制中心与内存统计",
-  "apply": "语言偏好已保存。请用 /reload 生效。"
+  "apply": "语言偏好已保存。请用 /reload 生效。",
+  "listTitle": "整合中心"
 }

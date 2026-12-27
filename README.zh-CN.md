@@ -19,7 +19,7 @@
 | NSGoWoW-daily.zip | Hub、Bags、Gear、Map、Pulse |
 | NSGoCell.zip 等单包 | 指定插件及其依赖 |
 
-按角色启停插件用游戏自带的插件列表。Hub 可单独禁用。安装整包后输入 `/nswow` 打开控制中心。
+完全退出并重新启动游戏，在系统插件列表中展开 **NSGo 整合包**。保持 **[NSGo] 基础库**（NSGoRuntime）启用，下面的功能插件可按角色单独勾选。关闭整合中心（Hub）不会停用其他功能。标有“选项”的组件依赖对应主插件，使用时才会加载。进入游戏后输入 `/nswow` 打开控制中心。
 
 | 插件 | 命令 | 功能 |
 | --- | --- | --- |
@@ -67,6 +67,8 @@ make addon ID=NSGoHello
 | addons/NSGoHello/addon.json | 标题、分类、描述、版本、无斜线命令名、可选的 requires 依赖数组和 action 默认参数 |
 | addons/NSGoHello/main.go | 通过 packages/api 注册事件和命令，编译为 VM 指令 |
 | addons/NSGoHello/view/main.go | 使用 packages/native 的 Go 接口实现控件、游戏 API 调用和事件适配 |
+
+在 addon.json 的 `icon` 字段填写游戏内置图标名（如 `INV_Misc_Bag_08`），在各语言文件中用 `listTitle` 定义系统插件列表中的显示名。打包工具自动设置整包分类和分组。
 
 可选的 `locales/enUS.json` 定义英文词条。`zhCN.json` 和 `zhTW.json` 提供翻译，分类和说明的英文原文取自 addon.json。界面用 `L("key")`，VM 通知用 `api.Notify("key")`。缺少翻译时回退到英文。
 

@@ -3,5 +3,6 @@
   "none": "NSGo Gear  没有可检测耐久的装备",
   "minimum": "NSGo Gear  最低耐久 %d%%",
   "category": "日常",
-  "description": "查看最低耐久，低于 20% 时提醒"
+  "description": "查看最低耐久，低于 20% 时提醒",
+  "listTitle": "装备耐久"
 }

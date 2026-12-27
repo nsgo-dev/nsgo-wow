@@ -17,7 +17,7 @@ Build a ZIP or download the NSGoWoW artifact from a successful [Actions run](htt
 
 Exit the game. Extract the folders in the selected ZIP directly into `_retail_/Interface/AddOns/`. Keep the shared `NSGoRuntime` folder and any `_Options` folders. Single add-ons from the same build can share this directory. Back up older versions before replacing them. The current target is Interface 120107.
 
-Start the game and use the in-game AddOns list to enable or disable individual modules. Keep NSGoRuntime enabled. The other modules work without Hub.
+Open the game’s AddOns list and expand **NSGo Suite**. Keep **[NSGo] Core Library** (NSGoRuntime) enabled. The indented rows are individually selectable. Disabling Control Center (Hub) does not disable the other tools. Options components depend on their respective add-ons and load on demand. Restart the game after updating manifests to refresh the list.
 
 ## Languages
 
@@ -83,6 +83,8 @@ The full suite discovers new add-ons automatically. Edit the profiles in suite.j
 | options/main.go | Optional on-demand component loaded by the parent |
 | locales/enUS.json | Optional English message keys |
 | locales/zhCN.json and locales/zhTW.json | Translated messages, category and description |
+
+For the native AddOns list, set `icon` in addon.json to a built-in icon name such as `INV_Misc_Bag_08` and translate `listTitle` in each locale. The packager supplies the shared category and group.
 
 Use `L("key")` in views and `api.Notify("key")` for VM notifications. Preserve format placeholders in translations. Missing keys fall back to English. Each add-on constructs only the selected dictionary and shares it with its options component.
 

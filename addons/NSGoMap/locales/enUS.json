@@ -3,5 +3,6 @@
   "last": "NSGo Map  Saved location  ",
   "usage": "Use /nsmap save to save your location.",
   "saved": "Saved  ",
-  "unavailable": "NSGo Map  Coordinates are unavailable here."
+  "unavailable": "NSGo Map  Coordinates are unavailable here.",
+  "listTitle": "Map Coordinates"
 }

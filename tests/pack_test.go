@@ -56,6 +56,7 @@ func TestDistributions(t *testing.T) {
 				}
 			} else if strings.HasSuffix(path, ".toc") {
 				dir := filepath.Dir(path)
+				checkListing(t, dir, data, f)
 				if dir != pack.Runtime && !strings.HasSuffix(dir, "_Options") && !slices.Contains(selected, dir) {
 					t.Fatal("unselected plugin", dir)
 				}
@@ -140,5 +141,48 @@ func TestNoScriptSources(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+}
+
+// Check the game's own AddOns list independently of the Hub registry.
+func checkListing(t *testing.T, id string, toc []byte, files pack.Files) {
+	t.Helper()
+	fields := map[string]string{}
+	for line := range strings.SplitSeq(string(toc), "\n") {
+		if field, ok := strings.CutPrefix(line, "## "); ok {
+			key, value, ok := strings.Cut(field, ": ")
+			if !ok || fields[key] != "" {
+				t.Fatalf("%s: malformed or duplicate directive %q", id, line)
+			}
+			fields[key] = value
+		}
+	}
+	for key, want := range map[string]string{"Category": "NSGo Suite", "Category-zhCN": "NSGo 整合包", "Category-zhTW": "NSGo 整合包", "Group": pack.Runtime} {
+		if fields[key] != want {
+			t.Errorf("%s: %s = %q, want %q", id, key, fields[key], want)
+		}
+	}
+	if !strings.HasPrefix(fields["IconTexture"], `Interface\Icons\`) {
+		t.Errorf("%s: no built-in icon", id)
+	}
+	for _, suffix := range []string{"", "-zhCN", "-zhTW"} {
+		if !strings.HasPrefix(fields["Title"+suffix], "[NSGo] ") || fields["Notes"+suffix] == "" {
+			t.Errorf("%s: missing title or notes for %q", id, suffix)
+		}
+	}
+	deps := fields["Dependencies"]
+	if id == pack.Runtime {
+		if deps != "" {
+			t.Errorf("shared runtime depends on %q", deps)
+		}
+		return
+	}
+	if parent, ok := strings.CutSuffix(id, "_Options"); ok && deps != parent {
+		t.Errorf("%s: options must depend on %s", id, parent)
+	}
+	for _, dep := range strings.Split(deps, ", ") {
+		if dep == id || files[dep+"/"+dep+".toc"] == nil {
+			t.Errorf("%s: invalid dependency %s", id, dep)
+		}
 	}
 }

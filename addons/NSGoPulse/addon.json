@@ -4,5 +4,6 @@
   "command": "nspulse",
   "version": "0.1.0",
   "description": "Draggable frame rate, latency and clock display",
-  "action": ""
+  "action": "",
+  "icon": "INV_Misc_PocketWatch_01"
 }

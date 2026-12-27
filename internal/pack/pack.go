@@ -24,6 +24,7 @@ const apiPath = "github.com/nsgo-dev/nsgo-wow/packages/api"
 
 type Addon struct {
 	ID          string   `json:"-"`
+	Icon        string   `json:"icon,omitempty"`
 	Title       string   `json:"title"`
 	Category    string   `json:"category"`
 	Description string   `json:"description"`
@@ -44,6 +45,7 @@ type Suite struct {
 	IDs       []string            `json:"-"`
 }
 
+var validIcon = regexp.MustCompile(`^[A-Za-z0-9_]{1,100}$`)
 var validID = regexp.MustCompile(`^NSGo[A-Z][A-Za-z0-9]{0,38}$`)
 var validCommand = regexp.MustCompile(`^ns[a-z0-9]{1,20}$`)
 var validVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+$`)
@@ -90,7 +92,7 @@ func Open(root string) (*Suite, error) {
 		if err := read(filepath.Join(root, "addons", id, "addon.json"), &a); err != nil {
 			return nil, err
 		}
-		if !validVersion.MatchString(a.Version) || !validCommand.MatchString(a.Command) || a.Title == "" || a.Description == "" || a.Category == "" || strings.ContainsAny(a.Title+a.Description+a.Category, "\r\n\x00") {
+		if (a.Icon != "" && !validIcon.MatchString(a.Icon)) || !validVersion.MatchString(a.Version) || !validCommand.MatchString(a.Command) || a.Title == "" || a.Description == "" || a.Category == "" || strings.ContainsAny(a.Title+a.Description+a.Category, "\r\n\x00") {
 			return nil, fmt.Errorf("%s: invalid metadata", id)
 		}
 		if other := taken[strings.ToLower(id)]; other != "" {
@@ -180,9 +182,6 @@ func (s *Suite) Builder() (*Builder, error) {
 	}
 	return &Builder{s, map[string]Files{}, string(api), runtime, compiler}, nil
 }
-func (b *Builder) toc(f Files, id, title, version, extra string, scripts ...string) {
-	f[id+"/"+id+".toc"] = []byte(fmt.Sprintf("## Interface: %d\n## Title: %s\n## Version: %s\n%s%s\n", b.Interface, title, version, extra, strings.Join(scripts, "\n")))
-}
 func (b *Builder) build(id string, ids []string) (Files, error) {
 	a := b.Addons[id]
 	if f := b.cache[id]; f != nil && !a.Catalog {
@@ -222,7 +221,7 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	if err != nil {
 		return nil, err
 	}
-	locales, notes, err := loadLocales(dir, a)
+	locales, listing, err := loadLocales(dir, a)
 	if err != nil {
 		return nil, err
 	}
@@ -237,14 +236,14 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	f[id+"/View.lua"] = view
 	f[id+"/Program.lua"] = entry
 	deps := append([]string{Runtime}, a.Requires...)
-	b.toc(f, id, a.Title, a.Version, fmt.Sprintf("## Notes: %s\n%s## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", a.Description, notes, strings.Join(deps, ", "), id), "View.lua", "Program.lua")
+	b.toc(f, id, a.Version, a.Icon, listing, fmt.Sprintf("## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", strings.Join(deps, ", "), id), "View.lua", "Program.lua")
 	if _, err = os.Stat(filepath.Join(dir, "options")); err == nil {
 		opt := id + "_Options"
 		data, err := b.compiler.Compile(filepath.Join(dir, "options"), lower.Inputs{Config: cfg, Locales: locales, Parent: id})
 		if err != nil {
 			return nil, err
 		}
-		b.toc(f, opt, a.Title+" - Options", a.Version, "## Title-zhCN: "+a.Title+" - 选项\n## Title-zhTW: "+a.Title+" - 選項\n## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
+		b.toc(f, opt, a.Version, a.Icon, listing, "## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
 		f[opt+"/Options.lua"] = data
 	} else if !os.IsNotExist(err) {
 		return nil, err
@@ -260,7 +259,7 @@ func (b *Builder) Files(ids []string) (Files, error) {
 		return nil, err
 	}
 	f := Files{Runtime + "/Runtime.lua": b.runtime}
-	b.toc(f, Runtime, "NSGo Runtime", b.Version, "## SavedVariables: NSGoRuntimeDB\n", "Runtime.lua")
+	b.toc(f, Runtime, b.Version, "INV_Misc_Book_09", runtimeListing, "## SavedVariables: NSGoRuntimeDB\n", "Runtime.lua")
 	for _, id := range selected {
 		tree, err := b.build(id, selected)
 		if err != nil {

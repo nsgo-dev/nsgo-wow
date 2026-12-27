@@ -5,5 +5,6 @@
   "version": "0.1.0",
   "description": "Add-on controls and memory usage",
   "action": "",
-  "catalog": true
+  "catalog": true,
+  "icon": "INV_Misc_Gear_01"
 }

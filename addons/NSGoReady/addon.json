@@ -4,5 +4,6 @@
   "command": "nsready",
   "version": "0.1.0",
   "description": "Group roles and ready checks",
-  "action": ""
+  "action": "",
+  "icon": "Ability_Warrior_RallyingCry"
 }

@@ -6,5 +6,6 @@
   "summary": "NSGo Ready  就緒 %d    未就緒 %d    未回應 %d",
   "roles": "NSGo Ready  %d 人    坦 %d    治療 %d    輸出 %d    就緒 %d    等待 %d",
   "category": "團隊",
-  "description": "檢查隊伍職責與就緒狀態"
+  "description": "檢查隊伍職責與就緒狀態",
+  "listTitle": "就緒確認"
 }

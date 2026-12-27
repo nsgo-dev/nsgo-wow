@@ -4,5 +4,6 @@
   "command": "nsbags",
   "version": "0.1.0",
   "description": "Bag and reagent bag space alerts",
-  "action": ""
+  "action": "",
+  "icon": "INV_Misc_Bag_08"
 }

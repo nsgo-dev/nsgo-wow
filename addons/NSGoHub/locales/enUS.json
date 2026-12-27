@@ -9,5 +9,6 @@
   "noPanel": "Could not open the panel. Try /nswow list.",
   "noMemory": "Memory usage is unavailable.",
   "total": "NSGo total  %.1f KiB",
-  "apply": "Language preference saved. Use /reload to apply."
+  "apply": "Language preference saved. Use /reload to apply.",
+  "listTitle": "Control Center"
 }

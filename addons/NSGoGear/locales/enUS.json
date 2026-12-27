@@ -1,5 +1,6 @@
 {
   "gearLow": "|cffffb459NSGo|r  An equipped item is below 20% durability",
   "none": "NSGo Gear  No equipped items with durability",
-  "minimum": "NSGo Gear  Lowest durability %d%%"
+  "minimum": "NSGo Gear  Lowest durability %d%%",
+  "listTitle": "Durability"
 }

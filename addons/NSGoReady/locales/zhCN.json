@@ -6,5 +6,6 @@
   "summary": "NSGo Ready  就位 %d    未就位 %d    未回应 %d",
   "roles": "NSGo Ready  %d 人    坦 %d    治疗 %d    输出 %d    就位 %d    等待 %d",
   "category": "团队",
-  "description": "检查队伍职责与就位情况"
+  "description": "检查队伍职责与就位情况",
+  "listTitle": "就位确认"
 }

@@ -4,5 +4,6 @@
   "command": "nsgear",
   "version": "0.1.0",
   "description": "Lowest durability and alerts below 20%",
-  "action": ""
+  "action": "",
+  "icon": "INV_Hammer_20"
 }
