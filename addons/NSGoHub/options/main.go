@@ -131,13 +131,23 @@ func selectItem(id string) {
 	remember(id)
 	draw()
 }
+func matchesTerms(terms V, filter string) bool {
+	for filter != "" {
+		word := Call("string.match", filter, "^%S+")
+		if !word.Has() || !Call("string.find", terms, word, 1, true).Has() {
+			return false
+		}
+		filter = Text(Call("string.gsub", filter, "^%S+%s*", ""))
+	}
+	return true
+}
 func draw() {
 	filter := Text(Call("string.match", query, "^%s*(.-)%s*$"))
 	total := 0
 	i := 1
 	for items.Get(i).Has() {
 		item := items.Get(i)
-		if (group == "" || Text(item.Get("section")) == group) && (filter == "" || Call("string.find", item.Get("terms"), filter, 1, true).Has()) {
+		if (group == "" || Text(item.Get("section")) == group) && matchesTerms(item.Get("terms"), filter) {
 			total++
 			matches.Set(total, item)
 			if locate && Text(item.Get("id")) == selected {

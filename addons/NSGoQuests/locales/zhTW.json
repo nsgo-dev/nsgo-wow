@@ -9,5 +9,11 @@
   "empty": "暫無資料",
   "listTitle": "任務日誌",
   "description": "點選切換任務追蹤，在導航頁點選任務設定路線",
-  "category": "地圖"
+  "category": "地圖",
+  "option1": "全部任務",
+  "option2": "進行中",
+  "option3": "目標明細",
+  "results": "共 %d 列",
+  "finished": "已完成",
+  "incomplete": "進行中"
 }

@@ -2,7 +2,7 @@
   "title": "NSGo Orders",
   "category": "Daily",
   "command": "nsorders",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "See loaded crafting orders, tips and time remaining. No automatic claims.",
   "icon": "Trade_BlackSmithing",
   "modes": [

@@ -5,5 +5,11 @@
   "empty": "目前地圖沒有符合的任務",
   "listTitle": "世界任務",
   "description": "目前區域世界任務、剩餘時間與點選導航",
-  "category": "地圖"
+  "category": "地圖",
+  "option1": "點選導航",
+  "option2": "切換追蹤",
+  "option3": "到期排序",
+  "results": "共 %d 列",
+  "watchLabel": "追蹤",
+  "unwatchLabel": "取消追蹤"
 }

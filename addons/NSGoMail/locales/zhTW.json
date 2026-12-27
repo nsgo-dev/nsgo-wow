@@ -8,5 +8,11 @@
   "money": "附加金幣",
   "listTitle": "郵件管理",
   "description": "檢視即將到期郵件、附件與付款取件金額",
-  "category": "日常"
+  "category": "日常",
+  "option1": "所有郵件",
+  "option2": "有金幣",
+  "option3": "未讀",
+  "results": "共 %d 列",
+  "unread": "未讀",
+  "attachments": "附件數"
 }

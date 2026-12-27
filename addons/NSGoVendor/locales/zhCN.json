@@ -4,9 +4,15 @@
   "empty": "请先打开商人窗口",
   "repair": "个人修理",
   "sell": "出售灰色物品",
-  "confirm": "再次点击确认",
   "total": "预计售价",
   "listTitle": "商人助手",
   "description": "查看灰色物品和修理费，在商人处点击操作并确认",
-  "category": "日常"
+  "category": "日常",
+  "value": "高价物品",
+  "damaged": "待修装备",
+  "item": "装备部位 %d",
+  "expired": "确认已过期",
+  "again": "5 秒内再次确认",
+  "stack": "灰色物品组数",
+  "allGood": "没有受损装备"
 }

@@ -10,5 +10,12 @@
   "empty": "暂无数据",
   "listTitle": "战斗状态",
   "description": "战斗计时、屏幕提示与近期战斗时长",
-  "category": "战斗"
+  "category": "战斗",
+  "option1": "最近 20 场",
+  "option2": "最近 5 场",
+  "option3": "最近 10 场",
+  "results": "共 %d 行",
+  "mean": "平均时长",
+  "best": "最长战斗",
+  "sum": "累计战斗时间"
 }

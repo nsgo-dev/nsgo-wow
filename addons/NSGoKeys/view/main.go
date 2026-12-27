@@ -9,9 +9,38 @@ func render(b V, mode string) {
 		return
 	}
 	row := b.Get("row")
-	if mode == "week" {
+	if mode == "week" || mode == "best" {
 		runs := Call("C_MythicPlus.GetRunHistory", false, false)
 		i := 1
+		if !runs.Has() {
+			return
+		}
+		if mode == "best" {
+			winners := Table()
+			maps := Table()
+			for runs.Get(i).Has() {
+				candidate := runs.Get(i)
+				id := candidate.Get("mapChallengeModeID")
+				if candidate.Get("completed") != Wrap(false) {
+					old := winners.Get(id)
+					if !old.Has() {
+						Call("table.insert", maps, id)
+					}
+					if !old.Has() || Number(candidate.Get("level")) > Number(old.Get("level")) || candidate.Get("level") == old.Get("level") && Number(candidate.Get("durationSec")) < Number(old.Get("durationSec")) {
+						winners.Set(id, candidate)
+					}
+				}
+				i++
+			}
+			runs = Table()
+			i = 1
+			for maps.Get(i).Has() {
+				runs.Set(i, winners.Get(maps.Get(i)))
+				i++
+			}
+			Call("table.sort", runs, func(a, b V) bool { return Number(a.Get("level")) > Number(b.Get("level")) })
+			i = 1
+		}
 		for runs.Get(i).Has() {
 			run := runs.Get(i)
 			row.Invoke(Call("C_ChallengeMode.GetMapUIInfo", run.Get("mapChallengeModeID")), Cat("+", run.Get("level"), "  ", suite.Get("time").Invoke(run.Get("durationSec"))))
@@ -35,10 +64,14 @@ func render(b V, mode string) {
 	if limit.Has() {
 		row.Invoke(L("limit"), suite.Get("time").Invoke(limit))
 	}
+	var left V
 	if World.Get("GetWorldElapsedTime").Has() {
 		elapsed := Nth(2, Call("GetWorldElapsedTime", 1))
 		if elapsed.Has() {
 			row.Invoke(L("elapsed"), suite.Get("time").Invoke(elapsed))
+			if limit.Has() {
+				left = Wrap(Number(limit) - Number(elapsed))
+			}
 		}
 	}
 	deaths := Call("C_ChallengeMode.GetDeathCount")
@@ -48,9 +81,16 @@ func render(b V, mode string) {
 	}
 	affixes := Nth(2, Call("C_ChallengeMode.GetActiveKeystoneInfo"))
 	i := 1
-	for affixes.Get(i).Has() {
+	for affixes.Has() && affixes.Get(i).Has() {
 		row.Invoke(Call("C_ChallengeMode.GetAffixInfo", affixes.Get(i)), "")
 		i++
+	}
+	if left.Has() {
+		title := L("remain")
+		if Number(left) < 0 {
+			title = L("over")
+		}
+		row.Invoke(title, suite.Get("time").Invoke(left))
 	}
 }
 func main() {

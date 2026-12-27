@@ -12,9 +12,25 @@ func render(b V, mode string) {
 			return
 		}
 		i := Number(db.Get("count"))
+		total := 0.0
+		longest := 0.0
+		count := 0.0
+		durations := db.Get("durations")
 		for i >= 1 && db.Get(i).Has() {
 			b.Get("row").Invoke(Format(L("attempt"), i), db.Get(i))
+			if durations.Has() && durations.Get(i).Has() {
+				seconds := Number(durations.Get(i))
+				total = total + seconds
+				count++
+				if seconds > longest {
+					longest = seconds
+				}
+			}
 			i--
+		}
+		if count > 0 {
+			b.Get("row").Invoke(L("average"), suite.Get("time").Invoke(total/count))
+			b.Get("row").Invoke(L("longest"), suite.Get("time").Invoke(longest))
 		}
 		return
 	}
@@ -53,6 +69,11 @@ func record(seconds float64) {
 	db.Set("count", n)
 	db.Set(n, suite.Get("time").Invoke(seconds))
 	db.Set(n-20, nil)
+	if !db.Get("durations").Has() {
+		db.Set("durations", Table())
+	}
+	db.Get("durations").Set(n, seconds)
+	db.Get("durations").Set(n-20, nil)
 }
 func main() {
 	Private.Set("Render", render)

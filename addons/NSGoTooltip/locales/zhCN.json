@@ -8,5 +8,9 @@
   "empty": "暂无数据",
   "listTitle": "物品提示",
   "description": "可选在物品提示框显示编号、装等和持有数量",
-  "category": "界面"
+  "category": "界面",
+  "details": "详情设置",
+  "price": "出售单价",
+  "stack": "堆叠上限",
+  "bag": "随身数量"
 }

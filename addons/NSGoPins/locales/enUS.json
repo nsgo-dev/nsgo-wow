@@ -13,7 +13,8 @@
   "clearRoute": "End route",
   "treasure": "Treasure",
   "rare": "Rare",
-  "hint": "Follow saved points in this zone in order",
+  "hint": "/nspin <name> to filter this route",
   "finish": "Route complete",
-  "blocked": "Waypoint unavailable"
+  "blocked": "Waypoint unavailable",
+  "filterLabel": "Route filter"
 }

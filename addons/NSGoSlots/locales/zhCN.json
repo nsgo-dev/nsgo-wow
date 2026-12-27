@@ -8,5 +8,10 @@
   "blocked": "战斗中不可用",
   "listTitle": "动作条审计",
   "description": "保存 120 格快照并比对变动，不覆盖动作条",
-  "category": "界面"
+  "category": "界面",
+  "gaps": "空缺技能",
+  "emptySlot": "未放置",
+  "filled": "已用栏位",
+  "missing": "原技能缺失",
+  "duplicate": "重复栏位"
 }

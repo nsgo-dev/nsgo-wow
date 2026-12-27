@@ -4,5 +4,11 @@
   "ready": "Craftable",
   "expires": "Expires",
   "empty": "Refresh orders at the crafting table",
-  "listTitle": "Crafting orders"
+  "listTitle": "Crafting orders",
+  "option1": "All orders",
+  "option2": "With tips",
+  "option3": "Ends in 1h",
+  "results": "Rows · %d",
+  "total": "Total tips",
+  "craft": "Craftable"
 }

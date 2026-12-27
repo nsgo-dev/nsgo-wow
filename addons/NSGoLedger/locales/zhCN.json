@@ -7,5 +7,9 @@
   "empty": "暂无数据",
   "listTitle": "金币账本",
   "description": "角色余额、收入、支出与最近 40 笔变动",
-  "category": "日常"
+  "category": "日常",
+  "session": "本次登录",
+  "today": "今日收支",
+  "net": "净收支",
+  "count": "变动次数"
 }

@@ -6,5 +6,11 @@
   "empty": "請在製造台重新整理訂單",
   "listTitle": "製造訂單",
   "description": "查看已載入訂單的佣金和剩餘時間，篩選 NPC 訂單。僅供查看。",
-  "category": "日常"
+  "category": "日常",
+  "option1": "全部訂單",
+  "option2": "有佣金",
+  "option3": "一小時內到期",
+  "results": "共 %d 列",
+  "total": "佣金合計",
+  "craft": "可製造"
 }

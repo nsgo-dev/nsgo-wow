@@ -24,7 +24,7 @@ func route(b V, action int) {
 	next := 1
 	for db.Get(i).Has() {
 		point := db.Get(i)
-		if point.Get("id") == id {
+		if point.Get("id") == id && matchesPin(b, point) {
 			total++
 			if b.Get("last") == point {
 				next = total + 1
@@ -36,7 +36,7 @@ func route(b V, action int) {
 	n := 0
 	for db.Get(i).Has() {
 		p := db.Get(i)
-		if p.Get("id") == id {
+		if p.Get("id") == id && matchesPin(b, p) {
 			n++
 			if n == next {
 				if suite.Get("waypoint").Invoke(id, p.Get("x"), p.Get("y")).Has() {

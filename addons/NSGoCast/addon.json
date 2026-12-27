@@ -2,12 +2,14 @@
   "title": "NSGo Cast",
   "category": "Combat",
   "command": "nscast",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Player, target, focus and boss cast names and channel status",
   "icon": "Spell_Fire_FireBolt02",
   "modes": [
     "units",
-    "boss"
+    "boss",
+    "party",
+    "raid"
   ],
   "deferred": true
 }

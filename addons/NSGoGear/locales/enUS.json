@@ -1,6 +1,8 @@
 {
-  "gearLow": "|cffffb459NSGo|r  An equipped item is below 20% durability",
   "none": "NSGo Gear  No equipped items with durability",
   "minimum": "NSGo Gear  Lowest durability %d%%",
-  "listTitle": "Durability"
+  "listTitle": "Durability",
+  "warning": "NSGo Gear  Equipment durability below %d%%",
+  "threshold": "NSGo Gear  Threshold %d%% (0 = off)",
+  "piece": "Slot %d   %d / %d   %d%%"
 }

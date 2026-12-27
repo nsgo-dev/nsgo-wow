@@ -4,5 +4,13 @@
   "empty": "No casts in progress",
   "cast": "Cast",
   "channel": "Channel",
-  "listTitle": "Cast monitor"
+  "listTitle": "Cast monitor",
+  "party": "Party",
+  "raid": "Raid",
+  "option1": "Casts + channels",
+  "option2": "Casts",
+  "option3": "Channels",
+  "results": "Rows · %d",
+  "can": "Kick",
+  "cannot": "Locked"
 }

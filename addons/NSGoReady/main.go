@@ -25,6 +25,10 @@ func command(arg string) {
 		api.Action("start", "")
 		return
 	}
+	if arg == "missing" {
+		api.Action("missing", "")
+		return
+	}
 	if arg == "" {
 		api.Action("report", "")
 		return

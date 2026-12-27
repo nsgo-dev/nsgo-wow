@@ -2,7 +2,7 @@
   "title": "NSGo Gear",
   "category": "Daily",
   "command": "nsgear",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lowest durability and alerts below 20%",
   "action": "",
   "icon": "INV_Hammer_20"

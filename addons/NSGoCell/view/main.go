@@ -68,6 +68,7 @@ func info(arg string) {
 	}
 	Call("print", L("help"))
 	Call("print", L("settings"))
+	Call("print", Cat("/nscell columns   ", L("columns"), "  8 / 4 / 2"))
 	Call("print", L("bindHelp"))
 }
 func bind(arg string) bool {
@@ -115,7 +116,17 @@ func configure(arg string) bool {
 		} else {
 			Call("print", Cat("NSGo Cell  ", arg, L("disabled")))
 		}
+	} else if arg == "columns" {
+		limit := 4.0
+		if db.Get("columns") == Wrap(4) {
+			limit = 2
+		} else if db.Get("columns") == Wrap(2) {
+			limit = 8
+		}
+		db.Set("columns", limit)
+		Call("print", Cat("NSGo Cell   ", L("columns"), "   ", limit))
 	} else if arg == "reset" {
+		db.Set("columns", nil)
 		db.Set("x", 34)
 		db.Set("y", -230)
 		db.Set("width", nil)

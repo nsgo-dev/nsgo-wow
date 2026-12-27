@@ -2,13 +2,14 @@
   "title": "NSGo Keys",
   "category": "Group",
   "command": "nskeys",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Active dungeon timer, deaths, keystone and weekly runs",
   "icon": "INV_Relics_Hourglass",
   "modes": [
     "active",
     "key",
-    "week"
+    "week",
+    "best"
   ],
   "deferred": true
 }

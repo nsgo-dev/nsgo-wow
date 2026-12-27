@@ -8,5 +8,11 @@
   "empty": "暫無資料",
   "listTitle": "密語收件匣",
   "description": "手動開啟，僅在本次登入保留 30 條密語。點擊查看，關閉記錄即清除。",
-  "category": "介面"
+  "category": "介面",
+  "senders": "按聯絡人",
+  "option1": "全部內容",
+  "option2": "搜尋聯絡人",
+  "option3": "搜尋內容",
+  "results": "共 %d 列",
+  "people": "聯絡人"
 }

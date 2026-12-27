@@ -6,5 +6,7 @@
   "unavailable": "NSGo Map  目前區域無法讀取座標",
   "category": "地圖",
   "description": "顯示座標，為每個角色儲存一個地點",
-  "listTitle": "地圖座標"
+  "listTitle": "地圖座標",
+  "nav": "已開始導航",
+  "blocked": "無法為該地點設定導航"
 }

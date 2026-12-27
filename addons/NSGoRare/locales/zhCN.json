@@ -9,5 +9,6 @@
   "treasure": "宝箱",
   "rare": "稀有怪",
   "reset": "全部标记",
-  "navigate": "点击标记开始导航"
+  "navigate": "点击标记开始导航",
+  "closest": "坐标最近"
 }

@@ -8,5 +8,11 @@
   "empty": "請先與任務 NPC 對話",
   "listTitle": "NPC 對話",
   "description": "查看目前 NPC 的選項和任務進度，點擊已接任務切換追蹤。",
-  "category": "地圖"
+  "category": "地圖",
+  "turnin": "可交任務",
+  "option1": "全部任務",
+  "option2": "適級任務",
+  "option3": "可重複",
+  "results": "共 %d 列",
+  "repeatLabel": "可重複"
 }

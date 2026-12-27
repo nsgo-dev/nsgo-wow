@@ -75,6 +75,11 @@ func tile(b, item V, level string) {
 	t.Do("Show")
 }
 func scan(b V, mode string, bag float64) {
+	q := b.Get("query")
+	minLevel := Call("string.match", q, "^>=(%d+)$")
+	if !minLevel.Has() {
+		minLevel = Call("string.match", q, "^≥(%d+)$")
+	}
 	slot := 1.0
 	slots := Number(Call("C_Container.GetContainerNumSlots", bag))
 	for slot <= slots {
@@ -87,21 +92,23 @@ func scan(b V, mode string, bag float64) {
 			}
 			gear := id.Has() && World.Get("C_Item").Has() && World.Get("C_Item").Get("IsEquippableItem").Has() && Call("C_Item.IsEquippableItem", id).Has()
 			match := mode == "all" || mode == "junk" && item.Get("quality").Has() && Number(item.Get("quality")) == 0 || mode == "reagent" && (bag == 5 || id.Has() && World.Get("C_Item").Has() && World.Get("C_Item").Get("GetItemInfo").Has() && Nth(17, Call("C_Item.GetItemInfo", id)).Has()) || mode == "gear" && gear
-			if match && (suite.Get("matches").Invoke(name, b.Get("query")).Has() || id.Has() && Text(id) == Text(b.Get("query"))) {
-				// Expensive item level queries are only needed on the visible page.
+			if match && (minLevel.Has() && gear || suite.Get("matches").Invoke(name, b.Get("query")).Has() || id.Has() && Text(id) == Text(b.Get("query"))) {
+				// Without a level filter only the visible page needs item levels.
 				pos := Number(b.Get("n")) + 1 - Number(b.Get("page"))*Number(b.Get("limit"))
 				level := ""
-				if pos >= 1 && pos <= Number(b.Get("limit")) && gear && item.Get("hyperlink").Has() && World.Get("C_Item").Get("GetDetailedItemLevelInfo").Has() {
+				if (minLevel.Has() || pos >= 1 && pos <= Number(b.Get("limit"))) && gear && item.Get("hyperlink").Has() && World.Get("C_Item").Get("GetDetailedItemLevelInfo").Has() {
 					n := Call("C_Item.GetDetailedItemLevelInfo", item.Get("hyperlink"))
 					if n.Has() {
 						level = Text(n)
 					}
 				}
-				if b.Get("gridMode").Has() {
-					tile(b, item, level)
-				} else {
-					b.Get("row").Invoke(name, Format("%s   ×%d   %d-%d", level, item.Get("stackCount"), bag, slot), item.Get("hyperlink"))
-					b.Get("icon").Invoke(item.Get("iconFileID"))
+				if !minLevel.Has() || level != "" && Number(level) >= Number(minLevel) {
+					if b.Get("gridMode").Has() {
+						tile(b, item, level)
+					} else {
+						b.Get("row").Invoke(name, Format("%s   ×%d   %d-%d", level, item.Get("stackCount"), bag, slot), item.Get("hyperlink"))
+						b.Get("icon").Invoke(item.Get("iconFileID"))
+					}
 				}
 			}
 		}
@@ -139,7 +146,7 @@ func render(b V, mode string) {
 		b.Set("limit", 9)
 	}
 	scope := L("bank")
-	note := L("search")
+	note := L("syntax")
 	if World.Get("C_Container").Get("GetContainerItemInfo").Has() {
 		if b.Get("bank").Has() {
 			scope = L("bags")

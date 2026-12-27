@@ -6,5 +6,13 @@
   "channel": "引导",
   "listTitle": "施法监视",
   "description": "查看玩家、目标、焦点及首领的读条和引导",
-  "category": "战斗"
+  "category": "战斗",
+  "party": "小队施法",
+  "raid": "团队施法",
+  "option1": "全部读条",
+  "option2": "仅施法",
+  "option3": "仅引导",
+  "results": "共 %d 行",
+  "can": "可打断",
+  "cannot": "不可打断"
 }

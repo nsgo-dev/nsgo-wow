@@ -3,6 +3,33 @@ package main
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 func list(b V, mode string, id V, era string) {
+	if !id.Has() {
+		return
+	}
+	if mode == "summary" {
+		a := Table()
+		r := Table()
+		Call("C_Garrison.GetInProgressMissions", a, id)
+		Call("C_Garrison.GetAvailableMissions", r, id)
+		c := Call("C_Garrison.GetCompleteMissions", id)
+		if !c.Has() {
+			c = Table()
+		}
+		active := 0
+		ready := 0
+		offers := 0
+		for a.Get(active + 1).Has() {
+			active++
+		}
+		for c.Get(ready + 1).Has() {
+			ready++
+		}
+		for r.Get(offers + 1).Has() {
+			offers++
+		}
+		b.Get("row").Invoke(era, Format("%d / %d / %d", active, ready, offers))
+		return
+	}
 	rows := Table()
 	if mode == "active" {
 		Call("C_Garrison.GetInProgressMissions", rows, id)
@@ -34,6 +61,9 @@ func render(b V, mode string) {
 	ids := World.Get("Enum").Get("GarrisonFollowerType")
 	if !ids.Has() {
 		return
+	}
+	if mode == "summary" {
+		b.Get("row").Invoke(L("summaryHint"), "")
 	}
 	list(b, mode, ids.Get("FollowerType_6_0_GarrisonFollower"), "6.0")
 	list(b, mode, ids.Get("FollowerType_6_0_Boat"), "6.2")

@@ -1,5 +1,7 @@
 {
-  "bagsLow": "|cffffb459NSGo|r  Fewer than 5 bag slots free",
   "space": "NSGo Bags  Free %d / %d    Reagent bag %d / %d",
-  "listTitle": "Bag Space"
+  "listTitle": "Bag Space",
+  "warning": "NSGo Bags  Fewer than %d free slots",
+  "threshold": "NSGo Bags  Threshold %d (0 = off)",
+  "bag": "Bag %d   Free %d / %d"
 }

@@ -7,5 +7,10 @@
   "empty": "暂无数据",
   "listTitle": "团队标记",
   "description": "点击一行标记当前目标或发起团队倒数",
-  "category": "团队"
+  "category": "团队",
+  "focus": "焦点标记",
+  "player": "自身标记",
+  "missing": "未选择单位",
+  "marked": "当前标记",
+  "permission": "需要团长或助理权限"
 }

@@ -248,9 +248,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("quick"), L("newTiles"))
-		field(2, L("diagnostics"), L("newNav"))
-		field(3, L("profiles"), L("newSetup"))
+		field(1, L("search"), L("newTiles"))
+		field(2, L("mapTab"), L("newNav"))
+		field(3, L("NSGoCell"), L("newSetup"))
 		control(9, L("back"), "@back", false)
 		return
 	}
@@ -309,13 +309,18 @@ func details() {
 	if selected == "NSGoMap" {
 		value := "—"
 		if World.Get("NSGoMapDB").Has() {
-			value = Text(World.Get("NSGoMapDB"))
+			mark := World.Get("NSGoMapDB")
+			if Call("type", mark) == Wrap("table") {
+				mark = mark.Get("text")
+			}
+			value = Text(mark)
 		}
 		field(1, L("saved"), value)
 		control(5, L("location"), "", true)
 		control(6, L("save"), "save", false)
 		control(7, L("recall"), "show", false)
 		control(8, L("clear"), "clear", false)
+		control(9, L("navigate"), "go", false)
 	} else if selected == "NSGoPulse" {
 		db := World.Get("NSGoPulseDB")
 		visible := db.Has() && db.Get("visible").Has()
@@ -323,12 +328,17 @@ func details() {
 		control(5, L("on"), "on", visible)
 		control(6, L("off"), "off", !visible)
 		control(7, L("reset"), "reset", false)
+		control(8, L("compact"), "compact", db.Has() && db.Get("compact").Has())
+		control(9, L("peak"), "stats", false)
 	} else if selected == "NSGoReady" {
 		field(1, L("party"), Text(Call("math.max", 1, Call("GetNumGroupMembers"))))
 		control(5, L("roles"), "", false)
 		control(6, L("start"), "start", true)
+		control(7, L("missing"), "missing", false)
 		status.Do("SetText", L("leader"))
 	} else if selected == "NSGoBags" || selected == "NSGoGear" {
+		limit := meta.Get("count").Invoke("threshold")
+		alert := L("off")
 		if selected == "NSGoBags" {
 			free := 0.0
 			bag := 0
@@ -338,7 +348,10 @@ func details() {
 			}
 			field(1, L("free"), Text(free))
 			field(2, L("reagents"), Text(Call("C_Container.GetContainerNumFreeSlots", 5)))
-			field(3, L("alert"), L("bagsAlert"))
+			if Number(limit) > 0 {
+				alert = Format(L("belowSlots"), limit)
+			}
+			field(3, L("alert"), alert)
 		} else {
 			value := "—"
 			if meta.Get("count").Has() {
@@ -348,10 +361,15 @@ func details() {
 				}
 			}
 			field(1, L("minimum"), value)
-			field(2, L("alert"), L("gearAlert"))
+			if Number(limit) > 0 {
+				alert = Format(L("belowWear"), limit)
+			}
+			field(2, L("alert"), alert)
 		}
 		control(9, L("report"), "", true)
 		control(10, L("refresh"), "@refresh", false)
+		control(11, L("limit"), "next", false)
+		control(12, L("breakdown"), "detail", false)
 	} else {
 		control(1, L("open"), Text(meta.Get("action")), true)
 	}

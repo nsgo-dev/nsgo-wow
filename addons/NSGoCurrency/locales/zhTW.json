@@ -6,5 +6,10 @@
   "empty": "暫無資料",
   "listTitle": "貨幣上限",
   "description": "輸入 /nscurrency 名稱 搜尋已展開的貨幣，可查看週上限和背包追蹤。",
-  "category": "日常"
+  "category": "日常",
+  "option1": "目前數量",
+  "option2": "距上限",
+  "option3": "已達上限",
+  "results": "共 %d 列",
+  "left": "剩餘"
 }

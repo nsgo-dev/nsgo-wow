@@ -4,5 +4,10 @@
   "near": "90%+",
   "bag": "Tracked",
   "empty": "No data yet",
-  "listTitle": "Currency caps"
+  "listTitle": "Currency caps",
+  "option1": "Balance",
+  "option2": "To cap",
+  "option3": "Capped",
+  "results": "Rows · %d",
+  "left": "Left"
 }

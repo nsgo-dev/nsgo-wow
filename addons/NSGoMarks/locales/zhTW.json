@@ -7,5 +7,10 @@
   "empty": "暫無資料",
   "listTitle": "團隊標記",
   "description": "點選一列標記目前目標或發起團隊倒數",
-  "category": "團隊"
+  "category": "團隊",
+  "focus": "焦點標記",
+  "player": "自身標記",
+  "missing": "未選擇單位",
+  "marked": "目前標記",
+  "permission": "需要團長或助理權限"
 }

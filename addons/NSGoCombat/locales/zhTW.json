@@ -10,5 +10,12 @@
   "empty": "暫無資料",
   "listTitle": "戰鬥狀態",
   "description": "戰鬥計時、螢幕提示與近期戰鬥時長",
-  "category": "戰鬥"
+  "category": "戰鬥",
+  "option1": "最近 20 場",
+  "option2": "最近 5 場",
+  "option3": "最近 10 場",
+  "results": "共 %d 列",
+  "mean": "平均時長",
+  "best": "最長戰鬥",
+  "sum": "累計戰鬥時間"
 }

@@ -2,7 +2,7 @@
   "title": "NSGo Finder",
   "category": "Group",
   "command": "nsfind",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Filter existing group finder results by friends, age or score",
   "icon": "INV_Misc_GroupLooking",
   "modes": [

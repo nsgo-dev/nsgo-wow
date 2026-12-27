@@ -37,10 +37,31 @@ func render(b V, mode string) {
 		return
 	}
 	b.Get("row").Invoke(L("state"), L("yes"))
+	seen := Table()
 	i := 1
+	choice := Number(b.Get("choice"))
 	for log.Get(i).Has() {
 		entry := log.Get(i)
-		b.Get("row").Invoke(Cat(entry.Get("time"), "   ", entry.Get("name")), entry.Get("text"), entry)
+		name := entry.Get("name")
+		query := b.Get("query")
+		if choice != 3 && suite.Get("matches").Invoke(name, query).Has() || choice != 2 && suite.Get("matches").Invoke(entry.Get("text"), query).Has() {
+			if mode == "senders" {
+				if !seen.Get(name).Has() {
+					seen.Set(name, true)
+					matches := 0
+					j := 1
+					for log.Get(j).Has() {
+						if log.Get(j).Get("name") == name {
+							matches++
+						}
+						j++
+					}
+					b.Get("row").Invoke(name, Cat(matches, "  ·  ", entry.Get("time")), entry)
+				}
+			} else {
+				b.Get("row").Invoke(Cat(entry.Get("time"), "   ", name), entry.Get("text"), entry)
+			}
+		}
 		i++
 	}
 }
@@ -48,6 +69,7 @@ func pick(entry V, mode string) {
 	Call("print", Cat(entry.Get("time"), "   ", entry.Get("name"), "  ", entry.Get("text")))
 }
 func main() {
+	Private.Set("Filter", true)
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
 }

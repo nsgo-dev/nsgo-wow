@@ -6,5 +6,12 @@
   "empty": "請在拍賣場開啟我的拍賣。",
   "listTitle": "拍賣追蹤",
   "description": "檢視自己的拍賣、單價、出價及到期時間",
-  "category": "日常"
+  "category": "日常",
+  "option1": "所有拍賣",
+  "option2": "兩小時內到期",
+  "option3": "多件堆疊",
+  "results": "共 %d 列",
+  "total": "在售總價",
+  "bidTotal": "出價合計",
+  "unsold": "無直購價"
 }

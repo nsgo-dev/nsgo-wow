@@ -5,5 +5,9 @@
   "income": "Income",
   "cost": "Spent",
   "empty": "No data yet",
-  "listTitle": "Gold ledger"
+  "listTitle": "Gold ledger",
+  "session": "Session",
+  "today": "Today",
+  "net": "Net change",
+  "count": "Transactions"
 }

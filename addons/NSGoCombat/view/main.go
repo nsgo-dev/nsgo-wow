@@ -42,7 +42,8 @@ func signal(task string) {
 		db := suite.Get("db").Invoke(Name)
 		record := Table()
 		record.Set("time", Call("date", "%H:%M:%S"))
-		record.Set("duration", suite.Get("time").Invoke(elapsed()))
+		record.Set("seconds", Call("math.floor", elapsed()))
+		record.Set("duration", suite.Get("time").Invoke(record.Get("seconds")))
 		Call("table.insert", db, 1, record)
 		db.Set(21, nil)
 		start = Wrap(nil)
@@ -51,9 +52,15 @@ func signal(task string) {
 }
 func render(b V, mode string) {
 	db := suite.Get("db").Invoke(Name)
+	limit := 20
+	if Number(b.Get("choice")) == 2 {
+		limit = 5
+	} else if Number(b.Get("choice")) == 3 {
+		limit = 10
+	}
 	if mode == "history" {
 		i := 1
-		for db.Get(i).Has() {
+		for i <= limit && db.Get(i).Has() {
 			b.Get("row").Invoke(db.Get(i).Get("time"), db.Get(i).Get("duration"))
 			i++
 		}
@@ -70,6 +77,20 @@ func render(b V, mode string) {
 	}
 	if db.Get(1).Has() {
 		b.Get("row").Invoke(L("last"), db.Get(1).Get("duration"))
+	}
+	total := 0.0
+	longest := 0.0
+	i := 1
+	for i <= limit && db.Get(i).Has() && db.Get(i).Get("seconds").Has() {
+		duration := Number(db.Get(i).Get("seconds"))
+		total = total + duration
+		longest = Number(Call("math.max", longest, duration))
+		i++
+	}
+	if i > 1 {
+		b.Get("row").Invoke(L("mean"), suite.Get("time").Invoke(total/Number(i-1)))
+		b.Get("row").Invoke(L("best"), suite.Get("time").Invoke(longest))
+		b.Get("row").Invoke(L("sum"), suite.Get("time").Invoke(total))
 	}
 	if db.Get("enabled").Has() {
 		b.Get("row").Invoke(L("hud"), L("on"))

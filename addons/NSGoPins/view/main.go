@@ -39,14 +39,18 @@ func current(label string) {
 		save(id, Number(x), Number(y), label)
 	}
 }
+func matchesPin(b, p V) bool {
+	return suite.Get("matches").Invoke(p.Get("name"), b.Get("query")).Has()
+}
 func render(b V, mode string) {
 	id := Call("C_Map.GetBestMapForUnit", "player")
 	note := L("hint")
 	if b.Get("routeNote").Has() && b.Get("zone") == id {
 		note = Text(b.Get("routeNote"))
 	}
-	b.Get("footer").Invoke(L("route"), L("reset"), L("clearRoute"), note)
+
 	if mode == "save" {
+		b.Get("footer").Invoke(L("route"), L("reset"), L("clearRoute"), note)
 		b.Get("row").Invoke(L("here"), "+", Call("GetZoneText"))
 		b.Get("row").Invoke(L("herb"), "+", L("herb"))
 		b.Get("row").Invoke(L("ore"), "+", L("ore"))
@@ -68,13 +72,19 @@ func render(b V, mode string) {
 			name = Text(Call("string.gsub", name, "|", ""))
 			save(id, Number(x)/100, Number(y)/100, name)
 		}
-		b.Set("query", "")
+		if x.Has() && y.Has() {
+			b.Set("query", "")
+		}
 	}
+	if Text(b.Get("query")) != "" && !b.Get("routeNote").Has() {
+		note = Cat(L("filterLabel"), " · ", Call("string.gsub", b.Get("query"), "|", "||"))
+	}
+	b.Get("footer").Invoke(L("route"), L("reset"), L("clearRoute"), note)
 	db := suite.Get("db").Invoke(Name)
 	i := 1
 	for db.Get(i).Has() {
 		p := db.Get(i)
-		if mode != "zone" || p.Get("id") == id {
+		if (mode != "zone" || p.Get("id") == id) && matchesPin(b, p) {
 			label := Text(p.Get("name"))
 			if mode != "zone" {
 				mapInfo := Call("C_Map.GetMapInfo", p.Get("id"))
@@ -110,5 +120,6 @@ func main() {
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
 	Private.Set("Release", endRoute)
+	Private.Set("Switch", endRoute)
 	Private.Set("ActionButton", route)
 }

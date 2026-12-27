@@ -31,20 +31,39 @@ func render(b V, mode string) {
 	if mode == "level" {
 		row.Invoke(L("avg"), Format("%.1f", Nth(2, Call("GetAverageItemLevel"))))
 	}
+	average := 0.0
+	if mode == "weak" {
+		average = Number(Nth(2, Call("GetAverageItemLevel")))
+	}
+	lowest := 0.0
 	i := 1
 	for i <= 18 {
 		link := Call("GetInventoryItemLink", "player", i)
-		if link.Has() {
-			if mode == "level" {
-				row.Invoke(link, Call("C_Item.GetDetailedItemLevelInfo", link), link)
+		if i != 4 && link.Has() {
+			if mode == "level" || mode == "weak" {
+				level := Call("C_Item.GetDetailedItemLevelInfo", link)
+				if level.Has() {
+					if lowest == 0 || Number(level) < lowest {
+						lowest = Number(level)
+					}
+					if mode == "level" || Number(level) < average {
+						row.Invoke(link, level, link)
+					}
+				}
 			} else {
-				value := Call("GetInventoryItemDurability", i)
+				value, max := Results2(Call("GetInventoryItemDurability", i))
 				if value.Has() {
-					row.Invoke(link, Cat(value, " / ", Nth(2, Call("GetInventoryItemDurability", i))), link)
+
+					if max.Has() && Number(max) > 0 {
+						row.Invoke(link, Format("%d / %d  ·  %d%%", value, max, Call("math.floor", Number(value)*100/Number(max))), link)
+					}
 				}
 			}
 		}
 		i++
+	}
+	if mode == "weak" && lowest > 0 {
+		row.Invoke(L("lowest"), lowest)
 	}
 }
 func pick(link V, mode string) {

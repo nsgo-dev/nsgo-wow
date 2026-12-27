@@ -8,5 +8,11 @@
   "money": "随信金币",
   "listTitle": "邮件管理",
   "description": "查看即将到期邮件、附件及付款取件金额",
-  "category": "日常"
+  "category": "日常",
+  "option1": "所有邮件",
+  "option2": "有金币",
+  "option3": "未读",
+  "results": "共 %d 行",
+  "unread": "未读",
+  "attachments": "附件数"
 }

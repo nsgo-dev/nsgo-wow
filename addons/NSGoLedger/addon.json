@@ -2,11 +2,13 @@
   "title": "NSGo Ledger",
   "category": "Daily",
   "command": "nsgold",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Character balance, income, spending and the last 40 changes",
   "icon": "INV_Misc_Coin_02",
   "modes": [
     "balance",
-    "history"
+    "history",
+    "session",
+    "today"
   ]
 }

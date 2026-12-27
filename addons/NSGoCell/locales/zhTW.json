@@ -29,5 +29,6 @@
   "dead": "陣亡",
   "category": "團隊",
   "description": "團隊框架、職責排序與點擊施法",
-  "listTitle": "Cell 團隊框架"
+  "listTitle": "Cell 團隊框架",
+  "columns": "每列小隊數"
 }

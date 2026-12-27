@@ -189,20 +189,26 @@ func draw() {
 	old := active
 	active = 0
 	columns := 0.0
-	rows := 0.0
+	limit := 8.0
+	if db.Get("columns") == Wrap(2) || db.Get("columns") == Wrap(4) {
+		limit = Number(db.Get("columns"))
+	}
+	band := start - top + 5*(height+gap) + gap
+	bottom := start
 	g := 1
 	for g <= 8 {
 		group := groups.Get(g)
 		header := headers.Get(g)
 		if group.Get(1).Has() {
-			x := left + columns*(width+gap)
+			x := left + Number(Call("math.fmod", columns, limit))*(width+gap)
+			offset := Number(Call("math.floor", columns/limit)) * band
 			columns++
 			if !header.Has() {
 				header = label(root, 0, 0, "TOPLEFT")
 				headers.Set(g, header)
 			}
 			header.Do("ClearAllPoints")
-			header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x+2, -top)
+			header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x+2, -top-offset)
 			header.Do("SetText", Cat("|cff62dfc0", L("group"), g, "|r"))
 			header.Do("Show")
 			i = 1
@@ -211,9 +217,10 @@ func draw() {
 				if !slots.Get(active).Has() {
 					slots.Set(active, createCell(root, true))
 				}
-				place(slots.Get(active), group.Get(i), x, start+(i-1)*(height+gap), width, height)
-				if i > rows {
-					rows = i
+				place(slots.Get(active), group.Get(i), x, start+offset+(i-1)*(height+gap), width, height)
+				end := start + offset + i*(height+gap) - gap
+				if end > bottom {
+					bottom = end
 				}
 				i++
 			}
@@ -227,9 +234,9 @@ func draw() {
 		slots.Get(i).Do("Hide")
 		i++
 	}
-	w := 2*left + columns*(width+gap) - gap
-	root.Do("SetSize", w, start+rows*(height+gap)-gap+left)
-	root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/w))
+	w := 2*left + Number(Call("math.min", columns, limit))*(width+gap) - gap
+	root.Do("SetSize", w, bottom+left)
+	root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/w, (Number(World.Get("UIParent").Do("GetHeight"))-24)/(bottom+left)))
 	root.Do("ClearAllPoints")
 	root.Do("SetPoint", "TOPLEFT", World.Get("UIParent"), "TOPLEFT", db.Get("x"), db.Get("y"))
 	root.Get("title").Do("SetText", Cat("|cff62dfc0NSGo|r  Cell   ", active))

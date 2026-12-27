@@ -6,5 +6,11 @@
   "empty": "暂无数据",
   "listTitle": "光环监控",
   "description": "查看自身增益、减益和目标减益，显示可读取的剩余时间",
-  "category": "战斗"
+  "category": "战斗",
+  "focus": "焦点减益",
+  "option1": "全时长",
+  "option2": "30 秒内",
+  "option3": "10 秒内",
+  "results": "共 %d 行",
+  "stacks": "×%d"
 }

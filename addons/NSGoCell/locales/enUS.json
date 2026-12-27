@@ -27,5 +27,6 @@
   "notReady": "Not ready",
   "offline": "Offline",
   "dead": "Dead",
-  "listTitle": "Cell Raid Frames"
+  "listTitle": "Cell Raid Frames",
+  "columns": "Groups per row"
 }

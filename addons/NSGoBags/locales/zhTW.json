@@ -1,7 +1,9 @@
 {
-  "bagsLow": "|cffffb459NSGo|r  背包剩餘空間不足 5 格",
   "space": "NSGo Bags  空位 %d / %d    材料袋 %d / %d",
   "category": "日常",
   "description": "背包與材料袋剩餘空間提醒",
-  "listTitle": "背包空間"
+  "listTitle": "背包空間",
+  "warning": "NSGo Bags  背包空位少於 %d 格",
+  "threshold": "NSGo Bags  剩餘空格提醒臨界值 %d（0 關閉）",
+  "bag": "背包 %d   空閒 %d / %d"
 }

@@ -123,7 +123,7 @@ func darkControl(b V, i int, highlight bool) {
 		}
 	} else {
 		x = x + Number((i-1)%4)*182
-		if i <= 8 && registry.Get(selected).Has() && registry.Get(selected).Get("mode1").Has() {
+		if i <= 8 && registry.Get(selected).Has() && (registry.Get(selected).Get("mode1").Has() || selected == "NSGoPulse" || selected == "NSGoMap") {
 			y = 426
 		}
 		if i >= 9 && controls.Get(5).Do("IsShown").Has() {

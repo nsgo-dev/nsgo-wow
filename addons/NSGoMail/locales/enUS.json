@@ -6,5 +6,11 @@
   "empty": "Open a mailbox or change filter",
   "days": "%.1f days",
   "money": "Attached gold",
-  "listTitle": "Mail manager"
+  "listTitle": "Mail manager",
+  "option1": "All senders",
+  "option2": "Gold inside",
+  "option3": "Unread",
+  "results": "Rows · %d",
+  "unread": "Unread",
+  "attachments": "Attachments"
 }

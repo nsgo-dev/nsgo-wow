@@ -45,6 +45,7 @@ func cellEditor() {
 		entry(i, Cat(bindName(key), "     ", spell), key, key == binding)
 		i++
 	}
+	entry(17, Cat(L("columns"), "   ", dimension(db, "columns", 8)), "columns", false)
 	pair(7, "width", L("width"), dimension(db, "width", 114))
 	pair(9, "height", L("height"), dimension(db, "height", 44))
 	pair(11, "gap", L("gap"), dimension(db, "gap", 3))
@@ -70,6 +71,11 @@ func setBinding() {
 }
 func editCell(key string) {
 	db := World.Get("NSGoCellDB")
+	if key == "columns" {
+		registry.Get("NSGoCell").Get("execute").Invoke("columns")
+		refreshDesk()
+		return
+	}
 	if key == "bind" {
 		setBinding()
 		return

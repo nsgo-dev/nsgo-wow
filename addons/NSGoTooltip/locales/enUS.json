@@ -6,5 +6,9 @@
   "level": "Item level",
   "owned": "Owned",
   "empty": "No data yet",
-  "listTitle": "Item tooltip"
+  "listTitle": "Item tooltip",
+  "details": "Details",
+  "price": "Vendor price",
+  "stack": "Stack limit",
+  "bag": "In bags"
 }

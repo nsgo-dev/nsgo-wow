@@ -6,5 +6,11 @@
   "watch": "Track",
   "stop": "Untrack",
   "empty": "Talk to a quest giver first",
-  "listTitle": "NPC dialogue"
+  "listTitle": "NPC dialogue",
+  "turnin": "Turn-ins",
+  "option1": "All levels",
+  "option2": "At level",
+  "option3": "Repeatable",
+  "results": "Rows · %d",
+  "repeatLabel": "Repeatable"
 }

@@ -7,5 +7,9 @@
   "unknown": "无法判断",
   "listTitle": "技能距离",
   "description": "输入 /nsrange 法术ID 检查目标及焦点的技能距离",
-  "category": "战斗"
+  "category": "战斗",
+  "raid": "团队",
+  "outside": "超出距离",
+  "counts": "范围内 / 外 / 未知",
+  "invalid": "无效法术编号"
 }

@@ -4,5 +4,11 @@
   "target": "Target",
   "active": "Active",
   "empty": "No data yet",
-  "listTitle": "Aura monitor"
+  "listTitle": "Aura monitor",
+  "focus": "Focus",
+  "option1": "All durations",
+  "option2": "≤ 30 s",
+  "option3": "≤ 10 s",
+  "results": "Rows · %d",
+  "stacks": "×%d"
 }

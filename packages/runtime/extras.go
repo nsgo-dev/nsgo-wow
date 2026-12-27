@@ -40,9 +40,13 @@ func filterBox(b V) {
 	bg := edit.Do("CreateTexture", nil, "BACKGROUND")
 	bg.Do("SetAllPoints")
 	bg.Do("SetColorTexture", 0.15, 0.22, 0.31, 1)
+	hint := textAt(edit, 5, 1, 184, "LEFT")
+	hint.Do("SetTextColor", 0.65, 0.76, 0.85)
+	b.Set("searchHint", hint)
 	edit.Do("SetScript", "OnEnterPressed", func(self V) { self.Do("ClearFocus") })
 	edit.Do("SetScript", "OnEscapePressed", func(self V) { self.Do("SetText", ""); self.Do("ClearFocus") })
 	edit.Do("SetScript", "OnTextChanged", func(self V) {
+		hint.Do("SetShown", Text(self.Do("GetText")) == "")
 		if b.Get("filter").Has() && b.Get("query") != self.Do("GetText") {
 			b.Set("query", self.Do("GetText"))
 			b.Set("page", 0)
@@ -53,16 +57,38 @@ func filterBox(b V) {
 }
 func bindExtras(b, impl V) {
 	b.Set("action", impl.Get("ActionButton"))
+	if impl.Get("messages").Get("option1").Has() {
+		b.Set("choice", 1)
+		b.Set("action", chooseFilter)
+	}
 	b.Set("filter", impl.Get("Filter"))
 	b.Set("switch", impl.Get("Switch"))
 	if b.Get("action").Has() {
 		footer(b)
 		b.Do("SetHeight", 404)
 		b.Get("extras").Do("Show")
+		i := 1
+		for i <= 3 {
+			btn := b.Get("extras").Get(i)
+			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
+			i++
+		}
 		note := b.Get("note")
 		note.Do("ClearAllPoints")
 		if b.Get("filter").Has() {
 			filterBox(b)
+			hint := b.Get("searchHint")
+			label := impl.Get("messages").Get("search")
+			if label.Has() {
+				hint.Do("SetText", label)
+			} else if locale() == "zhCN" {
+				hint.Do("SetText", "搜索…")
+			} else if locale() == "zhTW" {
+				hint.Do("SetText", "搜尋…")
+			} else {
+				hint.Do("SetText", "Search…")
+			}
+			hint.Do("Show")
 			note.Do("SetPoint", "TOPLEFT", 206, -31)
 			note.Do("SetWidth", 150)
 		} else {
@@ -76,6 +102,7 @@ func bindExtras(b, impl V) {
 }
 func clearExtras(b V) {
 	b.Set("action", nil)
+	b.Set("choice", nil)
 	b.Set("filter", nil)
 	b.Set("switch", nil)
 	b.Set("context", nil)
@@ -106,4 +133,22 @@ func itemIcon(b, texture V) {
 	row.Get("left").Do("ClearAllPoints")
 	row.Get("left").Do("SetPoint", "TOPLEFT", 24, 0)
 	row.Get("left").Do("SetWidth", 193)
+}
+
+func chooseFilter(b V, index int) { b.Set("choice", index) }
+func paintFilters(b V) {
+	labels := b.Get("labels")
+	extra := b.Get("extras")
+	i := 1
+	for i <= 3 {
+		btn := extra.Get(i)
+		btn.Get("label").Do("SetText", labels.Get(Cat("option", i)))
+		if Number(b.Get("choice")) == Number(i) {
+			btn.Get("fill").Do("SetColorTexture", 0.12, 0.39, 0.40, 1)
+		} else {
+			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
+		}
+		i++
+	}
+	b.Get("note").Do("SetText", Format(Text(labels.Get("results")), b.Get("n")))
 }

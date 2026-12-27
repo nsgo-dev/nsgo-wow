@@ -9,5 +9,8 @@
   "empty": "沒有進行中的挑戰或鑰石",
   "listTitle": "傳奇鑰石",
   "description": "計時、死亡罰時、鑰石及本週通關",
-  "category": "團隊"
+  "category": "團隊",
+  "best": "本週最佳",
+  "remain": "剩餘時間",
+  "over": "已超時"
 }

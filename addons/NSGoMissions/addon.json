@@ -2,13 +2,14 @@
   "title": "NSGo Missions",
   "category": "Daily",
   "command": "nsmissions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check garrison, class hall, BfA and covenant missions. Read only.",
   "icon": "INV_Scroll_03",
   "modes": [
     "active",
     "ready",
-    "offers"
+    "offers",
+    "summary"
   ],
   "deferred": true
 }

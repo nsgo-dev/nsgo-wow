@@ -3,5 +3,7 @@
   "ready": "Complete",
   "offers": "Available",
   "empty": "No missions for this character",
-  "listTitle": "Mission tables"
+  "listTitle": "Mission tables",
+  "summary": "By era",
+  "summaryHint": "Active / ready / offered"
 }

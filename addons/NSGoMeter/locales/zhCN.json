@@ -13,8 +13,9 @@
   "rate": "每秒数值",
   "total": "总量",
   "choose": "选择一场战斗",
-  "drill": "选择成员查看技能明细",
+  "drill": "点击看技能 · 命令后加 me 仅看自己",
   "restricted": "战斗中不可查看明细",
   "abilities": "技能明细",
-  "unavailable": "暂无可读取的数据"
+  "unavailable": "暂无可读取的数据",
+  "personal": "个人数据"
 }

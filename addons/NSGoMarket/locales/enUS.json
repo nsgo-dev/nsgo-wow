@@ -4,5 +4,12 @@
   "bids": "Bids",
   "expires": "Expiry",
   "empty": "Open My Auctions in the auction house.",
-  "listTitle": "Auction tracker"
+  "listTitle": "Auction tracker",
+  "option1": "All listings",
+  "option2": "Ends in 2h",
+  "option3": "Stacks",
+  "results": "Rows · %d",
+  "total": "Listed value",
+  "bidTotal": "Sum of bids",
+  "unsold": "No buyout"
 }

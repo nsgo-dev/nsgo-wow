@@ -2,7 +2,7 @@
   "title": "NSGo Mail",
   "category": "Daily",
   "command": "nsmail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review expiring letters, attachments and COD before collecting mail",
   "icon": "INV_Letter_15",
   "modes": [

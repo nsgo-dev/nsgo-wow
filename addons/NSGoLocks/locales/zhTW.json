@@ -7,5 +7,10 @@
   "empty": "暫無鎖定，正在同步副本資訊",
   "listTitle": "副本進度",
   "description": "副本鎖定、已擊敗首領及重置倒數",
-  "category": "團隊"
+  "category": "團隊",
+  "remaining": "待擊敗",
+  "option1": "全部進度",
+  "option2": "未打完",
+  "option3": "24 小時內重置",
+  "results": "共 %d 列"
 }

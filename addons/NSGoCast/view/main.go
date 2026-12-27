@@ -8,14 +8,40 @@ func show(b V, unit string) {
 	if !Call("UnitExists", unit).Has() {
 		return
 	}
-	name := Call("UnitCastingInfo", unit)
-	if !suite.Get("safe").Invoke(name).Has() || name.Has() {
-		b.Get("row").Invoke(name, Cat(unit, "  ", L("cast")))
+	spell, _, icon, _, finish, _, _, locked := Results8(Call("UnitCastingInfo", unit))
+	channel := suite.Get("safe").Invoke(spell).Has() && !spell.Has()
+	choice := Number(b.Get("choice"))
+	if channel && choice == 2 || !channel && choice == 3 {
 		return
 	}
-	channel := Call("UnitChannelInfo", unit)
-	if !suite.Get("safe").Invoke(channel).Has() || channel.Has() {
-		b.Get("row").Invoke(channel, Cat(unit, "  ", L("channel")))
+
+	tag := L("cast")
+	if channel {
+		if !World.Get("UnitChannelInfo").Has() {
+			return
+		}
+		name, _, texture, _, end, _, immune, _ := Results8(Call("UnitChannelInfo", unit))
+		spell = name
+		if suite.Get("safe").Invoke(spell).Has() && !spell.Has() {
+			return
+		}
+		tag = L("channel")
+		finish = end
+		locked = immune
+		icon = texture
+	}
+	if suite.Get("safe").Invoke(locked).Has() && Text(locked) != "nil" {
+		tag = L("can")
+		if locked.Has() {
+			tag = L("cannot")
+		}
+	}
+	if suite.Get("safe").Invoke(finish).Has() && finish.Has() {
+		tag = Format("%s %.1f", tag, Call("math.max", 0, Number(finish)/1000-Number(Call("GetTime"))))
+	}
+	b.Get("row").Invoke(spell, Cat(unit, "  ", tag))
+	if suite.Get("safe").Invoke(icon).Has() {
+		b.Get("icon").Invoke(icon)
 	}
 }
 func render(b V, mode string) {
@@ -28,13 +54,17 @@ func render(b V, mode string) {
 		show(b, "focus")
 		return
 	}
-	i := 1
-	for i <= 5 {
-		show(b, Cat("boss", i))
+	limit := 5.0
+	if mode == "party" {
+		show(b, "player")
+		limit = 4
+	} else if mode == "raid" {
+		limit = Number(Call("math.min", 40, Call("GetNumGroupMembers")))
+	}
+	i := 1.0
+	for i <= limit {
+		show(b, Cat(mode, i))
 		i++
 	}
 }
-func main() {
-	Private.Set("Render", render)
-	Private.Set("Tick", 0.2)
-}
+func main() { Private.Set("Render", render); Private.Set("Tick", 0.2) }

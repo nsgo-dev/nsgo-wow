@@ -4,5 +4,7 @@
   "usage": "Use /nsmap save to save your location.",
   "saved": "Saved  ",
   "unavailable": "NSGo Map  Coordinates are unavailable here.",
-  "listTitle": "Map Coordinates"
+  "listTitle": "Map Coordinates",
+  "nav": "Navigation started",
+  "blocked": "Cannot set a waypoint here"
 }

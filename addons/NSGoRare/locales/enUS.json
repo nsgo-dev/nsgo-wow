@@ -7,5 +7,6 @@
   "treasure": "Treasures",
   "rare": "Rares",
   "reset": "All markers",
-  "navigate": "Choose a marker to navigate"
+  "navigate": "Choose a marker to navigate",
+  "closest": "Nearest"
 }

@@ -8,5 +8,8 @@
   "mastery": "Mastery",
   "armor": "Armor",
   "empty": "No data yet",
-  "listTitle": "Equipment stats"
+  "listTitle": "Equipment stats",
+  "weak": "Weak gear",
+  "lowest": "Lowest level",
+  "percent": "Durability"
 }

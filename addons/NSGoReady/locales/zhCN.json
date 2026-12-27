@@ -1,11 +1,14 @@
 {
   "combat": "战斗中无法发起就位确认",
-  "usage": "/nsready 查看队伍  /nsready start 发起就位确认",
+  "usage": "/nsready 查看职责  start 发起就位确认  missing 查看未就位名单",
   "leader": "请由队长或助理发起就位确认",
   "unsupported": "当前客户端无法发起确认",
   "summary": "NSGo Ready  就位 %d    未就位 %d    未回应 %d",
   "roles": "NSGo Ready  %d 人    坦 %d    治疗 %d    输出 %d    就位 %d    等待 %d",
   "category": "团队",
   "description": "检查队伍职责与就位情况",
-  "listTitle": "就位确认"
+  "listTitle": "就位确认",
+  "absent": "未就位或离线",
+  "pending": "等待确认",
+  "clear": "没有等待或拒绝的成员"
 }

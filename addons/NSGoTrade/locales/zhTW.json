@@ -5,5 +5,9 @@
   "empty": "請先開啟交易視窗",
   "listTitle": "交易核對",
   "description": "核對交易雙方的金幣、物品與數量",
-  "category": "日常"
+  "category": "日常",
+  "review": "交易彙總",
+  "stacks": "組數 / 件數",
+  "net": "金幣淨變動",
+  "verify": "請核對雙方物品再交易"
 }

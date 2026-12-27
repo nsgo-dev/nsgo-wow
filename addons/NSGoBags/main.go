@@ -9,14 +9,21 @@ func check() {
 	if value < 0 {
 		return
 	}
-	if value < 5 {
+	if value < api.Count("threshold") {
 		if !warned {
-			api.Notify("bagsLow")
+			api.Action("warning", "")
 			warned = true
 		}
 	} else {
 		warned = false
 	}
 }
-func command(arg string) { api.Action("report", arg) }
-func main()              { api.Slash(command); api.On("PLAYER_LOGIN", check); api.On("BAG_UPDATE_DELAYED", check) }
+func command(arg string) {
+	if arg == "next" || arg == "off" || arg == "default" {
+		api.Action("limit", arg)
+		warned = false
+		return
+	}
+	api.Action("report", arg)
+}
+func main() { api.Slash(command); api.On("PLAYER_LOGIN", check); api.On("BAG_UPDATE_DELAYED", check) }

@@ -7,5 +7,11 @@
   "track": "Track",
   "stop": "Untrack",
   "empty": "No data yet",
-  "listTitle": "Quest journal"
+  "listTitle": "Quest journal",
+  "option1": "All quests",
+  "option2": "In progress",
+  "option3": "Objectives",
+  "results": "Rows · %d",
+  "finished": "Done",
+  "incomplete": "In progress"
 }

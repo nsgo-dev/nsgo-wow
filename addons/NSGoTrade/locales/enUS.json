@@ -3,5 +3,9 @@
   "mine": "Giving",
   "theirs": "Receiving",
   "empty": "Open a trade first",
-  "listTitle": "Trade review"
+  "listTitle": "Trade review",
+  "review": "Summary",
+  "stacks": "Stacks / units",
+  "net": "Net gold",
+  "verify": "Check both sides before accepting"
 }

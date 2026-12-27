@@ -4,9 +4,15 @@
   "empty": "請先開啟商人視窗",
   "repair": "個人修理",
   "sell": "出售灰色物品",
-  "confirm": "再次點選確認",
   "total": "預計售價",
   "listTitle": "商人助手",
   "description": "檢視灰色物品和修理費，在商人處點選操作並確認",
-  "category": "日常"
+  "category": "日常",
+  "value": "高價物品",
+  "damaged": "待修裝備",
+  "item": "裝備部位 %d",
+  "expired": "確認已過期",
+  "again": "5 秒內再次確認",
+  "stack": "灰色物品組數",
+  "allGood": "沒有受損裝備"
 }

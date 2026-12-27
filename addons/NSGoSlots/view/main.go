@@ -9,8 +9,7 @@ func readSlot(i int) string {
 		return "—"
 	}
 	if World.Get("GetActionInfo").Has() {
-		kind := Call("GetActionInfo", i)
-		id := Nth(2, Call("GetActionInfo", i))
+		kind, id := Results2(Call("GetActionInfo", i))
 		if suite.Get("safe").Invoke(kind).Has() && suite.Get("safe").Invoke(id).Has() {
 			return Cat(Text(kind), " ", Text(id))
 		}
@@ -33,18 +32,38 @@ func render(b V, mode string) {
 		}
 		return
 	}
+	used := 0
+	seen := Table()
+	duplicates := 0
 	i := 1
 	for i <= 120 {
 		now := readSlot(i)
 		old := db.Get(i)
-		if mode == "layout" || old.Has() && Text(old) != now {
+		if now != "—" {
+			used++
+			if seen.Get(now).Has() {
+				duplicates++
+			}
+			seen.Set(now, true)
+		}
+		if mode == "layout" || mode == "gaps" && now == "—" || mode == "diff" && old.Has() && Text(old) != now {
 			label := Format(L("slot"), Number(Call("math.floor", (i-1)/12))+1, (i-1)%12+1)
 			if mode == "diff" {
 				label = Cat(label, "   ", old, " →")
 			}
+			if mode == "gaps" {
+				now = L("emptySlot")
+				if old.Has() && Text(old) != "—" {
+					now = L("missing")
+				}
+			}
 			b.Get("row").Invoke(label, now)
 		}
 		i++
+	}
+	if mode == "layout" || mode == "gaps" {
+		b.Get("row").Invoke(L("filled"), Cat(used, " / 120"))
+		b.Get("row").Invoke(L("duplicate"), duplicates)
 	}
 }
 func pick(token V, mode string) {

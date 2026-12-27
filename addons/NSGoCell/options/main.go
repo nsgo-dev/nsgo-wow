@@ -42,15 +42,21 @@ func setup(cell, label, tool, execute, db V) V {
 			gap = Number(db.Get("gap"))
 		}
 		cols := n / 5
+		if db.Get("columns") == Wrap(2) || db.Get("columns") == Wrap(4) {
+			cols = Number(Call("math.min", cols, db.Get("columns")))
+		}
+		band := 24 + 5*(h+gap)
+		height := 36 + Number(Call("math.ceil", n/5/cols))*band
 		width := Number(Call("math.max", 560, 10+cols*(w+gap)-gap))
-		root.Do("SetSize", width, 60+5*(h+gap))
-		root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/width))
+		root.Do("SetSize", width, height)
+		root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/width, (Number(World.Get("UIParent").Do("GetHeight"))-24)/height))
 		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    ", L("preview"), " ", n))
 		i := 1.0
 		for i <= 40 {
 			col := Number(Call("math.floor", (i-1)/5))
 			row := Number(Call("math.fmod", i-1, 5))
-			x := (width-cols*(w+gap)+gap)/2 + col*(w+gap)
+			offset := Number(Call("math.floor", col/cols)) * band
+			x := (width-cols*(w+gap)+gap)/2 + Number(Call("math.fmod", col, cols))*(w+gap)
 			if row == 0 {
 				if i <= n && !headers.Get(i).Has() {
 					headers.Set(i, label.Invoke(root, 0, 0, "TOPLEFT"))
@@ -58,7 +64,7 @@ func setup(cell, label, tool, execute, db V) V {
 				header := headers.Get(i)
 				if header.Has() {
 					header.Do("ClearAllPoints")
-					header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -34)
+					header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -34-offset)
 					header.Do("SetText", Cat(L("group"), col+1))
 					header.Do("SetShown", i <= n)
 				}
@@ -69,7 +75,7 @@ func setup(cell, label, tool, execute, db V) V {
 				}
 				f := cells.Get(i)
 				f.Do("ClearAllPoints")
-				f.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -53-row*(h+gap))
+				f.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -53-offset-row*(h+gap))
 				f.Do("SetSize", w, h)
 				f.Do("Show")
 				pct := 40 + Number(Call("math.fmod", i*23, 61))

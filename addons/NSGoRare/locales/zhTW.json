@@ -9,5 +9,6 @@
   "treasure": "寶箱",
   "rare": "稀有怪",
   "reset": "全部標記",
-  "navigate": "點選標記開始導航"
+  "navigate": "點選標記開始導航",
+  "closest": "座標最近"
 }

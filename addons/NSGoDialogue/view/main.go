@@ -7,30 +7,45 @@ func render(b V, mode string) {
 		return
 	}
 	var rows V
-	if mode == "active" {
+	if mode == "active" || mode == "turnin" {
 		rows = Call("C_GossipInfo.GetActiveQuests")
 	} else if mode == "offers" {
 		rows = Call("C_GossipInfo.GetAvailableQuests")
 	} else {
 		rows = Call("C_GossipInfo.GetOptions")
 	}
+	if !rows.Has() {
+		return
+	}
+	choice := Number(b.Get("choice"))
 	i := 1
 	for rows.Get(i).Has() {
 		item := rows.Get(i)
+		repeatable := item.Get("repeatable").Has() || item.Get("frequency").Has() && Number(item.Get("frequency")) > 0
+		title := item.Get("title")
 		if mode == "options" {
-			b.Get("row").Invoke(item.Get("name"), i)
-		} else if mode == "offers" {
-			b.Get("row").Invoke(item.Get("title"), item.Get("questID"))
-		} else {
-			id := item.Get("questID")
-			value := L("watch")
-			if Call("C_QuestLog.GetQuestWatchType", id).Has() {
-				value = L("stop")
+			title = item.Get("name")
+		}
+		if World.Get("NSGoWoW").Get("matches").Invoke(title, b.Get("query")).Has() && (mode != "turnin" || item.Get("isComplete").Has()) && (mode == "options" || choice == 1 || choice == 2 && !item.Get("isTrivial").Has() || choice == 3 && repeatable) {
+			if mode == "options" {
+				b.Get("row").Invoke(item.Get("name"), i)
+			} else if mode == "offers" {
+				value := item.Get("questID")
+				if repeatable {
+					value = Wrap(L("repeatLabel"))
+				}
+				b.Get("row").Invoke(title, value)
+			} else {
+				id := item.Get("questID")
+				value := L("watch")
+				if Call("C_QuestLog.GetQuestWatchType", id).Has() {
+					value = L("stop")
+				}
+				if item.Get("isComplete").Has() {
+					value = Cat(L("done"), "  ", value)
+				}
+				b.Get("row").Invoke(item.Get("title"), value, id)
 			}
-			if item.Get("isComplete").Has() {
-				value = Cat(L("done"), "  ", value)
-			}
-			b.Get("row").Invoke(item.Get("title"), value, id)
 		}
 		i++
 	}
@@ -43,6 +58,7 @@ func pick(id V, mode string) {
 	}
 }
 func main() {
+	Private.Set("Filter", true)
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
 }

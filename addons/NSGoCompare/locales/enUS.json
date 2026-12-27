@@ -4,5 +4,10 @@
   "lower": "Lower",
   "empty": "No comparable gear in your bags",
   "blocked": "Compare outside combat",
-  "listTitle": "Gear comparison"
+  "listTitle": "Gear comparison",
+  "equal": "Same level",
+  "option1": "All slots",
+  "option2": "Rings + trinkets",
+  "option3": "Weapons",
+  "results": "Rows · %d"
 }

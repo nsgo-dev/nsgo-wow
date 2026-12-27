@@ -8,5 +8,11 @@
   "empty": "暂无数据",
   "listTitle": "密语收件箱",
   "description": "手动开启，仅在本次登录保留 30 条密语。点击查看，关闭记录即清除。",
-  "category": "界面"
+  "category": "界面",
+  "senders": "按联系人",
+  "option1": "全部内容",
+  "option2": "搜索联系人",
+  "option3": "搜索内容",
+  "results": "共 %d 行",
+  "people": "联系人"
 }

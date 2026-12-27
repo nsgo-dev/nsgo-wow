@@ -6,5 +6,10 @@
   "empty": "暂无数据",
   "listTitle": "货币上限",
   "description": "输入 /nscurrency 名称 搜索已展开的货币，可查看周上限和背包追踪。",
-  "category": "日常"
+  "category": "日常",
+  "option1": "当前数量",
+  "option2": "距上限",
+  "option3": "已达上限",
+  "results": "共 %d 行",
+  "left": "剩余"
 }

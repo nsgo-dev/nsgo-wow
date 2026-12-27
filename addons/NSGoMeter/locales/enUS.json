@@ -11,8 +11,9 @@
   "rate": "Per second",
   "total": "Totals",
   "choose": "Select a session",
-  "drill": "Select a player for spell details",
+  "drill": "Select for spells · add me for self only",
   "restricted": "Details unavailable during combat",
   "abilities": "Spell details",
-  "unavailable": "No readable data"
+  "unavailable": "No readable data",
+  "personal": "My stats"
 }

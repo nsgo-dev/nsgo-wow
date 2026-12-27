@@ -6,5 +6,10 @@
   "slot": "Bar %d · %d",
   "empty": "No changes or no saved snapshot",
   "blocked": "Unavailable in combat",
-  "listTitle": "Action bars"
+  "listTitle": "Action bars",
+  "gaps": "Empty slots",
+  "emptySlot": "Empty",
+  "filled": "Occupied slots",
+  "missing": "Missing action",
+  "duplicate": "Repeated slots"
 }

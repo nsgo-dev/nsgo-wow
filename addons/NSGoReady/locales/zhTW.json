@@ -1,11 +1,14 @@
 {
   "combat": "戰鬥中無法發起就緒確認",
-  "usage": "/nsready 查看隊伍  /nsready start 發起就緒確認",
+  "usage": "/nsready 查看職責  start 發起準備確認  missing 查看未就位名單",
   "leader": "請由隊長或助理發起就緒確認",
   "unsupported": "目前的用戶端無法發起確認",
   "summary": "NSGo Ready  就緒 %d    未就緒 %d    未回應 %d",
   "roles": "NSGo Ready  %d 人    坦 %d    治療 %d    輸出 %d    就緒 %d    等待 %d",
   "category": "團隊",
   "description": "檢查隊伍職責與就緒狀態",
-  "listTitle": "就緒確認"
+  "listTitle": "就緒確認",
+  "absent": "未就緒或離線",
+  "pending": "等待確認",
+  "clear": "沒有等待或拒絕的成員"
 }

@@ -2,12 +2,13 @@
   "title": "NSGo Tooltip",
   "category": "UI",
   "command": "nstip",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Opt in to item ID, level and owned count on item tooltips",
   "icon": "INV_Scroll_03",
   "modes": [
     "status",
     "on",
-    "off"
+    "off",
+    "details"
   ]
 }

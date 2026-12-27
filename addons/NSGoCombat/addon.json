@@ -2,7 +2,7 @@
   "title": "NSGo Combat",
   "category": "Combat",
   "command": "nscombat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Combat stopwatch, on-screen indicator and recent durations",
   "icon": "Ability_DualWield",
   "modes": [

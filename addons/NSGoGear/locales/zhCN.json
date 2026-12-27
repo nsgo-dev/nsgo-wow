@@ -1,8 +1,10 @@
 {
-  "gearLow": "|cffffb459NSGo|r  装备最低耐久不足 20%",
   "none": "NSGo Gear  没有可检测耐久的装备",
   "minimum": "NSGo Gear  最低耐久 %d%%",
   "category": "日常",
   "description": "查看最低耐久，低于 20% 时提醒",
-  "listTitle": "装备耐久"
+  "listTitle": "装备耐久",
+  "warning": "NSGo Gear  装备耐久低于 %d%%",
+  "threshold": "NSGo Gear  耐久提醒阈值 %d%%（0 关闭）",
+  "piece": "部位 %d   %d / %d   %d%%"
 }

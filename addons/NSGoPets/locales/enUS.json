@@ -4,5 +4,10 @@
   "train": "Below 25",
   "trade": "Tradable",
   "empty": "No data yet",
-  "listTitle": "Pet collection"
+  "listTitle": "Pet collection",
+  "option1": "All species",
+  "option2": "Duplicates",
+  "option3": "Wild caught",
+  "results": "Rows · %d",
+  "copies": "×%d"
 }

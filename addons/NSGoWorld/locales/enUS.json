@@ -3,5 +3,11 @@
   "soon": "Under 1h",
   "watched": "Watched",
   "empty": "No tasks on this map",
-  "listTitle": "World quests"
+  "listTitle": "World quests",
+  "option1": "Navigate",
+  "option2": "Track / untrack",
+  "option3": "By expiry",
+  "results": "Rows · %d",
+  "watchLabel": "Track",
+  "unwatchLabel": "Untrack"
 }

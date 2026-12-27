@@ -6,5 +6,13 @@
   "channel": "引導",
   "listTitle": "施法監視",
   "description": "檢視玩家、目標、專注目標及首領的施法與引導",
-  "category": "戰鬥"
+  "category": "戰鬥",
+  "party": "小隊施法",
+  "raid": "團隊施法",
+  "option1": "全部讀條",
+  "option2": "僅施法",
+  "option3": "僅引導",
+  "results": "共 %d 列",
+  "can": "可斷法",
+  "cannot": "不可斷法"
 }

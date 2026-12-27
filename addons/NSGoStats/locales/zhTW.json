@@ -10,5 +10,8 @@
   "empty": "暫無資料",
   "listTitle": "裝備屬性",
   "description": "逐件檢視裝等、耐久、副屬性和基本屬性",
-  "category": "介面"
+  "category": "介面",
+  "weak": "低裝等",
+  "lowest": "最低裝等",
+  "percent": "耐久度"
 }

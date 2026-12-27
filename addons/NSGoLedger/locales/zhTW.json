@@ -7,5 +7,9 @@
   "empty": "暫無資料",
   "listTitle": "金幣帳本",
   "description": "角色餘額、收入、支出與最近 40 筆變動",
-  "category": "日常"
+  "category": "日常",
+  "session": "本次登入",
+  "today": "今日收支",
+  "net": "淨收支",
+  "count": "變動次數"
 }

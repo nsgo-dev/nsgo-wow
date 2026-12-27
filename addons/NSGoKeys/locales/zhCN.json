@@ -9,5 +9,8 @@
   "empty": "没有进行中的挑战或钥石",
   "listTitle": "大秘境",
   "description": "计时、死亡罚时、钥石及本周通关",
-  "category": "团队"
+  "category": "团队",
+  "best": "本周最佳",
+  "remain": "剩余时间",
+  "over": "已超时"
 }

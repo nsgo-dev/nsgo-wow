@@ -2,7 +2,7 @@
   "title": "NSGo Bags",
   "category": "Daily",
   "command": "nsbags",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bag and reagent bag space alerts",
   "action": "",
   "icon": "INV_Misc_Bag_08"

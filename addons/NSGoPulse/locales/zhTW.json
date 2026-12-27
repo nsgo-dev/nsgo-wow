@@ -1,5 +1,7 @@
 {
   "category": "介面",
   "description": "可拖曳的幀率、延遲與時間列",
-  "listTitle": "效能列"
+  "listTitle": "效能列",
+  "stats": "最低 %.0f FPS · 世界最高延遲 %d ms · %d 次取樣",
+  "noData": "請先開啟效能條。"
 }

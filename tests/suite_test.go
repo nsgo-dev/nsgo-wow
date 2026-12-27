@@ -274,6 +274,15 @@ func TestEncounterVoiceAndRoute(t *testing.T) {
 	if len(xs) != 3 || xs[0] != .25 || xs[1] != .5 || xs[2] != .25 {
 		t.Fatal("wrong route", xs)
 	}
+	c.cmd("Pins", "zone Herb")
+	c.checkCount("Pins", 1)
+	c.extra("Pins", 1)
+	c.extra("Pins", 1)
+	c.cmd("Map", "save")
+	c.cmd("Map", "go")
+	if len(xs) != 5 || xs[3] != .5 || xs[4] != .25 {
+		t.Fatal("filtered route or map", xs)
+	}
 	c.SetGlobal("C_VignetteInfo", c.fields(lua.LString("GetVignettes"), c.result(c.fields(lua.LNumber(1), lua.LNumber(1), lua.LNumber(2), lua.LNumber(2))), lua.LString("GetVignetteInfo"), c.fn(func(l *lua.LState) int {
 		name := "VignetteKill"
 		if l.CheckInt(1) == 2 {
@@ -286,6 +295,13 @@ func TestEncounterVoiceAndRoute(t *testing.T) {
 	c.extra("Rare", 1)
 	c.checkText("Rare", 1, "left", "VignetteKill")
 	c.extra("Rare", 2)
+	c.checkText("Rare", 1, "left", "VignetteTreasure")
+	c.extra("Rare", 3)
+	c.SetField(c.GetGlobal("C_VignetteInfo"), "GetVignettePosition", c.fn(func(l *lua.LState) int {
+		l.Push(c.fields(lua.LString("GetX"), c.result(lua.LNumber(.75/float64(l.CheckInt(1)))), lua.LString("GetY"), c.result(lua.LNumber(.30))))
+		return 1
+	}))
+	c.cmd("Rare", "closest")
 	c.checkText("Rare", 1, "left", "VignetteTreasure")
 }
 

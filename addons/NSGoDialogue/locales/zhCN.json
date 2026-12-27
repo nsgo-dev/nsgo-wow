@@ -8,5 +8,11 @@
   "empty": "请先与任务 NPC 对话",
   "listTitle": "NPC 对话",
   "description": "查看当前 NPC 的选项和任务进度，点击已接任务切换追踪。",
-  "category": "地图"
+  "category": "地图",
+  "turnin": "可交任务",
+  "option1": "全部任务",
+  "option2": "适级任务",
+  "option3": "可重复",
+  "results": "共 %d 行",
+  "repeatLabel": "可重复"
 }

@@ -6,5 +6,10 @@
   "empty": "暂无数据",
   "listTitle": "宠物收藏",
   "description": "用 /nspets 名称 搜索宠物。按收藏、待练级或可交易筛选。",
-  "category": "日常"
+  "category": "日常",
+  "option1": "全部种类",
+  "option2": "重复宠物",
+  "option3": "野外捕获",
+  "results": "共 %d 行",
+  "copies": "×%d"
 }

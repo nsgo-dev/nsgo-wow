@@ -13,8 +13,9 @@
   "rate": "每秒數值",
   "total": "總量",
   "choose": "選擇一場戰鬥",
-  "drill": "選擇成員查看技能明細",
+  "drill": "點選看技能 · 指令後加 me 僅看自己",
   "restricted": "戰鬥中無法查看明細",
   "abilities": "技能明細",
-  "unavailable": "暫無可讀取的資料"
+  "unavailable": "暫無可讀取的資料",
+  "personal": "個人資料"
 }

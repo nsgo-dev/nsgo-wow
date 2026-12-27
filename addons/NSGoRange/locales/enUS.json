@@ -5,5 +5,9 @@
   "yes": "In range",
   "no": "Too far",
   "unknown": "Unknown",
-  "listTitle": "Spell range"
+  "listTitle": "Spell range",
+  "raid": "Raid",
+  "outside": "Too far",
+  "counts": "In / out / unknown",
+  "invalid": "Invalid spell ID"
 }

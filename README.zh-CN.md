@@ -10,7 +10,7 @@
 
 ## 安装与使用
 
-默认针对 Interface 120107。选取一个发行包，退出游戏后把 ZIP 里的一级文件夹解压到 `_retail_/Interface/AddOns/`。每个包都带同一份 `NSGoRuntime`，同一版本的多个包可以合并到同一目录。切换版本时建议先备份旧插件，用同一次构建的目录替换旧版。单插件包也需要启用 NSGoRuntime。务必保留全部 `_Options` 目录。0.5.0 整包有 38 个功能插件、1 份运行库和 27 个按需组件。首次从 0.4.0 更新后需要完全退出并重新启动游戏。
+默认针对 Interface 120107。选取一个发行包，退出游戏后把 ZIP 里的一级文件夹解压到 `_retail_/Interface/AddOns/`。每个包都带同一份 `NSGoRuntime`，同一版本的多个包可以合并到同一目录。切换版本时建议先备份旧插件，用同一次构建的目录替换旧版。单插件包也需要启用 NSGoRuntime。务必保留全部 `_Options` 目录。0.6.0 整包有 38 个功能插件、1 份运行库和 27 个按需组件。首次从 0.4.0 更新后需要完全退出并重新启动游戏。
 
 | 发行包 | 包含的插件 |
 | --- | --- |
@@ -52,17 +52,23 @@
 | --- | --- | --- |
 | Hub | `/nswow`、`list`、`mem` | 打开模块、检查加载状态、按模块列出内存并汇总 |
 | Cell | `/nscell`、`help`、`mem` | 显隐团队框架、查看命令、分别显示主体与预览和共享库内存 |
-| Ready | `/nsready`、`start` | 查看职责和就位情况，仅队长或助理可手动发起确认 |
-| Gear | `/nsgear` | 最低耐久低于 20% 时提醒，恢复后可再次触发 |
-| Bags | `/nsbags` | 普通包空位少于 5 格时提醒，材料包单独统计 |
-| Map | `/nsmap`、`save`、`show`、`clear` | 查看坐标，为当前角色保存、查看或清除一个位置 |
-| Pulse | `/nspulse`、`on`、`off`、`reset` | 可拖动的帧率、本地与世界延迟、时钟，每两秒更新，关闭即停 |
+| Ready | `/nsready`、`start`、`missing` | 查看职责和未就位名单，仅队长或助理可手动发起确认 |
+| Gear | `/nsgear`、`detail`、`next`、`off`、`default` | 最低耐久默认低于 20% 提醒，可切换阈值、关闭、恢复默认或查看明细 |
+| Bags | `/nsbags`、`detail`、`next`、`off`、`default` | 默认普通包空位少于 5 格提醒，材料包单独统计，支持分包明细与阈值调整 |
+| Map | `/nsmap`、`save`、`show`、`go`、`clear` | 查看坐标，为当前角色保存、导航或清除位置。旧版文本记录需重新保存才能导航 |
+| Pulse | `/nspulse`、`on`、`off`、`reset`、`stats`、`compact` | 切换紧凑栏，采样最低帧率和峰值世界延迟，每两秒更新，关闭即停 |
 
 Cell 可以独立于第三方团队框架使用。左键选中，右键菜单。输入 `/nscell 5`、`/nscell 20`、`/nscell 40` 打开模拟团队，`/nscell live` 退出。进入战斗自动关闭预览，战斗中保留当前安全按钮，脱战后重新排列。
 
 - `/nscell sort` 切换组内职责排序，`power` 和 `percent` 控制资源条和血量百分比。
 - `/nscell lock` 锁定位置，`reset` 重置位置和缩放，`small`、`normal`、`large` 切换大小。
 - `/nscell bind shift1 2061` 设置 Shift 加左键施法。支持 shift、ctrl、alt 搭配 1 或 2。法术 ID 写 0 可清除，`/nscell bind` 列出绑定。
+
+## 0.6.0 新功能
+
+[38 个模块的操作与验收清单](docs/acceptance-0.6.md)列出每项的使用条件和预期。两种布局都能组合搜索关键词。Cell 编辑器和 `/nscell columns` 可切换每行 8、4、2 个小队，预览与实战共用设置。
+
+31 个工具面板提供 122 个模式，支持滚轮翻页。15 个面板增加快捷筛选，其中 13 个支持文本搜索，背包也可搜索。例如 `/nsfind score` 按队长评分排序，`/nsmeter heal me` 只看本人治疗，`/nsbag gear >=250` 按装等筛选，`/nspin zone 矿` 按名称筛选路线。关闭面板后清除临时筛选。
 
 ## 工具面板
 
@@ -76,57 +82,57 @@ Cell 可以独立于第三方团队框架使用。左键选中，右键菜单。
 
 | 功能 | 命令 | 参数 | 用途 |
 | --- | --- | --- | --- |
-| 光环监控 | `/nsaura` | `buffs` `debuffs` `target` | 查看自身增益、减益和目标减益，显示可读取的剩余时间 |
-| 施法监视 | `/nscast` | `units` `boss` | 查看玩家、目标、焦点及首领的读条和引导 |
+| 光环监控 | `/nsaura` | `buffs` `debuffs` `target` `focus` | 查看自身增益、减益和目标减益，显示可读取的剩余时间 |
+| 施法监视 | `/nscast` | `units` `boss` `party` `raid` | 查看玩家、目标、焦点及首领的读条和引导 |
 | 战斗状态 | `/nscombat` | `live` `history` `on` `off` | 战斗计时、屏幕提示与近期战斗时长 |
 | 首领计时 | `/nsboss` | `timeline` `boss` `attempts` | 首领时间轴、生命值与战斗计时 |
 | 战斗统计 | `/nsmeter` | `damage` `heal` `interrupt` `overall` | 当前伤害、治疗、打断和全程伤害排名 |
-| 姓名板增强 | `/nsplates` | `status` `on` `off` | 为姓名板附加血量百分比，点击启用后生效 |
-| 技能距离 | `/nsrange` | `check` `party` | 输入 /nsrange 法术ID 检查目标及焦点的技能距离 |
+| 姓名板增强 | `/nsplates` | `status` `on` `off` `style` | 为姓名板附加血量百分比，点击启用后生效 |
+| 技能距离 | `/nsrange` | `check` `party` `raid` `outside` | 输入 /nsrange 法术ID 检查目标及焦点的技能距离 |
 
 ### 组队团队
 
 | 功能 | 命令 | 参数 | 用途 |
 | --- | --- | --- | --- |
 | 队伍筛选 | `/nsfind` | `all` `friends` `recent` `score` | 按好友、发布时间或评分过滤系统预创建队伍 |
-| 大秘境 | `/nskeys` | `active` `key` `week` | 计时、死亡罚时、钥石及本周通关 |
-| 副本进度 | `/nslocks` | `raid` `dungeon` `boss` | 副本锁定、已击败首领和重置倒计时 |
-| 团队标记 | `/nsmark` | `target` `pull` | 点击一行标记当前目标或发起团队倒数 |
+| 大秘境 | `/nskeys` | `active` `key` `week` `best` | 计时、死亡罚时、钥石及本周通关 |
+| 副本进度 | `/nslocks` | `raid` `dungeon` `boss` `remaining` | 副本锁定、已击败首领和重置倒计时 |
+| 团队标记 | `/nsmark` | `target` `pull` `focus` `player` | 点击一行标记当前目标或发起团队倒数 |
 
 ### 日常工具
 
 | 功能 | 命令 | 参数 | 用途 |
 | --- | --- | --- | --- |
-| 装备对比 | `/nscompare` | `higher` `all` `lower` | 按部位对比背包与身上装备的装等。点击查看物品。 |
+| 装备对比 | `/nscompare` | `higher` `all` `lower` `equal` | 按部位对比背包与身上装备的装等。点击查看物品。 |
 | 货币上限 | `/nscurrency` | `all` `week` `near` `bag` | 输入 /nscurrency 名称 搜索已展开的货币，可查看周上限和背包追踪。 |
 | 背包浏览 | `/nsbag` | `all` `gear` `junk` `reagent` | 按物品名搜索，筛选装备和灰色物品，点击查看详情 |
-| 金币账本 | `/nsgold` | `balance` `history` | 角色余额、收入、支出与最近 40 笔变动 |
+| 金币账本 | `/nsgold` | `balance` `history` `session` `today` | 角色余额、收入、支出与最近 40 笔变动 |
 | 邮件管理 | `/nsmail` | `inbox` `urgent` `items` `cod` | 查看即将到期邮件、附件及付款取件金额 |
 | 拍卖追踪 | `/nsah` | `owned` `unit` `bids` `expires` | 查看自己的拍卖、单价、出价与到期时间 |
-| 随从任务 | `/nsmissions` | `active` `ready` `offers` | 查看要塞、船坞、职业大厅、阵营与盟约任务。仅供查看。 |
+| 随从任务 | `/nsmissions` | `active` `ready` `offers` `summary` | 查看要塞、船坞、职业大厅、阵营与盟约任务。仅供查看。 |
 | 制造订单 | `/nsorders` | `tips` `npc` `ready` `expires` | 查看已加载订单的佣金和剩余时间，筛选 NPC 订单。仅供查看。 |
 | 宠物收藏 | `/nspets` | `all` `star` `train` `trade` | 用 /nspets 名称 搜索宠物。按收藏、待练级或可交易筛选。 |
-| 交易核对 | `/nstrade` | `both` `mine` `theirs` | 核对交易双方的金币、物品和数量 |
-| 商人助手 | `/nsvendor` | `review` `service` | 查看灰色物品和修理费，在商人处点击操作并确认 |
+| 交易核对 | `/nstrade` | `both` `mine` `theirs` `review` | 核对交易双方的金币、物品和数量 |
+| 商人助手 | `/nsvendor` | `review` `service` `value` `damaged` | 查看灰色物品和修理费，在商人处点击操作并确认 |
 
 ### 地图任务
 
 | 功能 | 命令 | 参数 | 用途 |
 | --- | --- | --- | --- |
-| NPC 对话 | `/nsdialog` | `active` `offers` `options` | 查看当前 NPC 的选项和任务进度，点击已接任务切换追踪。 |
+| NPC 对话 | `/nsdialog` | `active` `offers` `options` `turnin` | 查看当前 NPC 的选项和任务进度，点击已接任务切换追踪。 |
 | 地图笔记 | `/nspin` | `zone` `all` `save` `remove` | 点击记录导航。输入 /nspin 45 32 名称 添加坐标。 |
 | 任务日志 | `/nsquest` | `all` `watch` `done` `route` | 点击切换任务追踪，在导航页点击任务设置路线 |
-| 稀有雷达 | `/nsrare` | `near` `zone` `alive` | 显示客户端可见的稀有、宝箱和地图事件，点击导航 |
+| 稀有雷达 | `/nsrare` | `near` `zone` `alive` `closest` | 显示客户端可见的稀有、宝箱和地图事件，点击导航 |
 | 世界任务 | `/nsworld` | `zone` `soon` `watched` | 当前区域世界任务、剩余时间与点击导航 |
 
 ### 界面增强
 
 | 功能 | 命令 | 参数 | 用途 |
 | --- | --- | --- | --- |
-| 动作条审计 | `/nsslots` | `diff` `layout` `save` | 保存 120 格快照并比对变动，不覆盖动作条 |
-| 装备属性 | `/nsstats` | `level` `wear` `stats` | 逐件查看装等、耐久、副属性和基础属性 |
-| 物品提示 | `/nstip` | `status` `on` `off` | 可选在物品提示框显示编号、装等和持有数量 |
-| 密语收件箱 | `/nswhisper` | `inbox` `on` `off` | 手动开启，仅在本次登录保留 30 条密语。点击查看，关闭记录即清除。 |
+| 动作条审计 | `/nsslots` | `diff` `layout` `save` `gaps` | 保存 120 格快照并比对变动，不覆盖动作条 |
+| 装备属性 | `/nsstats` | `level` `wear` `stats` `weak` | 逐件查看装等、耐久、副属性和基础属性 |
+| 物品提示 | `/nstip` | `status` `on` `off` `details` | 可选在物品提示框显示编号、装等和持有数量 |
+| 密语收件箱 | `/nswhisper` | `inbox` `on` `off` `senders` | 手动开启，仅在本次登录保留 30 条密语。点击查看，关闭记录即清除。 |
 
 ## 构建
 

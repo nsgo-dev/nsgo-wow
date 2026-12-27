@@ -8,5 +8,12 @@
   "hud": "Combat HUD",
   "last": "Last combat",
   "empty": "No data yet",
-  "listTitle": "Combat status"
+  "listTitle": "Combat status",
+  "option1": "Last 20",
+  "option2": "Last 5",
+  "option3": "Last 10",
+  "results": "Rows · %d",
+  "mean": "Average duration",
+  "best": "Longest fight",
+  "sum": "Total combat time"
 }

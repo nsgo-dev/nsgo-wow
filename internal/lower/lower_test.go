@@ -14,7 +14,7 @@ func TestRejectUnsupportedAdapters(t *testing.T) {
 	}
 	dir := t.TempDir()
 	for _, body := range []string{
-		"Call()", "Call(Name)", "Call(\"invalid-api\")", "Call(\"print\", missing)", "Call(\"print\", Cat())",
+		"a,b:=Results2(World);Call(\"print\",a,b)", "Call()", "Call(Name)", "Call(\"invalid-api\")", "Call(\"print\", missing)", "Call(\"print\", Cat())",
 		"switch Name {case \"a\": Call(\"print\",Name)}",
 	} {
 		path := filepath.Join(dir, "main.go")

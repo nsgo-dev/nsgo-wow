@@ -6,5 +6,12 @@
   "empty": "请在拍卖行打开我的拍卖。",
   "listTitle": "拍卖追踪",
   "description": "查看自己的拍卖、单价、出价与到期时间",
-  "category": "日常"
+  "category": "日常",
+  "option1": "所有拍卖",
+  "option2": "两小时内到期",
+  "option3": "多件堆叠",
+  "results": "共 %d 行",
+  "total": "在售总价",
+  "bidTotal": "出价合计",
+  "unsold": "无一口价"
 }

@@ -4,5 +4,10 @@
   "recent": "Last 5m",
   "score": "Score",
   "empty": "Run a search in Group Finder first.",
-  "listTitle": "Group finder"
+  "listTitle": "Group finder",
+  "option1": "Any score",
+  "option2": "1500+",
+  "option3": "2500+",
+  "results": "Rows · %d",
+  "details": "Members %d · age %d min · required item level %d"
 }

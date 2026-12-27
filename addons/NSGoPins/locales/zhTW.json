@@ -15,7 +15,8 @@
   "clearRoute": "結束路線",
   "treasure": "寶箱",
   "rare": "稀有怪",
-  "hint": "按儲存順序導覽至本區各點",
+  "hint": "用 /nspin 名稱 篩選路線",
   "finish": "路線完成",
-  "blocked": "此地圖無法設定導航"
+  "blocked": "此地圖無法設定導航",
+  "filterLabel": "路線篩選"
 }

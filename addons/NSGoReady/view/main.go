@@ -5,6 +5,7 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 var ready int
 var no int
 var waiting int
+var missing V
 
 func report(kind, arg string) {
 	if kind == "start" {
@@ -21,6 +22,18 @@ func report(kind, arg string) {
 		}
 		return
 	}
+	if kind == "missing" && missing.Has() {
+		if !missing.Get(1).Has() {
+			Call("print", L("clear"))
+			return
+		}
+		j := 1
+		for missing.Get(j).Has() {
+			Call("print", missing.Get(j))
+			j++
+		}
+		return
+	}
 	if kind == "summary" {
 		Call("print", Format(L("summary"), ready, no, waiting))
 		return
@@ -30,6 +43,9 @@ func report(kind, arg string) {
 	tanks := 0
 	heals := 0
 	damage := 0
+	if kind == "snapshot" || kind == "missing" {
+		missing = Table()
+	}
 	ready = 0
 	no = 0
 	waiting = 0
@@ -55,6 +71,18 @@ func report(kind, arg string) {
 		}
 		status := Call("GetReadyCheckStatus", unit)
 		if !World.Get("issecretvalue").Has() || !Call("issecretvalue", status).Has() {
+			if kind == "snapshot" || kind == "missing" {
+				connected := Call("UnitIsConnected", unit)
+				player := Call("UnitName", unit)
+				safe := World.Get("NSGoWoW").Get("safe")
+				if safe.Invoke(player).Has() && player.Has() && safe.Invoke(connected).Has() && (!connected.Has() || Text(status) == "notready" || Text(status) == "waiting") {
+					label := L("absent")
+					if connected.Has() && Text(status) == "waiting" {
+						label = L("pending")
+					}
+					Call("table.insert", missing, Cat(label, "  ·  ", player))
+				}
+			}
 			if Text(status) == "ready" {
 				ready++
 			} else if Text(status) == "notready" {
@@ -64,6 +92,11 @@ func report(kind, arg string) {
 			}
 		}
 		i++
+	}
+	if kind == "missing" {
+		report("missing", "")
+		missing = Wrap(nil)
+		return
 	}
 	if kind == "report" {
 		Call("print", Format(L("roles"), n, tanks, heals, damage, ready, waiting))

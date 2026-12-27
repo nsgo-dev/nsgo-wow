@@ -6,5 +6,11 @@
   "yes": "On",
   "no": "Off",
   "empty": "No data yet",
-  "listTitle": "Whisper inbox"
+  "listTitle": "Whisper inbox",
+  "senders": "Senders",
+  "option1": "All messages",
+  "option2": "Sender only",
+  "option3": "Message only",
+  "results": "Rows · %d",
+  "people": "Senders"
 }

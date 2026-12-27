@@ -31,7 +31,13 @@ With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`.
 
 Go combines the [observatory painting](internal/skin/observatory.png), original line icons, thumbnails and controls into one 1024 × 512 texture at build time. EveryAPI generated the painting with gpt-image-2 using [this prompt](internal/skin/observatory.txt). Builds need no image service or API credentials. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
 
-## Profiles and tools in 0.5.0
+## What changed in 0.6.0
+
+The 31 tool panels now have 122 modes and mouse wheel paging. Fifteen panels offer quick filters. Thirteen of these and the bag browser also support text search. Type a mode before the query, for example `/nsbag gear >=250` or `/nsfind score raid`. Closing a panel clears temporary filters. Both Hub layouts accept multiple search terms in any order. Use `/nscell columns` or the Cell editor to switch between 8, 4 and 2 groups per row.
+
+See the [in-game checklist for all 38 modules](docs/acceptance-0.6.md) (Chinese). Client permissions, combat restrictions and real memory use require in-game validation.
+
+## Profiles and tools
 
 Keep all 66 folders for a full install. There are 38 modules, a shared runtime and 27 on-demand components. Restart the game after installing the new components. Disabled components can be restored from the game's AddOns list.
 
@@ -61,11 +67,11 @@ The suite follows the client language by default. English, Simplified Chinese an
 | --- | --- | --- |
 | Hub | `/nswow` | Open the panel. Use `list` to list modules and `mem` to report memory, counting the runtime once. |
 | Cell | `/nscell` | Toggle raid frames. Use `help` for controls and `mem` for the frame, preview and runtime breakdown. |
-| Ready | `/nsready` | Report group roles and ready status. Leaders and assistants can use `start` to begin a check. |
-| Gear | `/nsgear` | Check the lowest durability. Warns when it falls below 20%. |
-| Bags | `/nsbags` | Show bag and reagent capacity. Warns below five free regular slots. |
-| Map | `/nsmap` | Show coordinates. Use `save`, `show` or `clear` for one saved location per character. |
-| Pulse | `/nspulse` | Toggle a draggable FPS, latency and time display. Supports `on`, `off` and `reset`. |
+| Ready | `/nsready` | Report group roles and ready status. Leaders and assistants can use `start` to begin a check. Use missing to review absentees. |
+| Gear | `/nsgear` | Cycle durability warnings with next, disable with off, restore 20% with default and inspect damaged slots with detail. |
+| Bags | `/nsbags` | Cycle free-slot warnings with next, disable with off, restore five with default and inspect each bag with detail. |
+| Map | `/nsmap` | Save a point with save and navigate with go. Re-save older text-only points. |
+| Pulse | `/nspulse` | Use compact for a narrow bar and stats for session minimum FPS and peak world latency. |
 
 ### Raid frames
 
@@ -91,57 +97,57 @@ To spend personal gold on repairs or sell all junk, click the same merchant acti
 
 | Tool | Command | Modes | Use |
 | --- | --- | --- | --- |
-| Aura monitor | `/nsaura` | `buffs` `debuffs` `target` | Player buffs, debuffs and target debuffs with remaining durations when available |
-| Cast monitor | `/nscast` | `units` `boss` | Player, target, focus and boss cast names and channel status |
-| Combat status | `/nscombat` | `live` `history` `on` `off` | Combat stopwatch, on-screen indicator and recent durations |
-| Boss timers | `/nsboss` | `timeline` `boss` `attempts` | Game timeline, boss health and encounter attempts |
-| Combat meter | `/nsmeter` | `damage` `heal` `interrupt` `overall` | Damage, healing, interrupts and overall damage |
-| Nameplates | `/nsplates` | `status` `on` `off` | Add health percentages above visible nameplates. Activate under Enable. |
-| Spell range | `/nsrange` | `check` `party` | Enter /nsrange spellID to test your chosen spell on target and focus |
+| Aura monitor | `/nsaura` | `buffs` `debuffs` `target` `focus` | Inspect stacks and filter visible auras by name or remaining duration. |
+| Cast monitor | `/nscast` | `units` `boss` `party` `raid` | Separate casts from channels and see timing and interruptibility when available. |
+| Combat status | `/nscombat` | `live` `history` `on` `off` | Compare mean, total and longest combat duration over 5, 10 or 20 fights. |
+| Boss timers | `/nsboss` | `timeline` `boss` `attempts` | Review attempts, mean and longest duration across up to 20 new attempts. |
+| Combat meter | `/nsmeter` | `damage` `heal` `interrupt` `overall` | Append me to a metric to isolate your own row. Select it after combat for spell details. |
+| Nameplates | `/nsplates` | `status` `on` `off` `style` | Adjust the health percentage font size and its position above or below nameplates. |
+| Spell range | `/nsrange` | `check` `party` `raid` `outside` | Use a learned spell ID to check party or raid range. Unknown results stay separate. |
 
 ### Group and raid
 
 | Tool | Command | Modes | Use |
 | --- | --- | --- | --- |
-| Group finder | `/nsfind` | `all` `friends` `recent` `score` | Filter existing group finder results by friends, age or score |
-| Mythic+ | `/nskeys` | `active` `key` `week` | Active dungeon timer, deaths, keystone and weekly runs |
-| Lockouts | `/nslocks` | `raid` `dungeon` `boss` | Saved raids and dungeons, boss progress and reset time |
-| Raid markers | `/nsmark` | `target` `pull` | Click a row to mark your target or start a group countdown |
+| Group finder | `/nsfind` | `all` `friends` `recent` `score` | Sort loaded groups by leader score, filter at 1500 or 2500 and inspect requirements. |
+| Mythic+ | `/nskeys` | `active` `key` `week` `best` | Review weekly best completed runs per dungeon and live time left or overtime. |
+| Lockouts | `/nslocks` | `raid` `dungeon` `boss` `remaining` | Filter by instance, unfinished progress or a reset within 24 hours. See remaining bosses. |
+| Raid markers | `/nsmark` | `target` `pull` `focus` `player` | See and change target, focus and self markers. Raid permissions apply. |
 
 ### Daily tools
 
 | Tool | Command | Modes | Use |
 | --- | --- | --- | --- |
-| Gear comparison | `/nscompare` | `higher` `all` `lower` | Compare bag item levels with equipped slots. Click an item to inspect. |
-| Currency caps | `/nscurrency` | `all` `week` `near` `bag` | Filter visible currencies by name, weekly cap or backpack tracking. |
-| Bag browser | `/nsbag` | `all` `gear` `junk` `reagent` | Search by name, filter gear and junk, click a row for its tooltip |
-| Gold ledger | `/nsgold` | `balance` `history` | Character balance, income, spending and the last 40 changes |
-| Mail manager | `/nsmail` | `inbox` `urgent` `items` `cod` | Review expiring letters, attachments and COD before collecting mail |
-| Auction tracker | `/nsah` | `owned` `unit` `bids` `expires` | Check owned auctions, per-item prices, bids and expiry |
-| Mission tables | `/nsmissions` | `active` `ready` `offers` | Check garrison, class hall, BfA and covenant missions. Read only. |
-| Crafting orders | `/nsorders` | `tips` `npc` `ready` `expires` | See loaded crafting orders, tips and time remaining. No automatic claims. |
-| Pet collection | `/nspets` | `all` `star` `train` `trade` | Use /nspets name. Filter by favorites, training level or tradability. |
-| Trade review | `/nstrade` | `both` `mine` `theirs` | Compare both sides of an open trade including gold and item quantities |
-| Vendor helper | `/nsvendor` | `review` `service` | Review junk and repair costs. Click an action at a merchant to confirm it. |
+| Gear comparison | `/nscompare` | `higher` `all` `lower` `equal` | Find equal-level alternatives and narrow by rings and trinkets or weapons and off-hands. |
+| Currency caps | `/nscurrency` | `all` `week` `near` `bag` | Show remaining capacity or capped currencies, including weekly caps. |
+| Bag browser | `/nsbag` | `all` `gear` `junk` `reagent` | Search by name, item ID or a gear level floor such as `>=250` in bags or open bank tabs. |
+| Gold ledger | `/nsgold` | `balance` `history` `session` `today` | Compare current session and local day totals, including signed net change. |
+| Mail manager | `/nsmail` | `inbox` `urgent` `items` `cod` | Search by sender or subject, filter unread or money mail and count attachments. |
+| Auction tracker | `/nsah` | `owned` `unit` `bids` `expires` | Sort by unit price, inspect totals and filter stacks or listings ending within two hours. |
+| Mission tables | `/nsmissions` | `active` `ready` `offers` `summary` | Compare active, completed and offered missions by expansion. |
+| Crafting orders | `/nsorders` | `tips` `npc` `ready` `expires` | Rank loaded orders by tip or expiry and total tips and fulfillable orders. |
+| Pet collection | `/nspets` | `all` `star` `train` `trade` | Search species, custom names or IDs and filter duplicate or wild pets. |
+| Trade review | `/nstrade` | `both` `mine` `theirs` `review` | Review stack and item counts on both sides plus net gold before accepting. |
+| Vendor helper | `/nsvendor` | `review` `service` `value` `damaged` | Rank junk stacks by value, review totals and check equipped gear needing repairs. |
 
 ### Maps and quests
 
 | Tool | Command | Modes | Use |
 | --- | --- | --- | --- |
-| NPC dialogue | `/nsdialog` | `active` `offers` `options` | Read current NPC options and quest states. Click a quest to track it after accepting. |
-| Map notes | `/nspin` | `zone` `all` `save` `remove` | Click a saved point to navigate. Use /nspin 45 32 label for custom coordinates. |
-| Quest journal | `/nsquest` | `all` `watch` `done` `route` | Click to toggle tracking, or select Route and click a quest to navigate |
-| Rare radar | `/nsrare` | `near` `zone` `alive` | Live treasures, rares and map events provided by the client. Click to navigate. |
-| World quests | `/nsworld` | `zone` `soon` `watched` | Current zone tasks, time remaining and click-to-route map pins |
+| NPC dialogue | `/nsdialog` | `active` `offers` `options` `turnin` | Find turn-ins, repeatable offers and non-trivial quests at the current NPC. |
+| Map notes | `/nspin` | `zone` `all` `save` `remove` | Filter a saved route by name, for example `/nspin zone Ore`. Save with `/nspin 45 32 Ore`. |
+| Quest journal | `/nsquest` | `all` `watch` `done` `route` | Search quest titles, inspect individual objectives, toggle tracking or navigate. |
+| Rare radar | `/nsrare` | `near` `zone` `alive` `closest` | Sort visible markers by normalized map distance, then narrow to rares or treasures. |
+| World quests | `/nsworld` | `zone` `soon` `watched` | Sort world quests by expiry, navigate or toggle tracking in the current zone. |
 
 ### Interface
 
 | Tool | Command | Modes | Use |
 | --- | --- | --- | --- |
-| Action bars | `/nsslots` | `diff` `layout` `save` | Save a 120-slot snapshot and compare changes without modifying buttons |
-| Equipment stats | `/nsstats` | `level` `wear` `stats` | Item levels, durability, secondary stats and attributes |
-| Item tooltip | `/nstip` | `status` `on` `off` | Opt in to item ID, level and owned count on item tooltips |
-| Whisper inbox | `/nswhisper` | `inbox` `on` `off` | Opt in for this session. Off clears all messages. Click a row to read locally. |
+| Action bars | `/nsslots` | `diff` `layout` `save` `gaps` | Check empty or missing actions against a snapshot and see occupied and repeated slot counts. |
+| Equipment stats | `/nsstats` | `level` `wear` `stats` `weak` | Find equipment below the equipped average, lowest item level and durability percentages. |
+| Item tooltip | `/nstip` | `status` `on` `off` `details` | Choose owned and bag counts, vendor price and stack size after enabling item details. |
+| Whisper inbox | `/nswhisper` | `inbox` `on` `off` `senders` | Opt in with on, group by sender or search message text. Off clears all messages. |
 
 ## Build and test
 
@@ -189,4 +195,4 @@ Each add-on has its own program state, register pool, callbacks and private tabl
 
 Cell uses NSGo to calculate grid geometry at build time. Its widget adapter coalesces unit events per frame and sends health and power values directly to native controls. Hub and Cell load their extra panels on demand. Pulse stops its ticker when hidden.
 
-The VM supports a subset of Go. The separate adapter compiler in internal/lower checks Go types and accepts a dot import of packages/native, simple variables, functions, conditionals and condition-only loops. Use Cat to concatenate text, Nth for multiple return values and Has for client truthiness.
+The VM supports a subset of Go. The separate adapter compiler in internal/lower checks Go types and accepts a dot import of packages/native, simple variables, functions, conditionals and condition-only loops. Use Cat to concatenate text, Nth for a single indexed return or ResultsN(Call(...)) in a short declaration to capture several results with one API read and Has for client truthiness.

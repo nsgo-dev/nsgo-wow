@@ -206,6 +206,11 @@ func TestCombatAndLedger(t *testing.T) {
 	})))
 	c.cmd("Meter", "heal")
 	c.checkText("Meter", 1, "left", "Healer")
+	src.RawSetString("isLocalPlayer", lua.LTrue)
+	c.GetField(data, "combatSources").(*lua.LTable).Append(c.fields(lua.LString("name"), lua.LString("Other"), lua.LString("totalAmount"), lua.LNumber(20)))
+	c.cmd("Meter", "heal me")
+	c.checkCount("Meter", 1)
+	c.checkText("Meter", 1, "left", "Healer")
 	if c.GetField(c.row("Meter", 1).RawGetString("bar"), "shown") != lua.LTrue {
 		t.Fatal("missing meter bar")
 	}
@@ -219,6 +224,9 @@ func TestCombatAndLedger(t *testing.T) {
 	c.checkText("Combat", 1, "right", "01:15")
 	c.cmd("Encounter", "attempts")
 	c.checkText("Encounter", 1, "right", "01:15")
+	c.checkText("Encounter", 2, "right", "01:15")
+	c.cmd("Combat", "live")
+	c.checkText("Combat", 5, "right", "01:15")
 	for _, money := range []int{100, 180, 180, 150} {
 		c.SetGlobal("GetMoney", c.result(lua.LNumber(money)))
 		c.event("PLAYER_MONEY")
@@ -227,6 +235,14 @@ func TestCombatAndLedger(t *testing.T) {
 	if c.GetField(db, "in") != lua.LNumber(80) || c.GetField(db, "out") != lua.LNumber(30) || c.GetField(db, "n") != lua.LNumber(2) {
 		t.Fatal("ledger balance or duplicate events")
 	}
+	c.SetGlobal("GetCoinTextureString", c.fn(func(l *lua.LState) int { l.Push(l.Get(1)); return 1 }))
+	c.cmd("Ledger", "today")
+	c.checkText("Ledger", 4, "right", "+50")
+	c.SetGlobal("date", c.result(lua.LString("next day")))
+	c.cmd("Ledger", "today")
+	c.checkText("Ledger", 5, "right", "0")
+	c.cmd("Ledger", "session")
+	c.checkText("Ledger", 5, "right", "2")
 }
 
 func TestWhisperPrivacy(t *testing.T) {
@@ -245,6 +261,12 @@ func TestWhisperPrivacy(t *testing.T) {
 	if c.board("Whisper").RawGetString("n") != lua.LNumber(2) {
 		t.Fatal("pre-opt-in message retained")
 	}
+	send("again")
+	c.cmd("Whisper", "senders ally")
+	c.checkCount("Whisper", 2)
+	c.checkText("Whisper", 2, "right", "2  ·  12:30")
+	c.extra("Whisper", 3)
+	c.checkCount("Whisper", 1)
 	c.cmd("Whisper", "off")
 	send("after")
 	c.cmd("Whisper", "on")
@@ -273,8 +295,17 @@ func TestKeystoneAndCompare(t *testing.T) {
 	c.checkText("Keys", 3, "right", "01:15")
 	c.checkText("Keys", 5, "right", "00:10")
 	c.checkText("Keys", 6, "left", "Affix")
+	c.checkText("Keys", 7, "right", "28:45")
 	c.cmd("Keys", "week")
 	c.checkText("Keys", 1, "right", "+6  30:50")
+	runs := c.NewTable()
+	for _, sec := range []int{1680, 1600, 1590} {
+		runs.Append(c.fields(s("mapChallengeModeID"), n(10), s("level"), n(7), s("durationSec"), n(sec), s("completed"), lua.LBool(sec != 1590)))
+	}
+	c.SetField(c.GetGlobal("C_MythicPlus"), "GetRunHistory", c.result(runs))
+	c.cmd("Keys", "best")
+	c.checkCount("Keys", 1)
+	c.checkText("Keys", 1, "right", "+7  26:40")
 	c.SetGlobal("GetInventoryItemLink", c.fn(func(l *lua.LState) int {
 		switch l.CheckInt(2) {
 		case 11:
@@ -298,11 +329,24 @@ func TestKeystoneAndCompare(t *testing.T) {
 		if l.CheckInt(1) != 0 || l.CheckInt(2) != 1 {
 			return 0
 		}
-		l.Push(c.fields(s("itemID"), n(42), s("hyperlink"), s("new")))
+		l.Push(c.fields(s("itemID"), n(42), s("hyperlink"), s("new"), s("stackCount"), n(1)))
 		return 1
 	}))
 	c.cmd("Compare", "higher")
 	c.checkText("Compare", 1, "right", "100 → 107  (+7)")
+	c.extra("Compare", 3)
+	c.checkCount("Compare", 0)
+	c.extra("Compare", 2)
+	c.checkCount("Compare", 1)
+	c.cmd("Inventory", "gear >=107")
+	c.checkCount("Inventory", 1)
+	c.cmd("Inventory", "gear >=108")
+	c.checkCount("Inventory", 0)
+	c.SetGlobal("GetAverageItemLevel", c.result(n(110), n(105)))
+	c.cmd("Stats", "weak")
+	c.checkCount("Stats", 2)
+	c.checkText("Stats", 1, "left", "ring1")
+	c.checkText("Stats", 2, "right", "100")
 	c.cmd("Compare", "lower")
 	if c.board("Compare").RawGetString("n") != n(0) {
 		t.Fatal("wrong comparison")

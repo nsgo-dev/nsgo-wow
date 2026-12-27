@@ -5,5 +5,10 @@
   "start": "Start countdown",
   "stop": "Cancel countdown",
   "empty": "No data yet",
-  "listTitle": "Raid markers"
+  "listTitle": "Raid markers",
+  "focus": "Focus",
+  "player": "Self",
+  "missing": "No unit selected",
+  "marked": "Current",
+  "permission": "Raid leader or assistant required"
 }

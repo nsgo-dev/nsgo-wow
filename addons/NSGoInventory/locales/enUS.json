@@ -10,6 +10,7 @@
   "bank": "Bank tabs",
   "bags": "Bags",
   "visit": "Open bank first",
-  "search": "Name / ID",
-  "clear": "Clear search"
+  "search": "Name, ID or >=250",
+  "clear": "Clear search",
+  "syntax": "Name / ID / ≥ ilvl"
 }

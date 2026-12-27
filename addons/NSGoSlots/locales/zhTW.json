@@ -8,5 +8,10 @@
   "blocked": "戰鬥中無法使用",
   "listTitle": "快捷列檢查",
   "description": "儲存 120 格快照並比對變動，不覆寫快捷列",
-  "category": "介面"
+  "category": "介面",
+  "gaps": "空缺技能",
+  "emptySlot": "未放置",
+  "filled": "已用欄位",
+  "missing": "原技能缺失",
+  "duplicate": "重複欄位"
 }

@@ -111,6 +111,9 @@ func refreshBoard(b V) {
 		b.Get("render").Invoke(b, b.Get("mode"))
 		n = Number(b.Get("n"))
 	}
+	if b.Get("choice").Has() {
+		paintFilters(b)
+	}
 	start := Number(b.Get("page")) * limit
 	i := n - start + 1
 	for i <= 9 {
@@ -240,6 +243,19 @@ func allocateBoard() V {
 			refreshBoard(self)
 		}
 	})
+	b.Do("EnableMouseWheel", true)
+	b.Do("SetScript", "OnMouseWheel", func(self V, delta float64) {
+		page := Number(self.Get("page"))
+		if delta > 0 && page > 0 {
+			page--
+		} else if delta < 0 && (page+1)*Number(self.Get("limit")) < Number(self.Get("n")) {
+			page++
+		} else {
+			return
+		}
+		self.Set("page", page)
+		refreshBoard(self)
+	})
 	b.Set("title", textAt(b, 12, 10, 320, "LEFT"))
 	tool(b, 339, 8, 27, "×", Wrap(func() { b.Do("Hide") }))
 	b.Set("modes", Table())
@@ -358,6 +374,9 @@ func openBoard(meta, impl V, arg string) {
 			Call("print", Cat("NSGo  ", opt, "  ", meta.Get("messages").Get("loadFailure")))
 			return
 		}
+		// Release the registration-only dictionary and share the full
+		// localized view with Hub and subsequent instances of this panel.
+		meta.Set("messages", impl.Get("messages"))
 		World.Set(opt, true)
 	}
 	if !b.Has() {
@@ -365,20 +384,27 @@ func openBoard(meta, impl V, arg string) {
 		windows.Set(id, b)
 	}
 	mode := Text(meta.Get("mode1"))
+	query := arg
+	first := Call("string.match", arg, "^%S+")
+	// Only parse a mode prefix for views that accept a query. Keep actions
+	// such as enabling message capture restricted to exact commands.
+	allow := b.Get("filter").Has() || Text(id) == "NSGoMeter" || Text(id) == "NSGoPins" || Text(id) == "NSGoRange"
 	i := 1
 	for i <= 4 {
 		key := meta.Get(Cat("mode", i))
 		if key.Has() && arg == Text(key) {
 			mode = arg
+			query = ""
+		} else if allow && key.Has() && key == first && Text(key) != "on" && Text(key) != "off" && Text(key) != "clear" {
+			mode = Text(key)
+			query = Text(Call("string.gsub", arg, "^%S+%s+", ""))
 		}
 		i++
 	}
-	b.Set("query", "")
-	if arg != "" && arg != mode {
-		b.Set("query", arg)
-	}
+	b.Set("query", query)
 	if b.Get("filter").Has() {
 		b.Get("edit").Do("SetText", b.Get("query"))
+		b.Get("searchHint").Do("SetShown", Text(b.Get("query")) == "")
 	}
 	changeMode(b, mode)
 }

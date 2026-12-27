@@ -77,9 +77,10 @@ func (c *Compiler) Compile(dir string, in Inputs) ([]byte, error) {
 	w.t("local", "v_Name", ",", "v_Private", "=", "...", ";")
 	if in.Deferred != "" {
 		// The options TOC has a different namespace. Bind the original module's
-		// private table so callbacks see the same Name, events and translations.
+		// private table so callbacks see the same Name and subscriptions.
 		w.t("v_Name", "=", quote(in.Deferred), ";", "v_Private", "=", "_G", "[", quote("NSGoWoW"), "]", "[", quote("registry"), "]", "[", "v_Name", "]", "[", quote("view"), "]", ";")
-	} else if len(in.Locales) > 0 {
+	}
+	if len(in.Locales) > 0 {
 		w.localize()
 	}
 	var syntax []*ast.File
@@ -254,6 +255,22 @@ func (w *writer) stmt(stmt ast.Stmt) {
 			w.t("local")
 		} else if v.Tok != token.ASSIGN {
 			w.fail(v, "use plain assignment")
+		}
+		if len(v.Lhs) > 1 && v.Tok == token.DEFINE && len(v.Rhs) == 1 {
+			// Use one native call for a consistent snapshot. Requiring a fresh
+			// declaration keeps discarded values local to this block.
+			if wrap, ok := v.Rhs[0].(*ast.CallExpr); ok && len(wrap.Args) == 1 {
+				if f, ok := wrap.Fun.(*ast.Ident); ok && f.Name == "Results"+strconv.Itoa(len(v.Lhs)) {
+					if c, ok := wrap.Args[0].(*ast.CallExpr); ok {
+						if name, ok := c.Fun.(*ast.Ident); ok && name.Name == "Call" {
+							w.list(v.Lhs)
+							w.t("=")
+							w.call(c, true)
+							return
+						}
+					}
+				}
+			}
 		}
 		if len(v.Lhs) != 1 || len(v.Rhs) != 1 {
 			w.fail(v, "assign one value at a time")
@@ -435,6 +452,9 @@ func (w *writer) call(v *ast.CallExpr, multi bool) {
 				w.expr(x)
 			}
 			w.t(")")
+			return
+		case "Results2", "Results3", "Results4", "Results8", "Results9", "Results12":
+			w.fail(v, "use ResultsN(Call(...)) in a short declaration")
 			return
 		case "Nth":
 			c, ok := a[1].(*ast.CallExpr)

@@ -9,9 +9,22 @@ func location(kind, arg string) {
 		Call("print", L("cleared"))
 		return
 	}
+	if arg == "go" {
+		mark := World.Get(key)
+		if Call("type", mark) == Wrap("table") && World.Get("NSGoWoW").Get("waypoint").Invoke(mark.Get("id"), mark.Get("x"), mark.Get("y")).Has() {
+			Call("print", L("nav"))
+		} else {
+			Call("print", L("blocked"))
+		}
+		return
+	}
 	if arg == "show" {
 		if World.Get(key).Has() {
-			Call("print", Cat(L("last"), World.Get(key)))
+			mark := World.Get(key)
+			if Call("type", mark) == Wrap("table") {
+				mark = mark.Get("text")
+			}
+			Call("print", Cat(L("last"), mark))
 		} else {
 			Call("print", L("usage"))
 		}
@@ -26,7 +39,12 @@ func location(kind, arg string) {
 			if !World.Get("issecretvalue").Has() || (!Call("issecretvalue", x).Has() && !Call("issecretvalue", y).Has()) {
 				spot := Format("%s  %.1f, %.1f  (#%d)", Call("GetZoneText"), 100*Number(x), 100*Number(y), id)
 				if arg == "save" {
-					World.Set(key, spot)
+					mark := Table()
+					mark.Set("text", spot)
+					mark.Set("id", id)
+					mark.Set("x", x)
+					mark.Set("y", y)
+					World.Set(key, mark)
 					spot = Cat(L("saved"), spot)
 				}
 				Call("print", Cat("NSGo Map  ", spot))

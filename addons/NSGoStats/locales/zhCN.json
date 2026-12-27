@@ -10,5 +10,8 @@
   "empty": "暂无数据",
   "listTitle": "装备属性",
   "description": "逐件查看装等、耐久、副属性和基础属性",
-  "category": "界面"
+  "category": "界面",
+  "weak": "低装等",
+  "lowest": "最低装等",
+  "percent": "耐久百分比"
 }

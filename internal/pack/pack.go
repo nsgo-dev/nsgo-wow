@@ -268,6 +268,15 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 		}
 		f[opt+"/Options.lua"] = data
 		b.toc(f, opt, a.Version, a.Icon, listing, "## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
+		// Hub needs the mode names for search before a panel has ever
+		// opened. Keep only registration labels until the view loads.
+		for code, dict := range locales {
+			menu := map[string]string{"category": dict["category"], "loadFailure": dict["loadFailure"]}
+			for _, mode := range a.Modes {
+				menu[mode] = dict[mode]
+			}
+			locales[code] = menu
+		}
 		viewDir = filepath.Join(b.Root, "packages/deferred")
 	}
 	view, err := b.compiler.Compile(viewDir, lower.Inputs{Config: cfg, Locales: locales})

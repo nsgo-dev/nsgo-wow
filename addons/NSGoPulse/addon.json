@@ -2,7 +2,7 @@
   "title": "NSGo Pulse",
   "category": "UI",
   "command": "nspulse",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Draggable frame rate, latency and clock display",
   "action": "",
   "icon": "INV_Misc_PocketWatch_01"

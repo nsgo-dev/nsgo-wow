@@ -9,6 +9,16 @@ func itemType(link V) string {
 	}
 	return kind
 }
+func matchesSlot(b V, kind string) bool {
+	choice := Number(b.Get("choice"))
+	if choice == 2 {
+		return kind == "INVTYPE_FINGER" || kind == "INVTYPE_TRINKET"
+	}
+	if choice == 3 {
+		return Call("string.find", kind, "WEAPON", 1, true).Has() || Call("string.find", kind, "RANGED", 1, true).Has() || kind == "INVTYPE_SHIELD" || kind == "INVTYPE_HOLDABLE"
+	}
+	return true
+}
 func render(b V, mode string) {
 	if Call("InCombatLockdown").Has() {
 		b.Get("row").Invoke(L("blocked"), "")
@@ -38,13 +48,15 @@ func render(b V, mode string) {
 			item := Call("C_Container.GetContainerItemInfo", bag, j)
 			if item.Has() && item.Get("hyperlink").Has() && Call("C_Item.IsEquippableItem", item.Get("itemID")).Has() {
 				link := item.Get("hyperlink")
-				equipped := levels.Get(itemType(link))
-				if equipped.Has() {
+				kind := itemType(link)
+				equipped := levels.Get(kind)
+				if equipped.Has() && matchesSlot(b, kind) && World.Get("NSGoWoW").Get("matches").Invoke(link, b.Get("query")).Has() {
 					level := Call("C_Item.GetDetailedItemLevelInfo", link)
 					if level.Has() {
 						diff := Number(level) - Number(equipped)
-						if mode == "all" || mode == "higher" && diff > 0 || mode == "lower" && diff < 0 {
+						if mode == "all" || mode == "higher" && diff > 0 || mode == "lower" && diff < 0 || mode == "equal" && diff == 0 {
 							b.Get("row").Invoke(link, Format("%d → %d  (%+d)", equipped, level, diff), link)
+							b.Get("icon").Invoke(item.Get("iconFileID"))
 						}
 					}
 				}
@@ -58,6 +70,7 @@ func pick(link V, mode string) {
 	Call("SetItemRef", Call("string.match", link, "|H(.-)|h"), link, "LeftButton")
 }
 func main() {
+	Private.Set("Filter", true)
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
 }

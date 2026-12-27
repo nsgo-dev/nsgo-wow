@@ -12,5 +12,7 @@
   "timelineHint": "Alerts follow the game timeline highlights",
   "noVoice": "No voice available. Text alerts only.",
   "on": "On",
-  "off": "Off"
+  "off": "Off",
+  "average": "Average duration",
+  "longest": "Longest attempt"
 }

@@ -20,6 +20,25 @@ func render(b V, mode string) {
 	if !id.Has() {
 		return
 	}
+	var origin V
+	if mode == "closest" && World.Get("C_Map").Get("GetPlayerMapPosition").Has() {
+		origin = Call("C_Map.GetPlayerMapPosition", id, "player")
+	}
+	px := 0.0
+	py := 0.0
+	if mode == "closest" {
+		if !origin.Has() {
+			return
+		}
+		x := origin.Do("GetX")
+		y := origin.Do("GetY")
+		if !suite.Get("safe").Invoke(x).Has() || !suite.Get("safe").Invoke(y).Has() || !x.Has() || !y.Has() {
+			return
+		}
+		px = Number(x)
+		py = Number(y)
+	}
+	rows := Table()
 	ids := Call("C_VignetteInfo.GetVignettes")
 	i := 1
 	for ids.Get(i).Has() {
@@ -40,7 +59,7 @@ func render(b V, mode string) {
 				match = true
 			}
 		}
-		if info.Has() && match && suite.Get("safe").Invoke(info.Get("onMinimap")).Has() && suite.Get("safe").Invoke(info.Get("isDead")).Has() && (mode == "zone" || (mode == "near" && info.Get("onMinimap").Has()) || (mode == "alive" && !info.Get("isDead").Has())) {
+		if info.Has() && match && suite.Get("safe").Invoke(info.Get("onMinimap")).Has() && suite.Get("safe").Invoke(info.Get("isDead")).Has() && (mode == "closest" || mode == "zone" || (mode == "near" && info.Get("onMinimap").Has()) || (mode == "alive" && !info.Get("isDead").Has())) {
 			p := Call("C_VignetteInfo.GetVignettePosition", guid, id)
 			if p.Has() {
 				x := p.Do("GetX")
@@ -50,10 +69,25 @@ func render(b V, mode string) {
 					dest.Set("map", id)
 					dest.Set("x", x)
 					dest.Set("y", y)
-					b.Get("row").Invoke(info.Get("name"), Format("%.1f, %.1f", Number(x)*100, Number(y)*100), dest)
+					dest.Set("name", info.Get("name"))
+					if mode == "closest" {
+						dx := Number(x) - px
+						dy := Number(y) - py
+						dest.Set("dist", dx*dx+dy*dy)
+					}
+					Call("table.insert", rows, dest)
 				}
 			}
 		}
+		i++
+	}
+	if mode == "closest" {
+		Call("table.sort", rows, func(a, b V) bool { return Number(a.Get("dist")) < Number(b.Get("dist")) })
+	}
+	i = 1
+	for rows.Get(i).Has() {
+		dest := rows.Get(i)
+		b.Get("row").Invoke(dest.Get("name"), Format("%.1f, %.1f", Number(dest.Get("x"))*100, Number(dest.Get("y"))*100), dest)
 		i++
 	}
 }

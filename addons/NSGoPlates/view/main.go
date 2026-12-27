@@ -41,10 +41,26 @@ func attach(unit V) {
 	}
 	if !labels.Get(plate).Has() {
 		l := plate.Do("CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
-		l.Do("SetPoint", "BOTTOM", plate, "TOP", 0, 1)
+
 		labels.Set(plate, l)
 	}
-	style(labels.Get(plate))
+	l := labels.Get(plate)
+	db := suite.Get("db").Invoke(Name)
+	l.Do("ClearAllPoints")
+	if db.Get("below").Has() {
+		l.Do("SetPoint", "TOP", plate, "BOTTOM", 0, -1)
+	} else {
+		l.Do("SetPoint", "BOTTOM", plate, "TOP", 0, 1)
+	}
+	size := 11.0
+	if db.Get("size").Has() {
+		size = Number(db.Get("size"))
+	}
+	font := l.Do("GetFont")
+	if font.Has() {
+		l.Do("SetFont", font, size, "OUTLINE")
+	}
+	style(l)
 	units.Set(unit, labels.Get(plate))
 	update(unit)
 	labels.Get(plate).Do("Show")
@@ -99,6 +115,18 @@ func render(b V, mode string) {
 		state = L("on")
 	}
 	b.Get("row").Invoke(L("hp"), state)
+	if mode == "style" {
+		size := 11.0
+		if db.Get("size").Has() {
+			size = Number(db.Get("size"))
+		}
+		place := L("above")
+		if db.Get("below").Has() {
+			place = L("below")
+		}
+		b.Get("row").Invoke(L("scale"), size, "size")
+		b.Get("row").Invoke(L("place"), place, "below")
+	}
 	if World.Get("C_NamePlate").Has() {
 		plates := Call("C_NamePlate.GetNamePlates")
 		n := 0
@@ -122,6 +150,27 @@ func main() {
 		}
 	})
 	Private.Set("Render", render)
+	Private.Set("Pick", func(key string) {
+		if Call("InCombatLockdown").Has() {
+			return
+		}
+		db := suite.Get("db").Invoke(Name)
+		if key == "size" {
+			size := 13.0
+			if db.Get("size").Has() {
+				size = Number(db.Get("size")) + 2
+			}
+			if size > 15 {
+				size = 11
+			}
+			db.Set("size", size)
+		} else if key == "below" {
+			db.Set("below", !db.Get("below").Has())
+		}
+		if db.Get("enabled").Has() {
+			configure(true)
+		}
+	})
 	Private.Set("Signal", func(task string) {
 		if World.Get(Cat(Name, "DB")).Has() && World.Get(Cat(Name, "DB")).Get("enabled").Has() {
 			configure(true)

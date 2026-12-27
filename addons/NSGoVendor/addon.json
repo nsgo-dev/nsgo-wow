@@ -2,12 +2,14 @@
   "title": "NSGo Vendor",
   "category": "Daily",
   "command": "nsvendor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review junk and repair costs. Click an action at a merchant to confirm it.",
   "icon": "INV_Repair_Hammer_01",
   "modes": [
     "review",
-    "service"
+    "service",
+    "value",
+    "damaged"
   ],
   "deferred": true
 }

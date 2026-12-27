@@ -5,5 +5,10 @@
   "killed": "Defeated",
   "alive": "Alive",
   "empty": "No lockouts. Refreshing raid info…",
-  "listTitle": "Lockouts"
+  "listTitle": "Lockouts",
+  "remaining": "Remaining",
+  "option1": "All progress",
+  "option2": "Unfinished",
+  "option3": "Reset in 24h",
+  "results": "Rows · %d"
 }

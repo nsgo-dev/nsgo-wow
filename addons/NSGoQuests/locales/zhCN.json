@@ -9,5 +9,11 @@
   "empty": "暂无数据",
   "listTitle": "任务日志",
   "description": "点击切换任务追踪，在导航页点击任务设置路线",
-  "category": "地图"
+  "category": "地图",
+  "option1": "全部任务",
+  "option2": "进行中",
+  "option3": "目标明细",
+  "results": "共 %d 行",
+  "finished": "已完成",
+  "incomplete": "进行中"
 }

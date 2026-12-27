@@ -8,5 +8,9 @@
   "empty": "暫無資料",
   "listTitle": "物品提示",
   "description": "可在物品提示顯示編號、物品等級和持有數量",
-  "category": "介面"
+  "category": "介面",
+  "details": "詳細設定",
+  "price": "出售單價",
+  "stack": "堆疊上限",
+  "bag": "隨身數量"
 }

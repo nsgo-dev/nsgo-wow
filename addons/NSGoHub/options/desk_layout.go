@@ -71,7 +71,8 @@ func bindName(key string) string {
 	return Cat(mod, " + ", side)
 }
 func editorLayout() {
-	caption(1, 24, 106, 672, L("bindingGroup"))
+	caption(1, 24, 103, 445, L("bindingGroup"))
+	position(17, 480, 103, 215)
 	i := 1
 	for i <= 6 {
 		position(i, 24+Number((i-1)%2)*340, 142+Number(Call("math.floor", (i-1)/2))*41, 331)

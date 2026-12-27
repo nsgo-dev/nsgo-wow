@@ -45,7 +45,7 @@ func createDesk() {
 	desk.Set("close", flat(desk, 663, 22, 34, 34, "×", Wrap(func() { desk.Do("Hide") })))
 	desk.Set("note", ink(desk, "GameFontHighlight", 24, 62, 660, 34, "LEFT", ""))
 	i := 1
-	for i <= 16 {
+	for i <= 17 {
 		x := 24 + Number((i-1)%2)*340
 		y := 117 + Number(Call("math.floor", (i-1)/2))*42
 		desk.Set(i, flat(desk, x, y, 331, 35, "", Wrap(deskClick)))
@@ -96,7 +96,7 @@ func openDesk(index int) {
 }
 func refreshDesk() {
 	i := 1
-	for i <= 16 {
+	for i <= 17 {
 		desk.Get(i).Do("Hide")
 		if desk.Get("headings").Get(i).Has() {
 			desk.Get("headings").Get(i).Do("Hide")

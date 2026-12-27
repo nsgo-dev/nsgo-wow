@@ -15,7 +15,8 @@
   "clearRoute": "结束路线",
   "treasure": "宝箱",
   "rare": "稀有怪",
-  "hint": "按保存顺序导航至本区各点",
+  "hint": "用 /nspin 名称 筛选路线",
   "finish": "路线完成",
-  "blocked": "此地图无法设置导航"
+  "blocked": "此地图无法设置导航",
+  "filterLabel": "路线筛选"
 }

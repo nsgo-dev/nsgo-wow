@@ -6,5 +6,11 @@
   "empty": "请在制造台刷新订单",
   "listTitle": "制造订单",
   "description": "查看已加载订单的佣金和剩余时间，筛选 NPC 订单。仅供查看。",
-  "category": "日常"
+  "category": "日常",
+  "option1": "全部订单",
+  "option2": "有佣金",
+  "option3": "一小时内到期",
+  "results": "共 %d 行",
+  "total": "佣金合计",
+  "craft": "可制造"
 }

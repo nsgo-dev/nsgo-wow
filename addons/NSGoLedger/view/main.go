@@ -4,6 +4,11 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 var suite = World.Get("NSGoWoW")
 
+var sessionIncome = 0.0
+var sessionCost = 0.0
+var sessionCount = 0
+var synced bool
+
 func record(metric string) {
 	if !World.Get("GetMoney").Has() {
 		return
@@ -16,12 +21,30 @@ func record(metric string) {
 		db.Set("out", 0)
 		db.Set("n", 0)
 	}
+	day := Call("date", "%Y-%m-%d")
+	if db.Get("date") != day {
+		db.Set("date", day)
+		db.Set("dayin", 0)
+		db.Set("dayout", 0)
+		db.Set("dayCount", 0)
+	}
 	delta := cash - Number(db.Get("cash"))
+	if !synced {
+		db.Set("cash", cash)
+		synced = true
+		return
+	}
 	if delta != 0 {
 		side := "in"
 		if delta < 0 {
 			side = "out"
+			sessionCost = sessionCost - delta
+		} else {
+			sessionIncome = sessionIncome + delta
 		}
+		sessionCount++
+		db.Set("dayCount", Number(db.Get("dayCount"))+1)
+		db.Set(Cat("day", side), Number(db.Get(Cat("day", side)))+Number(Call("math.abs", delta)))
 		n := Number(db.Get("n")) + 1
 		db.Set("n", n)
 		entry := Table()
@@ -53,8 +76,26 @@ func render(b V, mode string) {
 		}
 	} else {
 		b.Get("row").Invoke(L("cash"), suite.Get("coin").Invoke(db.Get("cash")))
-		b.Get("row").Invoke(L("income"), suite.Get("coin").Invoke(db.Get("in")))
-		b.Get("row").Invoke(L("cost"), suite.Get("coin").Invoke(db.Get("out")))
+		income := Number(db.Get("in"))
+		cost := Number(db.Get("out"))
+		count := db.Get("n")
+		if mode == "today" {
+			income = Number(db.Get("dayin"))
+			cost = Number(db.Get("dayout"))
+			count = db.Get("dayCount")
+		} else if mode == "session" {
+			income = sessionIncome
+			cost = sessionCost
+			count = Wrap(sessionCount)
+		}
+		sign := "+"
+		if income < cost {
+			sign = "-"
+		}
+		b.Get("row").Invoke(L("income"), suite.Get("coin").Invoke(income))
+		b.Get("row").Invoke(L("cost"), suite.Get("coin").Invoke(cost))
+		b.Get("row").Invoke(L("net"), Cat(sign, suite.Get("coin").Invoke(Call("math.abs", income-cost))))
+		b.Get("row").Invoke(L("count"), count)
 	}
 }
 func main() {

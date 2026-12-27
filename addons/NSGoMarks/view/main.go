@@ -12,24 +12,37 @@ func render(b V, mode string) {
 		b.Get("row").Invoke(L("stop"), "×", 0)
 		return
 	}
+	if !Call("UnitExists", mode).Has() {
+		b.Get("row").Invoke(L("missing"), "—")
+		return
+	}
+	current := Call("GetRaidTargetIndex", mode)
 	i := 1
 	for i <= 8 {
 		label := World.Get(Cat("RAID_TARGET_", i))
 		if !label.Has() {
 			label = Wrap(i)
 		}
-		b.Get("row").Invoke(Cat("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_", i, ":18|t  ", label), i, i)
+		value := Wrap(i)
+		if World.Get("NSGoWoW").Get("safe").Invoke(current).Has() && current == value {
+			value = Wrap(L("marked"))
+		}
+		b.Get("row").Invoke(Cat("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_", i, ":18|t  ", label), value, i)
 		i++
 	}
 	b.Get("row").Invoke(L("clear"), "×", 0)
 }
 func pick(key V, mode string) {
+	if Call("IsInRaid").Has() && !Call("UnitIsGroupLeader", "player").Has() && !Call("UnitIsGroupAssistant", "player").Has() {
+		Call("print", L("permission"))
+		return
+	}
 	if mode == "pull" {
 		if World.Get("C_PartyInfo").Has() && World.Get("C_PartyInfo").Get("DoCountdown").Has() {
 			Call("C_PartyInfo.DoCountdown", key)
 		}
-	} else if Call("UnitExists", "target").Has() {
-		Call("SetRaidTarget", "target", key)
+	} else if Call("UnitExists", mode).Has() && World.Get("SetRaidTarget").Has() {
+		Call("SetRaidTarget", mode, key)
 	}
 }
 func main() {

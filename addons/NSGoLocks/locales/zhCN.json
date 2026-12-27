@@ -7,5 +7,10 @@
   "empty": "暂无锁定，正在同步副本信息",
   "listTitle": "副本进度",
   "description": "副本锁定、已击败首领和重置倒计时",
-  "category": "团队"
+  "category": "团队",
+  "remaining": "待击败",
+  "option1": "全部进度",
+  "option2": "未打完",
+  "option3": "24 小时内重置",
+  "results": "共 %d 行"
 }

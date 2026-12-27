@@ -26,3 +26,11 @@ func (v V) Do(method string, args ...any) V     { panic("client only") }
 
 // L looks up a literal key in the current add-on's localized catalog.
 func L(key string) string { panic("client only") }
+
+// ResultsN reads the first N return values from one Call in a short declaration.
+func Results2(call V) (V, V)                                { panic("client only") }
+func Results3(call V) (V, V, V)                             { panic("client only") }
+func Results4(call V) (V, V, V, V)                          { panic("client only") }
+func Results8(call V) (V, V, V, V, V, V, V, V)              { panic("client only") }
+func Results9(call V) (V, V, V, V, V, V, V, V, V)           { panic("client only") }
+func Results12(call V) (V, V, V, V, V, V, V, V, V, V, V, V) { panic("client only") }

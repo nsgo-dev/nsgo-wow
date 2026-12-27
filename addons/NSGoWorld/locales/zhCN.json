@@ -5,5 +5,11 @@
   "empty": "当前地图没有匹配任务",
   "listTitle": "世界任务",
   "description": "当前区域世界任务、剩余时间与点击导航",
-  "category": "地图"
+  "category": "地图",
+  "option1": "点击导航",
+  "option2": "切换追踪",
+  "option3": "到期排序",
+  "results": "共 %d 行",
+  "watchLabel": "追踪",
+  "unwatchLabel": "取消追踪"
 }

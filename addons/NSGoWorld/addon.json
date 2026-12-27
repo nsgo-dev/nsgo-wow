@@ -2,7 +2,7 @@
   "title": "NSGo World",
   "category": "Map",
   "command": "nsworld",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Current zone tasks, time remaining and click-to-route map pins",
   "icon": "INV_Misc_Map_01",
   "modes": [

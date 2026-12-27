@@ -4,7 +4,13 @@
   "empty": "Visit a merchant to use services",
   "repair": "Repair with own gold",
   "sell": "Sell all junk",
-  "confirm": "Click again to confirm",
   "total": "Total vendor price",
-  "listTitle": "Vendor helper"
+  "listTitle": "Vendor helper",
+  "value": "Top stacks",
+  "damaged": "Damaged",
+  "item": "Slot %d",
+  "expired": "Confirmation expired",
+  "again": "Confirm within 5 s",
+  "stack": "Stacks",
+  "allGood": "No damaged gear"
 }

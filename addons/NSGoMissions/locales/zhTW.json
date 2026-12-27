@@ -5,5 +5,7 @@
   "empty": "目前角色沒有相關任務",
   "listTitle": "追隨者任務",
   "description": "查看要塞、船塢、職業大廳、陣營與誓盟任務。僅供查看。",
-  "category": "日常"
+  "category": "日常",
+  "summary": "版本彙總",
+  "summaryHint": "執行中 / 已完成 / 可接取"
 }

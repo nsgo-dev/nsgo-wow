@@ -6,5 +6,10 @@
   "blocked": "請在戰鬥外比較裝備",
   "listTitle": "裝備比較",
   "description": "按部位比較背包與身上裝備的裝等。點擊查看物品。",
-  "category": "日常"
+  "category": "日常",
+  "equal": "相同裝等",
+  "option1": "全部部位",
+  "option2": "戒指與飾品",
+  "option3": "武器與副手",
+  "results": "共 %d 列"
 }

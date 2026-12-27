@@ -123,6 +123,7 @@ func render(b V, mode string) {
 	if !data.Has() {
 		return
 	}
+	personal := Text(b.Get("query")) == "me"
 	sources := data.Get("combatSources")
 	i := 1
 	for sources.Has() && sources.Get(i).Has() {
@@ -131,10 +132,14 @@ func render(b V, mode string) {
 		if !Call("InCombatLockdown").Has() && (readable(s.Get("sourceGUID")) || readable(s.Get("sourceCreatureID"))) {
 			key = s
 		}
-		metricRow(b, s.Get("name"), s, data.Get("maxAmount"), key)
+		if !personal || readable(s.Get("isLocalPlayer")) {
+			metricRow(b, s.Get("name"), s, data.Get("maxAmount"), key)
+		}
 		i++
 	}
-	if id.Has() {
+	if personal {
+		controls(b, Cat(L("personal"), "  ·  ", L("drill")))
+	} else if id.Has() {
 		controls(b, Cat(L("history"), "  ·  #", id, "    ", L("drill")))
 	} else {
 		controls(b, L("drill"))
