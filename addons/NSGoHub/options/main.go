@@ -41,12 +41,16 @@ func tab(index float64, title, key string) {
 		search.Do("ClearFocus")
 		draw()
 	})
-	var b V
+	x := 24.0
+	y := 140.0
+	span := 142.0
 	if dark {
-		b = flat(root, 210+(index-1)*124, 64, 121, 29, title, click)
-	} else {
-		b = button(19+(index-1)*121.5, 75, 120.5, 39, title, 126, 40, click)
+		x = 239
+		y = 66
+		span = 127
 	}
+	b := flat(root, x+(index-1)*span, y, span-3, 40, title, click)
+	b.Set("underline", box(b, 12, 38, span-27, 2, 0.38, 0.88, 0.81))
 	b.Set("section", key)
 	tabs.Set(index, b)
 }
@@ -57,16 +61,16 @@ func add(id, name, command, icon, section string) {
 	item.Set("name", name)
 	item.Set("command", command)
 	item.Set("section", section)
-	item.Set("icon", Cat("Interface\\Icons\\", icon))
+	item.Set("icon", Number(icon))
 	item.Set("terms", Call("string.lower", Cat(name, " ", id, " ", command, " ", section)))
 	names.Set(id, item)
 	Call("table.insert", items, item)
 }
 func populate() {
 	items = Table()
-	add("home", L("general"), "/nswow", "INV_Misc_Gear_01", "UI")
+	add("home", L("general"), "/nswow", "0", "UI")
 	appendCategory(false)
-	add("memory", L("memory"), "/nswow mem", "INV_Misc_Book_09", "UI")
+	add("memory", L("memory"), "/nswow mem", "1", "UI")
 	appendCategory(true)
 }
 func appendCategory(board bool) {
@@ -78,9 +82,9 @@ func appendCategory(board bool) {
 			if !caption.Has() {
 				caption = Wrap(Text(Call("string.sub", id, 5)))
 			}
-			icon := cfg.Get(Cat(id, "Icon"))
+			icon := cfg.Get(Cat(id, "Symbol"))
 			if !icon.Has() || Text(icon) == "" {
-				icon = Wrap("INV_Misc_EngGizmos_19")
+				icon = Wrap("0")
 			}
 			section := cfg.Get(Cat(id, "Group"))
 			if Text(section) != "Daily" && Text(section) != "Group" && Text(section) != "Map" && Text(section) != "Combat" {
@@ -92,7 +96,6 @@ func appendCategory(board bool) {
 				cmd = Cat("/", meta.Get("command"))
 			}
 			add(id, Text(caption), cmd, Text(icon), Text(section))
-
 		}
 		i++
 	}
@@ -134,8 +137,8 @@ func draw() {
 			b.Get("caption").Do("SetText", item.Get("name"))
 			if !dark {
 				b.Get("hint").Do("SetText", item.Get("command"))
-				b.Get("icon").Do("SetTexture", item.Get("icon"))
 			}
+			setSymbol(b.Get("icon"), Number(item.Get("icon")))
 			if Text(item.Get("id")) == selected {
 				visible = true
 			}
@@ -152,25 +155,13 @@ func draw() {
 	i = 1
 	for i <= perPage {
 		b := tiles.Get(i)
-		if dark {
-			paint(b, Text(b.Get("id")) == selected)
-		} else if Text(b.Get("id")) == selected {
-			skin(b.Get("bg"), 64, 58)
-		} else {
-			skin(b.Get("bg"), 2, 58)
-		}
+		paint(b, Text(b.Get("id")) == selected)
 		i++
 	}
 	i = 1
 	for i <= 6 {
 		b := tabs.Get(i)
-		if dark {
-			paint(b, Text(b.Get("section")) == group)
-		} else if Text(b.Get("section")) == group {
-			skin(b.Get("bg"), 170, 40)
-		} else {
-			skin(b.Get("bg"), 126, 40)
-		}
+		paint(b, Text(b.Get("section")) == group)
 		i++
 	}
 	empty.Do("SetShown", total == 0)

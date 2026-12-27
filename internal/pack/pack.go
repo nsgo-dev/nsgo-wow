@@ -291,7 +291,7 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 						dict[other+"About"] = label.notes
 					}
 				}
-				cfg[other+"Icon"] = module.Icon
+				cfg[other+"Symbol"] = fmt.Sprint(skin.Symbol(other))
 				cfg[other+"Group"] = module.Category
 			}
 		}

@@ -31,7 +31,7 @@
 
 启用 Hub 后，在非战斗状态下按 **ESC → NSGo 整合包**，或输入 `/nswow`。按分类、名称或命令搜索左侧功能，选中插件后在右侧调整设置。点击「插件管理」进入系统插件列表。按 ESC 关闭面板。
 
-整合中心的纹理由 Go 在构建时生成，面板控件、纹理和面板翻译首次使用时才加载。更新时请同时保留 `NSGoHub` 和 `NSGoHub_Options` 两个目录。
+两种布局共用一张 1024 × 512 纹理图集。Go 在构建时将[浮空城插画](internal/skin/observatory.png)、线稿图标、预览图和控件合并，首次打开时按需加载。插画通过 EveryAPI 的 gpt-image-2 [生成](internal/skin/observatory.txt)，构建和游戏运行都不需要生图服务或密钥。更新时请同时保留 `NSGoHub` 和 `NSGoHub_Options` 两个目录。
 
 | 插件 | 命令 | 功能 |
 | --- | --- | --- |

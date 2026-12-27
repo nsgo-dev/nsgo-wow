@@ -29,7 +29,7 @@ Both layouts share module settings. Select **Layout** or run `/nswow setup` to r
 
 With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`. Filter the left column by category, name or slash command. Selecting a module displays its controls on the right. Use **AddOns** to open the native add-on manager. Press Esc to dismiss the panel.
 
-The Hub skin is generated in Go at build time. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
+Go combines the [observatory painting](internal/skin/observatory.png), original line icons, thumbnails and controls into one 1024 × 512 texture at build time. EveryAPI generated the painting with gpt-image-2 using [this prompt](internal/skin/observatory.txt). Builds need no image service or API credentials. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
 
 ## Languages
 

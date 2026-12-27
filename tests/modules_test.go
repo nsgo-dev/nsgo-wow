@@ -45,10 +45,14 @@ func TestModuleModes(t *testing.T) {
 		t.Run(id, func(t *testing.T) {
 			c.t = t
 			name := strings.TrimPrefix(id, "NSGo")
-			for _, mode := range a.Modes {
+			for index, mode := range a.Modes {
 				t.Log(mode)
 				c.cmd(name, mode)
 				b := c.board(name)
+				btn := b.RawGetString("modes").(*lua.LTable).RawGetInt(index + 1)
+				if c.GetField(c.GetField(btn, "label"), "text") != c.GetField(b.RawGetString("labels"), mode) {
+					t.Fatal("missing mode caption", mode)
+				}
 				if b.RawGetString("mode").String() != mode || b.RawGetString("shown") != lua.LTrue {
 					t.Fatal("mode not activated")
 				}

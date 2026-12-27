@@ -68,9 +68,6 @@
   "mapTab": "地圖任務",
   "launch": "快捷指令",
   "hideWindow": "關閉工具",
-  "newCombat": "戰鬥統計、首領時間軸、傳奇鑰石計時",
-  "newDaily": "背包搜尋、拍賣追蹤和製造訂單",
-  "newMap": "任務追蹤、自訂導航點和稀有目標",
   "setup": "切換介面",
   "choose": "選擇設定介面",
   "explain": "兩種介面共用所有設定。輸入 /nswow setup 隨時切換。",
@@ -95,5 +92,8 @@
   "window": "工具視窗",
   "visible": "已開啟",
   "hidden": "已關閉",
-  "selectLayout": "套用"
+  "selectLayout": "套用",
+  "newTiles": "全新插件圖示與快捷卡片",
+  "newNav": "側欄搜尋與分類分頁",
+  "newSetup": "預覽配置，保留設定"
 }

@@ -68,9 +68,6 @@
   "mapTab": "Map & quests",
   "launch": "Command",
   "hideWindow": "Close tool",
-  "newCombat": "Meters, boss timers and Mythic+",
-  "newDaily": "Inventory, auctions and orders",
-  "newMap": "Quest tracking, waypoints and rares",
   "setup": "Layout",
   "choose": "Choose your settings layout",
   "explain": "Both layouts share your settings. Switch anytime with /nswow setup.",
@@ -95,5 +92,8 @@
   "window": "Tool window",
   "visible": "Visible",
   "hidden": "Closed",
-  "selectLayout": "Apply"
+  "selectLayout": "Apply",
+  "newTiles": "New module icons",
+  "newNav": "Module search and quick tabs",
+  "newSetup": "Preview both layouts"
 }

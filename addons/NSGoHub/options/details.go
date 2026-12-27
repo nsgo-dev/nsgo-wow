@@ -18,33 +18,32 @@ func control(i int, text, command string, highlight bool) {
 		darkControl(b, i, highlight)
 		return
 	}
+	x := 486 + Number((i-1)%2)*189
+	y := 295 + Number(Call("math.floor", (i-1)/2))*41
+	w := 178.0
 	if i >= 7 && selected == "NSGoCell" {
-		b.Do("ClearAllPoints")
-		place(b, root, 414+Number((i-7)%3)*105, 325+Number(Call("math.floor", (i-7)/3))*42, 99, 34)
-		b.Get("bg").Do("SetSize", 99, 34)
-		b.Get("caption").Do("SetSize", 95, 34)
-	} else if i >= 7 {
-		y := 202 + Number(Call("math.floor", (i-1)/2))*36
-		if i >= 9 {
-			y = y + 12
-		}
-		b.Do("ClearAllPoints")
-		place(b, root, 414+Number((i-1)%2)*157, y, 151, 31)
-		b.Get("bg").Do("SetSize", 151, 31)
-		b.Get("caption").Do("SetSize", 143, 31)
+		x = 486 + Number((i-7)%3)*125
+		y = 431 + Number(Call("math.floor", (i-7)/3))*44
+		w = 117
 	}
-	if highlight {
-		skin(b.Get("bg"), 214, 32)
-	} else {
-		skin(b.Get("bg"), 288, 34)
-	}
+	alignControl(b, x, y, w, highlight)
+}
+func alignControl(b V, x, y, w float64, highlight bool) {
+	b.Do("ClearAllPoints")
+	place(b, root, x, y, w, 34)
+	b.Get("bg").Do("SetSize", w, 34)
+	b.Get("glow").Do("SetSize", w, 34)
+	b.Get("caption").Do("ClearAllPoints")
+	place(b.Get("caption"), b, 4, 0, w-8, 34)
+	b.Get("caption").Do("SetJustifyH", "CENTER")
+	paint(b, highlight)
 	b.Do("Show")
 }
 func flag(title string, on bool) string {
 	if on {
-		return Cat(title, "  |cff92db79", L("on"), "|r")
+		return Cat(title, "  |cff71e4cc", L("on"), "|r")
 	}
-	return Cat(title, "  |cffc4b7a7", L("off"), "|r")
+	return Cat(title, "  |cff9babc0", L("off"), "|r")
 }
 func runControl(b V) {
 	arg := Text(b.Get("arg"))
@@ -155,14 +154,19 @@ func cellToggle(i int, title, command string, enabled bool) {
 		control(i, flag(title, enabled), command, false)
 		return
 	}
-	control(i, title, command, false)
+	control(i, title, command, enabled)
 	b := controls.Get(i)
-	b.Get("check").Do("Show")
+
 	b.Get("mark").Do("SetShown", enabled)
 	b.Get("caption").Do("ClearAllPoints")
 	place(b.Get("caption"), b, 28, 0, 83, 34)
 	b.Get("caption").Do("SetJustifyH", "LEFT")
-	b.Get("caption").Do("SetTextColor", 0.94, 0.94, 0.96)
+	if !enabled {
+		b.Get("caption").Do("ClearAllPoints")
+		place(b.Get("caption"), b, 4, 0, 106, 34)
+		b.Get("caption").Do("SetJustifyH", "CENTER")
+		muted(b.Get("caption"))
+	}
 }
 func cell() {
 	db := World.Get("NSGoCellDB")
@@ -211,9 +215,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("combatTab"), L("newCombat"))
-		field(2, L("daily"), L("newDaily"))
-		field(3, L("mapTab"), L("newMap"))
+		field(1, L("classic"), L("newTiles"))
+		field(2, L("dark"), L("newNav"))
+		field(3, L("setup"), L("newSetup"))
 		control(9, L("back"), "@back", false)
 		return
 	}

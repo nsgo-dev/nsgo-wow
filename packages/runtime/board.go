@@ -39,10 +39,22 @@ func textAt(parent V, x, y, width float64, align string) V {
 	return t
 }
 func tool(parent V, x, y, width float64, title string, fn V) V {
-	b := Call("CreateFrame", "Button", nil, parent, "UIPanelButtonTemplate")
+	b := Call("CreateFrame", "Button", nil, parent)
 	b.Do("SetSize", width, 24)
 	b.Do("SetPoint", "TOPLEFT", x, -y)
-	b.Do("SetText", title)
+	// Use native regions here so a standalone tool needs no Hub atlas.
+	bg := b.Do("CreateTexture", nil, "BACKGROUND")
+	bg.Do("SetAllPoints")
+	bg.Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
+	b.Set("fill", bg)
+	hover := b.Do("CreateTexture", nil, "HIGHLIGHT")
+	hover.Do("SetAllPoints")
+	hover.Do("SetColorTexture", 0.42, 0.86, 0.87, 0.18)
+	t := b.Do("CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
+	t.Do("SetAllPoints")
+	t.Do("SetWordWrap", false)
+	t.Do("SetText", title)
+	b.Set("label", t)
 	b.Do("SetScript", "OnClick", fn)
 	return b
 }
@@ -120,7 +132,19 @@ func changeMode(b V, mode string) {
 	stopBoard(b)
 	b.Set("mode", mode)
 	b.Set("page", 0)
-	b.Get("title").Do("SetText", Cat("|cffffcf72", b.Get("caption"), "|r    ", b.Get("labels").Get(mode)))
+	i := 1
+	for i <= 4 {
+		btn := b.Get("modes").Get(i)
+		if Text(btn.Get("mode")) == mode {
+			btn.Get("fill").Do("SetColorTexture", 0.12, 0.34, 0.36, 1)
+			btn.Get("label").Do("SetTextColor", 0.53, 0.97, 0.89)
+		} else {
+			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
+			btn.Get("label").Do("SetTextColor", 0.78, 0.85, 0.94)
+		}
+		i++
+	}
+	b.Get("title").Do("SetText", Cat("|cff77e8d6", b.Get("caption"), "|r    ", b.Get("labels").Get(mode)))
 	b.Do("Show")
 	refreshBoard(b)
 	if b.Get("tick").Has() {
@@ -206,11 +230,11 @@ func allocateBoard() V {
 		r.Do("SetSize", 356, 22)
 		bg := r.Do("CreateTexture", nil, "BACKGROUND")
 		bg.Do("SetAllPoints")
-		bg.Do("SetColorTexture", 0.1, 0.18, 0.23, 0.65)
+		bg.Do("SetColorTexture", 0.1, 0.16, 0.26, 0.9)
 		bar := Call("CreateFrame", "StatusBar", nil, r)
 		bar.Do("SetAllPoints")
 		bar.Do("SetStatusBarTexture", "Interface\\Buttons\\WHITE8X8")
-		bar.Do("SetStatusBarColor", 0.1, 0.49, 0.44, 0.64)
+		bar.Do("SetStatusBarColor", 0.12, 0.47, 0.49, 0.76)
 		bar.Do("EnableMouse", false)
 		r.Set("bar", bar)
 		overlay := Call("CreateFrame", "Frame", nil, r)
@@ -219,10 +243,11 @@ func allocateBoard() V {
 		overlay.Do("EnableMouse", false)
 		r.Set("left", textAt(overlay, 5, 0, 212, "LEFT"))
 		r.Set("right", textAt(overlay, 222, 0, 129, "RIGHT"))
+		r.Get("right").Do("SetTextColor", 0.65, 0.92, 0.92)
 		r.Do("SetScript", "OnClick", rowClick)
 		hover := r.Do("CreateTexture", nil, "HIGHLIGHT")
 		hover.Do("SetAllPoints")
-		hover.Do("SetColorTexture", 1, 0.8, 0.4, 0.25)
+		hover.Do("SetColorTexture", 0.42, 0.86, 0.87, 0.18)
 		r.Set("hover", hover)
 		b.Get("rows").Set(i, r)
 		i++
@@ -261,14 +286,14 @@ func createBoard(meta, impl V) V {
 	b.Set("pick", impl.Get("Pick"))
 	b.Set("tick", impl.Get("Tick"))
 	b.Get("empty").Do("SetText", meta.Get("messages").Get("empty"))
-	b.Get("reload").Do("SetText", Cat("/", meta.Get("command"), "   ↻"))
+	b.Get("reload").Get("label").Do("SetText", Cat("/", meta.Get("command"), "   ↻"))
 	i := 1
 	for i <= 4 {
 		btn := b.Get("modes").Get(i)
 		mode := meta.Get(Cat("mode", i))
 		btn.Set("mode", mode)
 		if mode.Has() {
-			btn.Do("SetText", meta.Get("messages").Get(mode))
+			btn.Get("label").Do("SetText", meta.Get("messages").Get(mode))
 		}
 		btn.Do("SetShown", mode.Has())
 		i++
