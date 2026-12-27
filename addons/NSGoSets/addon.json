@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Sets",
+  "category": "Daily",
+  "command": "nssets",
+  "version": "0.1.0",
+  "description": "Inspect saved sets. In Equip click twice to switch outside combat.",
+  "icon": "INV_Chest_Plate04",
+  "modes": [
+    "sets",
+    "missing",
+    "items",
+    "equip"
+  ],
+  "deferred": true
+}

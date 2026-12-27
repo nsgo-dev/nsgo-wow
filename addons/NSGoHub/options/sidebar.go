@@ -52,6 +52,7 @@ func createDark() {
 	pager = ink(root, "GameFontNormal", 58, 650, 98, 32, "CENTER", "")
 	muted(pager)
 	scene(root, 216, 110, 807, 149)
+	bridgeLink(835, 142)
 	heading = ink(root, "GameFontNormalHuge", 259, 138, 470, 42, "LEFT", "")
 	hint = ink(root, "GameFontHighlight", 259, 183, 414, 48, "LEFT", "")
 	hint.Do("SetTextColor", 0.8, 0.87, 0.96)

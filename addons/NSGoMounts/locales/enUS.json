@@ -1,0 +1,15 @@
+{
+  "listTitle": "Mount finder",
+  "empty": "No matching mounts",
+  "owned": "Owned",
+  "usable": "Usable",
+  "missing": "Missing",
+  "list": "My list",
+  "option1": "Show source",
+  "option2": "Toggle list",
+  "option3": "Favorites",
+  "results": "Rows · %d",
+  "saved": "On list",
+  "add": "Add",
+  "source": "No source listed"
+}

@@ -1,0 +1,18 @@
+{
+  "listTitle": "技能冷却",
+  "description": "点击动作条技能添加监控，或输入 /nscd add 2061。",
+  "category": "战斗",
+  "empty": "在动作条页选择要监控的技能",
+  "watch": "监控",
+  "active": "冷却中",
+  "bars": "动作条",
+  "remove": "移除",
+  "add": "点击监控",
+  "on": "已监控",
+  "ready": "可用",
+  "restricted": "受限",
+  "bad": "请输入 /nscd add 和有效法术 ID。",
+  "limit": "最多监控 24 个技能。",
+  "removeHint": "点击移除",
+  "held": "暂缓冷却"
+}

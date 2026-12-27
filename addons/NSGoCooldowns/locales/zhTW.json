@@ -1,0 +1,18 @@
+{
+  "listTitle": "技能冷卻",
+  "description": "點選快捷列技能加入監控，或輸入 /nscd add 2061。",
+  "category": "戰鬥",
+  "empty": "在快捷列頁選擇要監控的技能",
+  "watch": "監控",
+  "active": "冷卻中",
+  "bars": "快捷列",
+  "remove": "移除",
+  "add": "點選監控",
+  "on": "已監控",
+  "ready": "可用",
+  "restricted": "受限",
+  "bad": "請輸入 /nscd add 和有效法術 ID。",
+  "limit": "最多監控 24 個技能。",
+  "removeHint": "點選移除",
+  "held": "暫緩冷卻"
+}

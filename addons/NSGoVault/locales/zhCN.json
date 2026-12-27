@@ -1,0 +1,18 @@
+{
+  "listTitle": "宏伟宝库",
+  "description": "查看每周解锁进度与还需次数，点击档位预览奖励。",
+  "category": "团队",
+  "empty": "尚无本周进度",
+  "all": "全部档位",
+  "next": "下一档",
+  "earned": "已解锁",
+  "left": "待解锁",
+  "raid": "团队副本",
+  "dungeon": "地下城",
+  "world": "世界活动",
+  "more": "还需 %d 次",
+  "preview": "此档位尚无奖励预览。",
+  "claim": "上周奖励",
+  "available": "可领取",
+  "summary": "解锁栏位"
+}

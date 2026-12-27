@@ -1,0 +1,242 @@
+{
+  "title": "NSGo Bridge",
+  "category": "UI",
+  "command": "nsbridge",
+  "version": "0.1.0",
+  "description": "Check installed add-ons and open verified commands or NSGo tools.",
+  "icon": "INV_Misc_Gear_01",
+  "modes": [
+    "installed",
+    "loaded",
+    "overlap",
+    "catalog"
+  ],
+  "deferred": true,
+  "links": [
+    {
+      "addon": "DBM-Core",
+      "module": "NSGoEncounter",
+      "key": "DEADLYBOSSMODS",
+      "command": "dbm"
+    },
+    {
+      "addon": "Cell",
+      "module": "NSGoCell",
+      "key": "CELL",
+      "command": "cell"
+    },
+    {
+      "addon": "Plater",
+      "module": "NSGoPlates",
+      "key": "PLATER",
+      "command": "plater"
+    },
+    {
+      "addon": "Auctionator",
+      "module": "NSGoMarket",
+      "key": "Auctionator",
+      "command": "auctionator"
+    },
+    {
+      "addon": "BtWQuests",
+      "module": "NSGoStory",
+      "key": "BTWQUESTS",
+      "command": "btwquests"
+    },
+    {
+      "addon": "WorldQuestTracker",
+      "module": "NSGoWorld",
+      "key": "WQTRACKER",
+      "command": "wqt"
+    },
+    {
+      "addon": "AngryKeystones",
+      "module": "NSGoKeys",
+      "key": "AngryKeystones",
+      "command": "akeys"
+    },
+    {
+      "addon": "RangeDisplay",
+      "module": "NSGoRange",
+      "key": "RANGEDISPLAY",
+      "command": "rangedisplay"
+    },
+    {
+      "addon": "MySlot",
+      "module": "NSGoSlots",
+      "key": "MYSLOT",
+      "command": "myslot"
+    },
+    {
+      "addon": "Skada",
+      "module": "NSGoMeter",
+      "key": "SKADA",
+      "command": "skada"
+    },
+    {
+      "addon": "HandyNotes",
+      "module": "NSGoPins",
+      "key": "ACECONSOLE_HANDYNOTES",
+      "command": "handynotes"
+    },
+    {
+      "addon": "SilverDragon",
+      "module": "NSGoRare",
+      "key": "ACECONSOLE_SILVERDRAGON",
+      "command": "silverdragon"
+    },
+    {
+      "addon": "Mapster",
+      "module": "NSGoCoords",
+      "key": "ACECONSOLE_MAPSTER",
+      "command": "mapster"
+    },
+    {
+      "addon": "BlizzMove",
+      "key": "ACECONSOLE_BLIZZMOVE",
+      "command": "blizzmove"
+    },
+    {
+      "addon": "BigFoot"
+    },
+    {
+      "addon": "BigFootChat",
+      "module": "NSGoChat"
+    },
+    {
+      "addon": "Bagnonium",
+      "module": "NSGoInventory"
+    },
+    {
+      "addon": "GatherMate2",
+      "module": "NSGoPins",
+      "key": "GatherMate2",
+      "command": "gathermate"
+    },
+    {
+      "addon": "DialogueUI",
+      "module": "NSGoDialogue"
+    },
+    {
+      "addon": "ItemUpgradeTip",
+      "module": "NSGoUpgrade",
+      "key": "ACECONSOLE_ITEMUPGRADETIP",
+      "command": "itemupgradetip"
+    },
+    {
+      "addon": "GearStatsSummary",
+      "module": "NSGoStats"
+    },
+    {
+      "addon": "SavedInstances",
+      "module": "NSGoLocks"
+    },
+    {
+      "addon": "MailMod",
+      "module": "NSGoMail"
+    },
+    {
+      "addon": "MasterPlan",
+      "module": "NSGoMissions"
+    },
+    {
+      "addon": "VenturePlan",
+      "module": "NSGoMissions"
+    },
+    {
+      "addon": "MeetingStone",
+      "module": "NSGoFinder"
+    },
+    {
+      "addon": "MinimalistCooldownEdge",
+      "module": "NSGoCooldowns",
+      "key": "ACECONSOLE_MCE",
+      "command": "mce"
+    },
+    {
+      "addon": "WhisperPop",
+      "module": "NSGoWhisper"
+    },
+    {
+      "addon": "TheBurningTrade",
+      "module": "NSGoTrade"
+    },
+    {
+      "addon": "wMarker",
+      "module": "NSGoMarks",
+      "key": "ACECONSOLE_WMARKER",
+      "command": "wmarker"
+    },
+    {
+      "addon": "RepairHelper",
+      "module": "NSGoVendor"
+    },
+    {
+      "addon": "HPetBattleAny",
+      "module": "NSGoPets",
+      "key": "HPETBATTLEANY",
+      "command": "hpq"
+    },
+    {
+      "addon": "BuffMaster",
+      "module": "NSGoAuras"
+    },
+    {
+      "addon": "SellerHelper",
+      "module": "NSGoVendor"
+    },
+    {
+      "addon": "PatronOffers",
+      "module": "NSGoOrders"
+    },
+    {
+      "addon": "Details",
+      "module": "NSGoMeter"
+    },
+    {
+      "addon": "BigWigs",
+      "module": "NSGoEncounter"
+    },
+    {
+      "addon": "WeakAuras",
+      "module": "NSGoAuras"
+    },
+    {
+      "addon": "ElvUI"
+    },
+    {
+      "addon": "TomTom",
+      "module": "NSGoPins"
+    },
+    {
+      "addon": "Bagnon",
+      "module": "NSGoInventory"
+    },
+    {
+      "addon": "OmniCC",
+      "module": "NSGoCooldowns"
+    },
+    {
+      "addon": "Leatrix_Plus"
+    },
+    {
+      "addon": "TradeSkillMaster",
+      "module": "NSGoMarket"
+    },
+    {
+      "addon": "RareScanner",
+      "module": "NSGoRare"
+    },
+    {
+      "addon": "MountJournalEnhanced",
+      "module": "NSGoMounts"
+    },
+    {
+      "addon": "Altoholic"
+    },
+    {
+      "addon": "Prat-3.0",
+      "module": "NSGoChat"
+    }
+  ]
+}

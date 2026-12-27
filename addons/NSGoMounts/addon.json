@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Mounts",
+  "category": "Daily",
+  "command": "nsmounts",
+  "version": "0.1.0",
+  "description": "Search the journal. Click for sources or manage a character shortlist.",
+  "icon": "Ability_Mount_RidingHorse",
+  "modes": [
+    "owned",
+    "usable",
+    "missing",
+    "list"
+  ],
+  "deferred": true
+}

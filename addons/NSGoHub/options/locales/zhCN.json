@@ -96,9 +96,9 @@
   "visible": "已打开",
   "hidden": "已关闭",
   "selectLayout": "应用",
-  "newTiles": "支持多关键词组合搜索",
-  "newNav": "切换追踪并按到期时间排序",
-  "newSetup": "每行可放 2、4 或 8 个小队",
+  "newTiles": "搜索原插件，打开联动工具",
+  "newNav": "任务线与鼠标坐标导航",
+  "newSetup": "装备升级、套装与声望",
   "profiles": "配置方案",
   "quick": "常用功能",
   "pin": "收藏",
@@ -164,5 +164,6 @@
   "missing": "未就位名单",
   "peak": "本次统计",
   "compact": "精简显示",
-  "columns": "每行小队数"
+  "columns": "每行小队数",
+  "bridge": "插件联动"
 }

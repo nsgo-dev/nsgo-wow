@@ -1,0 +1,21 @@
+{
+  "listTitle": "地图测距",
+  "description": "将鼠标移到世界地图上，按 Shift 锁定坐标后可导航。",
+  "category": "地图",
+  "empty": "请打开世界地图并移动鼠标",
+  "cursor": "鼠标坐标",
+  "player": "自身位置",
+  "saved": "已记录",
+  "remove": "移除",
+  "freeze": "按 Shift 锁定",
+  "locked": "已锁定",
+  "resume": "继续取点",
+  "save": "保存",
+  "go": "导航",
+  "distance": "距离（地图刻度）",
+  "here": "我的位置",
+  "unavailable": "无法设置导航",
+  "hint": "指向地图后按 Shift",
+  "savedHint": "记录最近 20 个坐标",
+  "saveOK": "已保存坐标"
+}

@@ -1,6 +1,6 @@
 {
   "name": "NSGoWoW",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "interface": 120107,
   "profiles": {
     "raid": [
@@ -19,7 +19,12 @@
       "NSGoRange",
       "NSGoAuras",
       "NSGoCast",
-      "NSGoPlates"
+      "NSGoPlates",
+      "NSGoBridge",
+      "NSGoCooldowns",
+      "NSGoVault",
+      "NSGoUpgrade",
+      "NSGoSets"
     ],
     "daily": [
       "NSGoHub",
@@ -38,7 +43,13 @@
       "NSGoPets",
       "NSGoOrders",
       "NSGoMissions",
-      "NSGoCompare"
+      "NSGoCompare",
+      "NSGoBridge",
+      "NSGoVault",
+      "NSGoUpgrade",
+      "NSGoSets",
+      "NSGoReputation",
+      "NSGoMounts"
     ],
     "map": [
       "NSGoHub",
@@ -47,7 +58,11 @@
       "NSGoQuests",
       "NSGoWorld",
       "NSGoRare",
-      "NSGoDialogue"
+      "NSGoDialogue",
+      "NSGoBridge",
+      "NSGoReputation",
+      "NSGoStory",
+      "NSGoCoords"
     ],
     "ui": [
       "NSGoHub",
@@ -56,7 +71,11 @@
       "NSGoPlates",
       "NSGoTooltip",
       "NSGoWhisper",
-      "NSGoStats"
+      "NSGoStats",
+      "NSGoBridge",
+      "NSGoCooldowns",
+      "NSGoCoords",
+      "NSGoChat"
     ]
   }
 }

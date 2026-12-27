@@ -1,0 +1,16 @@
+{
+  "listTitle": "Spell cooldowns",
+  "empty": "Choose spells from the Bars tab",
+  "watch": "Watch",
+  "active": "Cooling",
+  "bars": "Bars",
+  "remove": "Remove",
+  "add": "Click to track",
+  "on": "Tracked",
+  "ready": "Ready",
+  "restricted": "Restricted",
+  "bad": "Use /nscd add with a valid spell ID.",
+  "limit": "Track up to 24 spells.",
+  "removeHint": "Click to remove",
+  "held": "On hold"
+}

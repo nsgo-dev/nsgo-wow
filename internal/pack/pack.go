@@ -23,20 +23,29 @@ import (
 const Runtime = "NSGoRuntime"
 const apiPath = "github.com/nsgo-dev/nsgo-wow/packages/api"
 
+// AddonLink is a fixed integration entry, never a user-supplied command.
+type AddonLink struct {
+	Addon   string `json:"addon"`
+	Module  string `json:"module,omitempty"`
+	Key     string `json:"key,omitempty"`
+	Command string `json:"command,omitempty"`
+}
+
 type Addon struct {
-	Modes       []string `json:"modes,omitempty"`
-	ID          string   `json:"-"`
-	Icon        string   `json:"icon,omitempty"`
-	Title       string   `json:"title"`
-	Category    string   `json:"category"`
-	Description string   `json:"description"`
-	Version     string   `json:"version"`
-	Command     string   `json:"command"`
-	Action      string   `json:"action,omitempty"`
-	Requires    []string `json:"requires,omitempty"`
-	Grid        bool     `json:"grid,omitempty"`
-	Deferred    bool     `json:"deferred,omitempty"`
-	Catalog     bool     `json:"catalog,omitempty"`
+	Links       []AddonLink `json:"links,omitempty"`
+	Modes       []string    `json:"modes,omitempty"`
+	ID          string      `json:"-"`
+	Icon        string      `json:"icon,omitempty"`
+	Title       string      `json:"title"`
+	Category    string      `json:"category"`
+	Description string      `json:"description"`
+	Version     string      `json:"version"`
+	Command     string      `json:"command"`
+	Action      string      `json:"action,omitempty"`
+	Requires    []string    `json:"requires,omitempty"`
+	Grid        bool        `json:"grid,omitempty"`
+	Deferred    bool        `json:"deferred,omitempty"`
+	Catalog     bool        `json:"catalog,omitempty"`
 }
 type Suite struct {
 	Name      string              `json:"name"`
@@ -50,6 +59,8 @@ type Suite struct {
 
 var validIcon = regexp.MustCompile(`^[A-Za-z0-9_]{1,100}$`)
 var validID = regexp.MustCompile(`^NSGo[A-Z][A-Za-z0-9]{0,38}$`)
+var externalCommand = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
+var handlerKey = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]*$`)
 var validCommand = regexp.MustCompile(`^ns[a-z0-9]{1,20}$`)
 var validVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+$`)
 var validProfile = regexp.MustCompile(`^[a-z][a-z0-9-]{0,30}$`)
@@ -198,6 +209,24 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	f := Files{}
 	meta := map[string]string{"id": id, "title": a.Title, "command": a.Command, "category": a.Category, "action": a.Action, "version": a.Version}
 	cfg := map[string]string{"id": id}
+	if len(a.Links) > 0 {
+		seen := map[string]bool{}
+		for i, e := range a.Links {
+			key := strings.ToLower(e.Addon)
+			_, ok := b.Addons[e.Module]
+			if key == "" || seen[key] || strings.ContainsAny(key, " /\\|\t\n") || (e.Module != "" && !ok) || (e.Command == "") != (e.Key == "") || e.Command != "" && (!externalCommand.MatchString(e.Command) || !handlerKey.MatchString(e.Key)) {
+				return nil, fmt.Errorf("%s: invalid addon link %q", id, e.Addon)
+			}
+			seen[key] = true
+			prefix := fmt.Sprint(i + 1)
+			cfg[prefix+"id"] = e.Addon
+			cfg[prefix+"related"] = e.Module
+			cfg[prefix+"key"] = e.Key
+			if e.Command != "" {
+				cfg[prefix+"alias"] = "/" + e.Command
+			}
+		}
+	}
 	if a.Grid {
 		for _, d := range []struct {
 			key  string
@@ -306,6 +335,13 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 			cfg["version"] = b.Version
 			for _, other := range b.IDs {
 				module := b.Addons[other]
+				for _, e := range module.Links {
+					term := " " + e.Addon + " " + e.Command
+					cfg[other+"Aliases"] += term
+					if e.Module != "" {
+						cfg[e.Module+"Aliases"] += term
+					}
+				}
 				if len(module.Modes) > 0 {
 					cfg[other+"Board"] = "1"
 					_, labels, err := loadLocales(filepath.Join(b.Root, "addons", other), module)

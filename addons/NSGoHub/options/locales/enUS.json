@@ -96,9 +96,9 @@
   "visible": "Visible",
   "hidden": "Closed",
   "selectLayout": "Apply",
-  "newTiles": "Combine keywords in any order",
-  "newNav": "Track and sort by expiry",
-  "newSetup": "2, 4 or 8 groups per row",
+  "newTiles": "Find installed add-ons by name",
+  "newNav": "Quest chains and cursor pins",
+  "newSetup": "Upgrades, sets and reputation",
   "profiles": "Profiles",
   "quick": "Shortcuts",
   "pin": "Favorite",
@@ -164,5 +164,6 @@
   "missing": "Missing players",
   "peak": "Session stats",
   "compact": "Compact",
-  "columns": "Groups per row"
+  "columns": "Groups per row",
+  "bridge": "Addon links"
 }

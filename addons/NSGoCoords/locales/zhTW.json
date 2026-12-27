@@ -1,0 +1,21 @@
+{
+  "listTitle": "地圖測距",
+  "description": "將滑鼠移至世界地圖，按 Shift 鎖定座標後可導航。",
+  "category": "地圖",
+  "empty": "請開啟世界地圖並移動滑鼠",
+  "cursor": "游標座標",
+  "player": "自身位置",
+  "saved": "已記錄",
+  "remove": "移除",
+  "freeze": "按 Shift 鎖定",
+  "locked": "已鎖定",
+  "resume": "繼續取點",
+  "save": "儲存",
+  "go": "導航",
+  "distance": "距離（地圖刻度）",
+  "here": "我的位置",
+  "unavailable": "無法設置導航",
+  "hint": "指向地圖後按 Shift",
+  "savedHint": "保留最近 20 個座標",
+  "saveOK": "已儲存座標"
+}

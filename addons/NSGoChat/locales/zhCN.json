@@ -1,0 +1,16 @@
+{
+  "listTitle": "聊天增强",
+  "description": "逐窗口调整聊天字号和淡出，支持恢复修改前的设置。",
+  "category": "界面",
+  "empty": "没有可用的聊天窗口",
+  "windows": "窗口",
+  "font": "字号",
+  "fade": "淡出",
+  "reset": "恢复",
+  "on": "自动淡出",
+  "off": "常显",
+  "original": "点击恢复",
+  "hint": "点击窗口名调整",
+  "label": "窗口 %d",
+  "default": "未修改"
+}

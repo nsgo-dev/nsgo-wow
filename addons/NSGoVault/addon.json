@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Vault",
+  "category": "Group",
+  "command": "nsvault",
+  "version": "0.1.0",
+  "description": "View weekly unlocks and remaining runs. Click a tier to preview rewards.",
+  "icon": "INV_TreasureChest_01",
+  "modes": [
+    "all",
+    "next",
+    "earned",
+    "left"
+  ],
+  "deferred": true
+}

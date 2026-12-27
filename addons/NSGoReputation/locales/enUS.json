@@ -1,0 +1,14 @@
+{
+  "listTitle": "Reputation",
+  "empty": "No visible factions",
+  "all": "All",
+  "near": "Closest",
+  "renown": "Renown",
+  "tracked": "Watched",
+  "option1": "Progress",
+  "option2": "To next",
+  "option3": "Warband",
+  "results": "Rows · %d",
+  "rank": "Renown %d",
+  "cap": "Max"
+}

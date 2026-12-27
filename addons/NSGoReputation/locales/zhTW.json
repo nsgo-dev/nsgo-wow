@@ -1,0 +1,16 @@
+{
+  "listTitle": "聲望追蹤",
+  "description": "點選陣營追蹤聲望，收合群組需先在聲望面板展開。",
+  "category": "日常",
+  "empty": "沒有符合的可見陣營",
+  "all": "全部",
+  "near": "接近升級",
+  "renown": "名望",
+  "tracked": "已追蹤",
+  "option1": "目前進度",
+  "option2": "距升級",
+  "option3": "戰隊聲望",
+  "results": "共 %d 列",
+  "rank": "名望 %d",
+  "cap": "已滿"
+}

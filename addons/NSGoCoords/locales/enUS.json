@@ -1,0 +1,19 @@
+{
+  "listTitle": "Map cursor",
+  "empty": "Open the world map and point at it",
+  "cursor": "Cursor",
+  "player": "Player",
+  "saved": "Pinned",
+  "remove": "Remove",
+  "freeze": "Shift to freeze",
+  "locked": "Frozen",
+  "resume": "Resume",
+  "save": "Save",
+  "go": "Navigate",
+  "distance": "Distance (map units)",
+  "here": "Current location",
+  "unavailable": "Waypoint unavailable",
+  "hint": "Point at the map and press Shift",
+  "savedHint": "Saved positions · Last 20",
+  "saveOK": "Saved point"
+}

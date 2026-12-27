@@ -175,7 +175,7 @@ func drawAtlas() []byte {
 	binary.LittleEndian.PutUint16(c[14:], height)
 	c[16], c[17] = 32, 8
 	c.panorama()
-	for i := 0; i < 50; i++ {
+	for i := 0; i < 50+len(moreSymbols); i++ {
 		c.symbol(i)
 	}
 	c.miniature(2, false)

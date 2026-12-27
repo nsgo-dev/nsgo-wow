@@ -1,0 +1,15 @@
+{
+  "listTitle": "Quest chains",
+  "empty": "No visible stories on this map",
+  "zone": "Zone",
+  "campaign": "Campaign",
+  "todo": "Incomplete",
+  "route": "Navigate",
+  "option1": "Progress",
+  "option2": "Steps",
+  "option3": "Missing steps",
+  "results": "Rows · %d",
+  "complete": "Done",
+  "open": "Pending",
+  "noRoute": "Navigation unavailable here."
+}

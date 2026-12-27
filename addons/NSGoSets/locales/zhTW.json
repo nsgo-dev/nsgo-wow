@@ -1,0 +1,16 @@
+{
+  "listTitle": "套裝切換",
+  "description": "核對裝備組合。在換裝頁連續點選兩次切換完整套裝。",
+  "category": "日常",
+  "empty": "找不到符合的裝備組合",
+  "sets": "套裝",
+  "missing": "缺少",
+  "items": "物品明細",
+  "equip": "換裝",
+  "active": "已裝備",
+  "lost": "缺少 %d 件",
+  "confirm": "5 秒內確認",
+  "failed": "換裝失敗，請檢查缺少或鎖定的裝備。",
+  "bagged": "裝備 %d · 背包 %d · 缺少 %d",
+  "slot": "部位 %d"
+}

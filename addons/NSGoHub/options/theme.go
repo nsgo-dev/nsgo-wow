@@ -14,8 +14,8 @@ func tex(parent V, layer string, x, y, w, h float64) V {
 	return t
 }
 func setSymbol(t V, index float64) {
-	row := Number(Call("math.floor", index/25))
-	crop(t, (index-25*row)*40, 248+row*40, 40, 40)
+	row := Number(Call("math.floor", index/30))
+	crop(t, (index-30*row)*34, 248+row*34, 34, 34)
 }
 func symbol(parent V, x, y, size, index float64) V {
 	t := tex(parent, "ARTWORK", x, y, size, size)
@@ -140,6 +140,29 @@ func toolbar(x, y, closeX, closeY float64) {
 	utility(x+242, y, 127, L("changes"), 43, Wrap(func() { selectItem("changes") }))
 	b := flat(root, closeX, closeY, 34, 34, "", Wrap(func() { root.Do("Hide") }))
 	symbol(b, 7, 7, 20, 44)
+}
+
+// One direct entry in either layout. A search is always passed as
+// catalog text, never as a third-party command.
+func bridgeLink(x, y float64) {
+	button := flat(root, x, y, 146, 34, L("bridge"), Wrap(func() {
+		meta := registry.Get("NSGoBridge")
+		if !meta.Has() || Call("InCombatLockdown").Has() {
+			return
+		}
+		arg := "installed"
+		if query != "" {
+			arg = Cat("catalog ", query)
+		}
+		remember("NSGoBridge")
+		root.Do("Hide")
+		meta.Get("execute").Invoke(arg)
+	}))
+	symbol(button, 10, 7, 20, 50)
+	t := button.Get("caption")
+	t.Do("ClearAllPoints")
+	place(t, button, 32, 0, 109, 34)
+	root.Set("hub_bridge", button)
 }
 func brand(parent V, x, y float64) {
 	symbol(parent, x, y, 48, 40)

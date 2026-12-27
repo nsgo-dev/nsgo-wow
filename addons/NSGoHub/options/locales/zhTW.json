@@ -96,9 +96,9 @@
   "visible": "已開啟",
   "hidden": "已關閉",
   "selectLayout": "套用",
-  "newTiles": "支援多關鍵字組合搜尋",
-  "newNav": "切換追蹤並依到期時間排序",
-  "newSetup": "每列可放 2、4 或 8 個小隊",
+  "newTiles": "搜尋原插件，開啟聯動工具",
+  "newNav": "任務線與游標座標導航",
+  "newSetup": "裝備升級、套裝與聲望",
   "profiles": "設定檔",
   "quick": "常用功能",
   "pin": "收藏",
@@ -164,5 +164,6 @@
   "missing": "未就緒名單",
   "peak": "本次統計",
   "compact": "精簡顯示",
-  "columns": "每列小隊數"
+  "columns": "每列小隊數",
+  "bridge": "插件聯動"
 }

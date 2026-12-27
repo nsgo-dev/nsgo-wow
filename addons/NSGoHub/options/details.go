@@ -248,9 +248,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("search"), L("newTiles"))
+		field(1, L("manage"), L("newTiles"))
 		field(2, L("mapTab"), L("newNav"))
-		field(3, L("NSGoCell"), L("newSetup"))
+		field(3, L("daily"), L("newSetup"))
 		control(9, L("back"), "@back", false)
 		return
 	}

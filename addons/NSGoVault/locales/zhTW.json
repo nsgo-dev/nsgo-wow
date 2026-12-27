@@ -1,0 +1,18 @@
+{
+  "listTitle": "宏偉寶庫",
+  "description": "查看每週解鎖進度與所需次數，點選階級預覽獎勵。",
+  "category": "團隊",
+  "empty": "尚無本週進度",
+  "all": "所有階級",
+  "next": "下一階",
+  "earned": "已解鎖",
+  "left": "待解鎖",
+  "raid": "團隊副本",
+  "dungeon": "地城",
+  "world": "世界活動",
+  "more": "還需 %d 次",
+  "preview": "此階級尚無獎勵預覽。",
+  "claim": "上週獎勵",
+  "available": "可領取",
+  "summary": "已解鎖欄位"
+}

@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-38 World of Warcraft Retail add-ons written in Go. Install the whole suite, choose a profile, or use a single add-on. All of them share one [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) interpreter. The repository contains Go source, translations, and build configuration. The packager generates the Lua files and TOC manifests inside the release ZIPs.
+48 World of Warcraft Retail add-ons written in Go. Install the whole suite, choose a profile, or use a single add-on. All of them share one [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) interpreter. The repository contains Go source, translations, and build configuration. The packager generates the Lua files and TOC manifests inside the release ZIPs.
 
 ## Install
 
@@ -10,7 +10,7 @@ Build a ZIP or download the NSGoWoW artifact from a successful [Actions run](htt
 
 | ZIP | Contents |
 | --- | --- |
-| NSGoWoW.zip | All 38 add-ons |
+| NSGoWoW.zip | All 48 add-ons |
 | NSGoWoW-raid.zip | Raid frames, combat tools, boss timers, Mythic+, group finder and nameplates |
 | NSGoWoW-daily.zip | Inventory, vendor, ledger, auctions, orders, pets and missions |
 | NSGoWoW-map.zip | Coordinates, pins, quests, NPC dialogue and rare sightings |
@@ -31,15 +31,30 @@ With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`.
 
 Go combines the [observatory painting](internal/skin/observatory.png), original line icons, thumbnails and controls into one 1024 × 512 texture at build time. EveryAPI generated the painting with gpt-image-2 using [this prompt](internal/skin/observatory.txt). Builds need no image service or API credentials. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
 
-## What changed in 0.6.0
+## New in 0.7.0
 
-The 31 tool panels now have 122 modes and mouse wheel paging. Fifteen panels offer quick filters. Thirteen of these and the bag browser also support text search. Type a mode before the query, for example `/nsbag gear >=250` or `/nsfind score raid`. Closing a panel clears temporary filters. Both Hub layouts accept multiple search terms in any order. Use `/nscell columns` or the Cell editor to switch between 8, 4 and 2 groups per row.
+The suite has 41 tool panels with 162 modes. The ten new modules load their views on demand. Both layouts offer **Addon links** when NSGoBridge is enabled. Search for DBM or Plater in Hub, or type `/nsbridge catalog DBM`. Use `/nsbridge overlap` to find loaded add-ons with related NSGo tools.
 
-See the [in-game checklist for all 38 modules](docs/acceptance-0.6.md) (Chinese). Client permissions, combat restrictions and real memory use require in-game validation.
+The [integration list and in-game checks](docs/acceptance-0.7.md) cover 48 third-party add-on folders. Nineteen have fixed slash commands that can run after the loaded handler and alias are verified. Other entries provide status, version and related tools where available. The suite leaves external add-ons and their settings in place. These tools implement selected workflows independently. Restart the game after adding the new folders.
+
+| Tool | Example | Modes | Use |
+| --- | --- | --- | --- |
+| Addon links | `/nsbridge catalog DBM` | `installed` `loaded` `overlap` `catalog` | Inspect the installed list, loaded state and related NSGo tools. Only verified commands can launch an external add-on. |
+| Spell cooldowns | `/nscd bars` | `watch` `active` `bars` `remove` | Select an action bar spell or use /nscd add 2061. Track up to 24 spells. Restricted values stay hidden. |
+| Great Vault | `/nsvault next` | `all` `next` `earned` `left` | Check the next threshold per category. Select a tier to preview available rewards without claiming them. |
+| Upgrade planner | `/nsupgrade gain` | `worn` `bags` `gain` `capped` | Rank worn and bag items by potential item level gain. Check tracks, caps and character or warband bests. |
+| Equipment sets | `/nssets equip` | `sets` `missing` `items` `equip` | Review saved equipment sets. To equip, click a complete set twice within five seconds outside combat. |
+| Reputation | `/nsrep near` | `all` `near` `renown` `tracked` | Expand groups in the reputation panel. Check progress, renown and account-wide factions. Click to track. |
+| Mount finder | `/nsmounts missing` | `owned` `usable` `missing` `list` | Search by mount ID or name. View sources, filter favorites and build a separate character wishlist. |
+| Quest chains | `/nsstory campaign` | `zone` `campaign` `todo` `route` | Browse visible zone chains, inspect missing steps and set a waypoint from the route tab. |
+| Map cursor | `/nscoords cursor` | `cursor` `player` `saved` `remove` | Point at the world map and hold Shift until frozen. Save up to 20 positions or navigate. Distance uses map units, not yards. |
+| Chat windows | `/nschat font` | `windows` `font` `fade` `reset` | Cycle the text size for each visible chat window, toggle fading and restore this session’s original appearance. Messages are never read. |
+
+Both layouts accept multiple search terms in any order. Tools with a search field accept the mode before a query, such as `/nsbag gear >=250`. Use `/nscell columns` or the Cell editor to switch between 8, 4 and 2 groups per row. See the [earlier module checklist](docs/acceptance-0.6.md) for the original 38 modules.
 
 ## Profiles and tools
 
-Keep all 66 folders for a full install. There are 38 modules, a shared runtime and 27 on-demand components. Restart the game after installing the new components. Disabled components can be restored from the game's AddOns list.
+Keep all 86 folders for a full install. There are 48 modules, a shared runtime and 37 on-demand components. Restart the game after installing the new components. Disabled components can be restored from the game's AddOns list.
 
 - Choose a preset in setup or open **Profiles**. Starter, class, role and exploration presets replace favorites with shortcuts for installed modules. Shortcuts keeps up to eight favorites and eight recently used modules.
 - Pick account or character scope. Export copies a selectable `NS1` code into the input. Import validates the entire code before applying layout, scale, accent, optional game accents and favorites. It excludes spell bindings, history, messages and other private data.

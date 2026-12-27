@@ -1,0 +1,14 @@
+{
+  "listTitle": "Equipment sets",
+  "empty": "No matching equipment sets",
+  "sets": "Sets",
+  "missing": "Missing",
+  "items": "Contents",
+  "equip": "Equip",
+  "active": "Equipped",
+  "lost": "%d missing",
+  "confirm": "Click again (5s)",
+  "failed": "Could not equip. Check missing or locked items.",
+  "bagged": "Equipped %d · In bags %d · Missing %d",
+  "slot": "Slot %d"
+}

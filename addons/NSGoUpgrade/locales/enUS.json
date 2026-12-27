@@ -1,0 +1,13 @@
+{
+  "listTitle": "Upgrade planner",
+  "empty": "No matching upgrade tracks",
+  "worn": "Equipped",
+  "bags": "Bags",
+  "gain": "Most gain",
+  "capped": "Maxed",
+  "option1": "Track",
+  "option2": "Level cap",
+  "option3": "Levels left",
+  "results": "Rows · %d",
+  "best": "Character %d · Warband %d"
+}

@@ -76,7 +76,7 @@ func TestPanelFiltersAndReuse(t *testing.T) {
 			}
 		}
 	}
-	if filters != 15 || searches != 14 {
+	if filters != 20 || searches != 19 {
 		t.Fatal(filters, searches)
 	}
 }

@@ -1,0 +1,21 @@
+{
+  "listTitle": "插件联动",
+  "description": "查看常用插件状态，打开已注册的命令或对应 NSGo 工具。",
+  "category": "界面",
+  "empty": "没有匹配的插件",
+  "installed": "已安装",
+  "loaded": "已加载",
+  "overlap": "功能重叠",
+  "catalog": "支持列表",
+  "option1": "查看详情",
+  "option2": "打开原插件",
+  "option3": "打开 NSGo",
+  "results": "共 %d 行",
+  "running": "已加载",
+  "idle": "未加载",
+  "absent": "未安装",
+  "blocked": "未找到可用命令，请使用原插件菜单。",
+  "noModule": "没有启用对应的 NSGo 模块。",
+  "failed": "打开命令失败。",
+  "pair": "相关工具"
+}

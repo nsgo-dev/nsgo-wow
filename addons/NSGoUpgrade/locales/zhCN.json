@@ -1,0 +1,15 @@
+{
+  "listTitle": "装备升级",
+  "description": "查看升级轨道和装等上限，点击查看角色与战团最高记录。",
+  "category": "日常",
+  "empty": "没有符合条件的升级装备",
+  "worn": "已穿戴",
+  "bags": "背包",
+  "gain": "提升空间",
+  "capped": "已满级",
+  "option1": "升级轨道",
+  "option2": "装等上限",
+  "option3": "剩余等级",
+  "results": "共 %d 行",
+  "best": "角色最高 %d · 战团最高 %d"
+}

@@ -1,0 +1,16 @@
+{
+  "listTitle": "声望追踪",
+  "description": "点击阵营追踪声望，折叠分组需先在原生声望面板展开。",
+  "category": "日常",
+  "empty": "没有匹配的可见阵营",
+  "all": "全部",
+  "near": "接近升级",
+  "renown": "名望",
+  "tracked": "已追踪",
+  "option1": "当前进度",
+  "option2": "距升级",
+  "option3": "战团声望",
+  "results": "共 %d 行",
+  "rank": "名望 %d",
+  "cap": "已满"
+}

@@ -5,9 +5,12 @@ import (
 	"strings"
 )
 
-// Each symbol occupies a 40px square in the atlas. Paths use a 24-unit
+// Each symbol occupies a 34px square in the atlas. Paths use a 24-unit
 // coordinate system. IDs are stable when the packager selects a subset.
 var symbols = strings.Fields(`home memory Cell Ready Bags Gear Map Pulse Auras Cast Combat Compare Currency Dialogue Encounter Finder Inventory Keys Ledger Locks Mail Market Marks Meter Missions Orders Pets Pins Plates Quests Range Rare Slots Stats Tooltip Trade Vendor Whisper World`)
+
+// 39–49 are reserved for navigation.
+var moreSymbols = strings.Fields("Bridge Cooldowns Vault Upgrade Sets Reputation Mounts Story Coords Chat")
 
 func Symbol(id string) int {
 	id = strings.TrimPrefix(id, "NSGo")
@@ -16,13 +19,18 @@ func Symbol(id string) int {
 			return i
 		}
 	}
+	for i, key := range moreSymbols {
+		if key == id {
+			return 50 + i
+		}
+	}
 	return 0
 }
 
 func (c canvas) symbol(id int) {
-	x0, y0 := id%25*40, 248+id/25*40
+	x0, y0 := id%30*34, 248+id/30*34
 	color := []int{0x74e6dc, 0xa9baff, 0x93d3ff, 0xffc88f, 0xc8abff, 0x9ee0b5}[id%6]
-	if id >= 39 {
+	if id >= 39 && id < 50 {
 		color = 0x9bc1d9
 	}
 	// Fractional coverage keeps diagonals clean at both navigation sizes.
@@ -32,19 +40,19 @@ func (c canvas) symbol(id int) {
 		}
 	}
 	circle := func(cx, cy, r float64) {
-		for y := 0; y < 40; y++ {
-			for x := 0; x < 40; x++ {
-				d := math.Hypot(float64(x)+.5-20-(cx-12)*1.5, float64(y)+.5-20-(cy-12)*1.5)
-				stamp(x, y, math.Abs(d-r*1.5)-.85)
+		for y := 0; y < 34; y++ {
+			for x := 0; x < 34; x++ {
+				d := math.Hypot(float64(x)+.5-17-(cx-12)*1.25, float64(y)+.5-17-(cy-12)*1.25)
+				stamp(x, y, math.Abs(d-r*1.25)-.85)
 			}
 		}
 	}
 	line := func(p ...float64) {
 		for i := 2; i < len(p); i += 2 {
-			ax, ay := (p[i-2]-12)*1.5+20, (p[i-1]-12)*1.5+20
-			dx, dy := (p[i]-p[i-2])*1.5, (p[i+1]-p[i-1])*1.5
-			for y := 0; y < 40; y++ {
-				for x := 0; x < 40; x++ {
+			ax, ay := (p[i-2]-12)*1.25+17, (p[i-1]-12)*1.25+17
+			dx, dy := (p[i]-p[i-2])*1.25, (p[i+1]-p[i-1])*1.25
+			for y := 0; y < 34; y++ {
+				for x := 0; x < 34; x++ {
 					u, v := float64(x)+.5-ax, float64(y)+.5-ay
 					t := math.Max(0, math.Min(1, (u*dx+v*dy)/(dx*dx+dy*dy)))
 					stamp(x, y, math.Hypot(u-t*dx, v-t*dy)-.85)
@@ -215,6 +223,45 @@ func (c canvas) symbol(id int) {
 		line(3, 8, 12, 3, 21, 8, 12, 13, 3, 8)
 		line(3, 13, 12, 18, 21, 13)
 		line(3, 17, 12, 22, 21, 17)
+	case 50:
+		circle(6, 12, 4)
+		circle(18, 12, 4)
+		line(6, 12, 18, 12)
+	case 51:
+		circle(12, 13, 8)
+		line(12, 13, 16, 9)
+		line(10, 2, 14, 2)
+		line(12, 2, 12, 5)
+	case 52:
+		line(3, 9, 6, 4, 18, 4, 21, 9, 21, 20, 3, 20, 3, 9, 21, 9)
+		line(10, 9, 10, 14, 14, 14, 14, 9)
+	case 53:
+		line(5, 12, 12, 5, 19, 12)
+		line(5, 19, 12, 12, 19, 19)
+	case 54:
+		line(8, 3, 12, 7, 16, 3, 22, 8, 18, 12, 16, 10, 16, 21, 8, 21, 8, 10, 6, 12, 2, 8, 8, 3)
+	case 55:
+		circle(12, 9, 6)
+		circle(12, 9, 2)
+		line(8, 14, 6, 22, 12, 19, 18, 22, 16, 14)
+	case 56:
+		line(5, 21, 8, 15, 5, 16, 2, 13, 10, 5, 9, 2, 15, 5, 19, 10, 21, 21, 5, 21)
+		circle(11, 9, .7)
+	case 57:
+		line(4, 3, 19, 3, 19, 20, 4, 20, 4, 3)
+		line(8, 3, 8, 20)
+		line(12, 8, 16, 8)
+		line(12, 12, 16, 12)
+	case 58:
+		circle(12, 12, 7)
+		line(12, 2, 12, 8)
+		line(12, 16, 12, 22)
+		line(2, 12, 8, 12)
+		line(16, 12, 22, 12)
+	case 59:
+		line(3, 4, 21, 4, 21, 16, 12, 16, 6, 21, 6, 16, 3, 16, 3, 4)
+		line(7, 8, 17, 8)
+		line(7, 12, 14, 12)
 	case 49:
 		color = 0x80e9e0
 		star()

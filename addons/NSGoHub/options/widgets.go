@@ -80,6 +80,7 @@ func create() {
 	brand(root, 24, 18)
 	workspaceBar(193, 22)
 	toolbar(275, 82, 848, 16)
+	bridgeLink(652, 82)
 	searchBox()
 	categories()
 	i := 1

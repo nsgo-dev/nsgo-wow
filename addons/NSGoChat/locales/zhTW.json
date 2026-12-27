@@ -1,0 +1,16 @@
+{
+  "listTitle": "聊天增強",
+  "description": "逐視窗調整聊天字級與淡出，可還原修改前的設定。",
+  "category": "介面",
+  "empty": "沒有可用的聊天視窗",
+  "windows": "視窗",
+  "font": "字級",
+  "fade": "淡出",
+  "reset": "還原",
+  "on": "自動淡出",
+  "off": "常駐",
+  "original": "點選還原",
+  "hint": "點選視窗名稱調整",
+  "label": "視窗 %d",
+  "default": "未修改"
+}

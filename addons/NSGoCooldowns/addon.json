@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Cooldowns",
+  "category": "Combat",
+  "command": "nscd",
+  "version": "0.1.0",
+  "description": "Click action bar spells to track them or use /nscd add 2061.",
+  "icon": "Spell_Nature_TimeStop",
+  "modes": [
+    "watch",
+    "active",
+    "bars",
+    "remove"
+  ],
+  "deferred": true
+}

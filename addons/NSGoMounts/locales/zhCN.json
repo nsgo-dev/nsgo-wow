@@ -1,0 +1,17 @@
+{
+  "listTitle": "坐骑助手",
+  "description": "搜索坐骑，点击查看来源或管理角色心愿单。",
+  "category": "日常",
+  "empty": "没有匹配的坐骑",
+  "owned": "已收集",
+  "usable": "可用",
+  "missing": "未收集",
+  "list": "心愿单",
+  "option1": "查看来源",
+  "option2": "加入或移除",
+  "option3": "游戏收藏",
+  "results": "共 %d 行",
+  "saved": "已加入",
+  "add": "加入心愿单",
+  "source": "暂无来源信息"
+}

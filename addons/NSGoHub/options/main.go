@@ -65,6 +65,10 @@ func add(id, name, command, icon, section string) {
 	item.Set("section", section)
 	item.Set("icon", Number(icon))
 	terms := Cat(name, " ", id, " ", command, " ", section)
+	aliases := cfg.Get(Cat(id, "Aliases"))
+	if aliases.Has() {
+		terms = Cat(terms, aliases)
+	}
 	meta := registry.Get(id)
 	if meta.Has() {
 		terms = Cat(terms, " ", meta.Get("category"))
@@ -142,6 +146,7 @@ func matchesTerms(terms V, filter string) bool {
 	return true
 }
 func draw() {
+	root.Get("hub_bridge").Do("SetShown", registry.Get("NSGoBridge").Has())
 	filter := Text(Call("string.match", query, "^%s*(.-)%s*$"))
 	total := 0
 	i := 1

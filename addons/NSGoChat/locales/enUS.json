@@ -1,0 +1,14 @@
+{
+  "listTitle": "Chat windows",
+  "empty": "No chat frames available",
+  "windows": "Windows",
+  "font": "Text size",
+  "fade": "Fading",
+  "reset": "Restore",
+  "on": "Fade",
+  "off": "Keep visible",
+  "original": "Click to restore",
+  "hint": "Select window to adjust",
+  "label": "Window %d",
+  "default": "Unchanged"
+}

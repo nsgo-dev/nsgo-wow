@@ -93,11 +93,12 @@ func TestLayoutParity(t *testing.T) {
 		t.Fatal("shared controls")
 	}
 	c.click(c.child(dark, "section", "Daily"))
+	c.call(c.GetField(c.GetGlobal(dark), "OnMouseWheel"), c.GetGlobal(dark), lua.LNumber(-1))
 	c.click(c.child(dark, "id", "NSGoVendor"))
 	c.cmd("Hub", "classic")
 	c.click(c.child(classic, "arg", "service"))
 	if c.board("Vendor").RawGetString("mode").String() != "service" {
-		t.Fatal("selection not preserved on page 2")
+		t.Fatal("selection not preserved on page 3")
 	}
 	c.cmd("Vendor", "hide")
 	c.cmd("Hub", "dark")

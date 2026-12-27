@@ -1,0 +1,17 @@
+{
+  "listTitle": "任務線",
+  "description": "依目前區域查看任務線，點選查看任務步驟或導航。",
+  "category": "地圖",
+  "empty": "本地圖沒有可見任務線",
+  "zone": "目前地圖",
+  "campaign": "戰役",
+  "todo": "未完成",
+  "route": "導航",
+  "option1": "查看進度",
+  "option2": "任務明細",
+  "option3": "未完成步驟",
+  "results": "共 %d 列",
+  "complete": "已完成",
+  "open": "未完成",
+  "noRoute": "這裡無法導航。"
+}

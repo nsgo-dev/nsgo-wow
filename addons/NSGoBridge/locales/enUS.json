@@ -1,0 +1,19 @@
+{
+  "listTitle": "Addon links",
+  "empty": "No matching add-ons",
+  "installed": "Installed",
+  "loaded": "Loaded",
+  "overlap": "Overlap",
+  "catalog": "Catalog",
+  "option1": "Inspect",
+  "option2": "Open addon",
+  "option3": "Open NSGo",
+  "results": "Rows · %d",
+  "running": "Loaded",
+  "idle": "Not loaded",
+  "absent": "Not installed",
+  "blocked": "No verified command. Open the add-on from its own menu.",
+  "noModule": "No matching NSGo module is enabled.",
+  "failed": "Could not open this command.",
+  "pair": "Related tool"
+}

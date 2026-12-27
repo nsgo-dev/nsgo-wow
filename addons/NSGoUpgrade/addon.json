@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Upgrade",
+  "category": "Daily",
+  "command": "nsupgrade",
+  "version": "0.1.0",
+  "description": "Check tracks and item level ceilings. Select an item for character and account bests.",
+  "icon": "INV_Hammer_20",
+  "modes": [
+    "worn",
+    "bags",
+    "gain",
+    "capped"
+  ],
+  "deferred": true
+}

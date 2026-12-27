@@ -240,6 +240,15 @@ func (w *writer) block(b *ast.BlockStmt) {
 		w.t(";", "\n")
 	}
 }
+func nativeResults(fn ast.Expr) bool {
+	switch f := fn.(type) {
+	case *ast.Ident:
+		return f.Name == "Call"
+	case *ast.SelectorExpr:
+		return f.Sel.Name == "Do"
+	}
+	return false
+}
 func (w *writer) stmt(stmt ast.Stmt) {
 	switch v := stmt.(type) {
 	case *ast.ExprStmt:
@@ -262,7 +271,7 @@ func (w *writer) stmt(stmt ast.Stmt) {
 			if wrap, ok := v.Rhs[0].(*ast.CallExpr); ok && len(wrap.Args) == 1 {
 				if f, ok := wrap.Fun.(*ast.Ident); ok && f.Name == "Results"+strconv.Itoa(len(v.Lhs)) {
 					if c, ok := wrap.Args[0].(*ast.CallExpr); ok {
-						if name, ok := c.Fun.(*ast.Ident); ok && name.Name == "Call" {
+						if nativeResults(c.Fun) {
 							w.list(v.Lhs)
 							w.t("=")
 							w.call(c, true)
@@ -454,7 +463,7 @@ func (w *writer) call(v *ast.CallExpr, multi bool) {
 			w.t(")")
 			return
 		case "Results2", "Results3", "Results4", "Results8", "Results9", "Results12":
-			w.fail(v, "use ResultsN(Call(...)) in a short declaration")
+			w.fail(v, "use ResultsN with Call or Do in a short declaration")
 			return
 		case "Nth":
 			c, ok := a[1].(*ast.CallExpr)

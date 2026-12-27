@@ -1,0 +1,15 @@
+{
+  "title": "NSGo Story",
+  "category": "Map",
+  "command": "nsstory",
+  "version": "0.1.0",
+  "description": "Discover zone stories. Select one to inspect quest steps or navigate.",
+  "icon": "INV_Misc_Book_09",
+  "modes": [
+    "zone",
+    "campaign",
+    "todo",
+    "route"
+  ],
+  "deferred": true
+}

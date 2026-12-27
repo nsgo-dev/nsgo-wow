@@ -1,0 +1,17 @@
+{
+  "listTitle": "任务线",
+  "description": "按当前区域查看任务线，点击查看任务步骤或导航。",
+  "category": "地图",
+  "empty": "本地图没有可见的任务线",
+  "zone": "当前地图",
+  "campaign": "战役",
+  "todo": "未完成",
+  "route": "导航",
+  "option1": "查看进度",
+  "option2": "任务明细",
+  "option3": "未完成步骤",
+  "results": "共 %d 行",
+  "complete": "已完成",
+  "open": "未完成",
+  "noRoute": "这里无法导航。"
+}

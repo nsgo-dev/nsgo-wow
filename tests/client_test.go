@@ -552,8 +552,12 @@ func TestHubControls(t *testing.T) {
 	c.cmd("Hub", "")
 	click("section", "Daily")
 	click("caption", "Next")
-	if find("id", "NSGoVendor") == nil {
+	if find("id", "NSGoReputation") == nil {
 		t.Fatal("missing second page")
+	}
+	click("caption", "Next")
+	if find("id", "NSGoVendor") == nil {
+		t.Fatal("missing third page")
 	}
 	click("section", "Map")
 	if find("id", "NSGoMap") == nil || find("id", "NSGoPins") == nil {
