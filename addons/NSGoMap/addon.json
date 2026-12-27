@@ -1,0 +1,8 @@
+{
+  "title": "NSGo Map",
+  "category": "日常",
+  "command": "nsmap",
+  "version": "0.1.0",
+  "description": "显示坐标，按角色保存一个地点",
+  "action": ""
+}

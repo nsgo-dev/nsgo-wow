@@ -1,0 +1,9 @@
+{
+  "title": "NSGo Cell",
+  "category": "团队",
+  "command": "nscell",
+  "version": "0.5.0",
+  "description": "团队框架、职责排序与点击施法",
+  "action": "test",
+  "grid": true
+}

@@ -1,0 +1,9 @@
+{
+  "title": "NSGo Hub",
+  "category": "界面",
+  "command": "nswow",
+  "version": "0.1.0",
+  "description": "插件控制中心与内存统计",
+  "action": "",
+  "catalog": true
+}

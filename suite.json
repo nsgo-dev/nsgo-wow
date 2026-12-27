@@ -1,0 +1,9 @@
+{
+  "name": "NSGoWoW",
+  "version": "0.1.0",
+  "interface": 120107,
+  "profiles": {
+    "raid": ["NSGoHub", "NSGoCell", "NSGoReady", "NSGoGear", "NSGoPulse"],
+    "daily": ["NSGoHub", "NSGoBags", "NSGoGear", "NSGoMap", "NSGoPulse"]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "NSGo Gear",
+  "category": "日常",
+  "command": "nsgear",
+  "version": "0.1.0",
+  "description": "查看最低耐久，低于 20% 时提醒",
+  "action": ""
+}

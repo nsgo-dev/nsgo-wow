@@ -1,0 +1,325 @@
+// Package pack discovers independent add-ons, resolves dependency closures,
+// and emits deterministic archives with one shared runtime.
+package pack
+
+import (
+	"archive/zip"
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+
+	"github.com/nsgo-dev/nsgo-luavm"
+	"github.com/nsgo-dev/nsgo-wow/internal/lower"
+	"github.com/nsgo-dev/nsgo-wow/packages/grid"
+)
+
+const Runtime = "NSGoRuntime"
+const apiPath = "github.com/nsgo-dev/nsgo-wow/packages/api"
+
+type Addon struct {
+	ID          string   `json:"-"`
+	Title       string   `json:"title"`
+	Category    string   `json:"category"`
+	Description string   `json:"description"`
+	Version     string   `json:"version"`
+	Command     string   `json:"command"`
+	Action      string   `json:"action,omitempty"`
+	Requires    []string `json:"requires,omitempty"`
+	Grid        bool     `json:"grid,omitempty"`
+	Catalog     bool     `json:"catalog,omitempty"`
+}
+type Suite struct {
+	Name      string              `json:"name"`
+	Version   string              `json:"version"`
+	Interface int                 `json:"interface"`
+	Profiles  map[string][]string `json:"profiles"`
+	Root      string              `json:"-"`
+	Addons    map[string]Addon    `json:"-"`
+	IDs       []string            `json:"-"`
+}
+
+var validID = regexp.MustCompile(`^NSGo[A-Z][A-Za-z0-9]{0,38}$`)
+var validCommand = regexp.MustCompile(`^ns[a-z0-9]{1,20}$`)
+var validVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+$`)
+var validProfile = regexp.MustCompile(`^[a-z][a-z0-9-]{0,30}$`)
+
+func read(name string, v any) error {
+	data, err := os.ReadFile(name)
+	if err != nil {
+		return err
+	}
+	d := json.NewDecoder(bytes.NewReader(data))
+	d.DisallowUnknownFields()
+	if err = d.Decode(v); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+	if d.Decode(new(any)) != io.EOF {
+		return fmt.Errorf("trailing data in %s", name)
+	}
+	return nil
+}
+func Open(root string) (*Suite, error) {
+	s := &Suite{Root: root, Addons: map[string]Addon{}}
+	if err := read(filepath.Join(root, "suite.json"), s); err != nil {
+		return nil, err
+	}
+	if strings.EqualFold(s.Name, Runtime) || !validID.MatchString(s.Name) || !validVersion.MatchString(s.Version) || s.Interface < 10000 || s.Interface > 999999 {
+		return nil, fmt.Errorf("invalid suite.json")
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "addons"))
+	if err != nil {
+		return nil, err
+	}
+	taken := map[string]string{strings.ToLower(Runtime): Runtime, strings.ToLower(s.Name): s.Name}
+	commands := map[string]string{}
+	for _, e := range entries {
+		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
+			continue
+		}
+		id := e.Name()
+		if !validID.MatchString(id) {
+			return nil, fmt.Errorf("invalid plugin ID %q", id)
+		}
+		a := Addon{ID: id}
+		if err := read(filepath.Join(root, "addons", id, "addon.json"), &a); err != nil {
+			return nil, err
+		}
+		if !validVersion.MatchString(a.Version) || !validCommand.MatchString(a.Command) || a.Title == "" || a.Description == "" || a.Category == "" || strings.ContainsAny(a.Title+a.Description+a.Category, "\r\n\x00") {
+			return nil, fmt.Errorf("%s: invalid metadata", id)
+		}
+		if other := taken[strings.ToLower(id)]; other != "" {
+			return nil, fmt.Errorf("%s conflicts with %s", id, other)
+		}
+		if other := commands[a.Command]; other != "" {
+			return nil, fmt.Errorf("/%s shared by %s and %s", a.Command, id, other)
+		}
+		taken[strings.ToLower(id)] = id
+		commands[a.Command] = id
+		s.IDs = append(s.IDs, id)
+		s.Addons[id] = a
+	}
+	if len(s.IDs) == 0 {
+		return nil, fmt.Errorf("empty suite")
+	}
+	if _, err = s.Resolve(s.IDs); err != nil {
+		return nil, err
+	}
+	for k, v := range s.Profiles {
+		if !validProfile.MatchString(k) || len(v) == 0 || k == "full" {
+			return nil, fmt.Errorf("invalid profile %q", k)
+		}
+		if _, err = s.Resolve(v); err != nil {
+			return nil, fmt.Errorf("%s: %w", k, err)
+		}
+	}
+	return s, nil
+}
+func (s *Suite) Resolve(ids []string) ([]string, error) {
+	seen := map[string]int{}
+	var out []string
+	var visit func(string) error
+	visit = func(id string) error {
+		a, ok := s.Addons[id]
+		if !ok {
+			return fmt.Errorf("unknown addon %q", id)
+		}
+		if seen[id] == 1 {
+			return fmt.Errorf("dependency cycle at %s", id)
+		}
+		if seen[id] == 2 {
+			return nil
+		}
+		seen[id] = 1
+		for _, dep := range a.Requires {
+			if err := visit(dep); err != nil {
+				return err
+			}
+		}
+		seen[id] = 2
+		out = append(out, id)
+		return nil
+	}
+	for _, id := range ids {
+		if err := visit(id); err != nil {
+			return nil, err
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("no plugins selected")
+	}
+	return out, nil
+}
+
+type Files map[string][]byte
+type Builder struct {
+	*Suite
+	cache    map[string]Files
+	api      string
+	runtime  []byte
+	compiler *lower.Compiler
+}
+
+func (s *Suite) Builder() (*Builder, error) {
+	api, err := os.ReadFile(filepath.Join(s.Root, "packages/api/api.go"))
+	if err != nil {
+		return nil, err
+	}
+	compiler, err := lower.New(s.Root)
+	if err != nil {
+		return nil, err
+	}
+	runtime, err := compiler.Compile(filepath.Join(s.Root, "packages/runtime"), lower.Inputs{VM: []byte(luavm.Runtime())})
+	if err != nil {
+		return nil, err
+	}
+	return &Builder{s, map[string]Files{}, string(api), runtime, compiler}, nil
+}
+func (b *Builder) toc(f Files, id, title, version, extra string, scripts ...string) {
+	f[id+"/"+id+".toc"] = []byte(fmt.Sprintf("## Interface: %d\n## Title: %s\n## Version: %s\n%s%s\n", b.Interface, title, version, extra, strings.Join(scripts, "\n")))
+}
+func (b *Builder) build(id string, ids []string) (Files, error) {
+	a := b.Addons[id]
+	if f := b.cache[id]; f != nil && !a.Catalog {
+		return f, nil
+	}
+	dir := filepath.Join(b.Root, "addons", id)
+	f := Files{}
+	meta := map[string]string{"id": id, "title": a.Title, "command": a.Command, "category": a.Category, "action": a.Action, "version": a.Version}
+	cfg := map[string]string{"id": id}
+	if a.Grid {
+		for _, d := range []struct {
+			key  string
+			w, n int
+		}{{"raid", 943, 8}, {"party", 174, 1}} {
+			g, err := grid.Grid(d.w, d.n)
+			if err != nil {
+				return nil, err
+			}
+			for k, v := range g {
+				cfg[d.key+k] = v
+			}
+		}
+	}
+	if a.Catalog {
+		for _, other := range ids {
+			if id == other {
+				continue
+			}
+			i := fmt.Sprint(len(cfg))
+			cfg[i] = other
+		}
+		cfg["count"] = fmt.Sprint(len(cfg) - 1)
+	}
+	// Game-level commands and logic use the shared VM. Native adapters are
+	// lowered separately so protected UI values stay on the client side.
+	program, err := luavm.Compile(dir, luavm.Host{Path: apiPath, Source: b.api})
+	if err != nil {
+		return nil, err
+	}
+	view, err := b.compiler.Compile(filepath.Join(dir, "view"), lower.Inputs{Config: cfg})
+	if err != nil {
+		return nil, err
+	}
+	entry, err := b.compiler.Compile(filepath.Join(b.Root, "packages/entry"), lower.Inputs{Program: program, Config: meta})
+	if err != nil {
+		return nil, err
+	}
+	f[id+"/View.lua"] = view
+	f[id+"/Program.lua"] = entry
+	deps := append([]string{Runtime}, a.Requires...)
+	b.toc(f, id, a.Title, a.Version, fmt.Sprintf("## Notes: %s\n## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", a.Description, strings.Join(deps, ", "), id), "View.lua", "Program.lua")
+	if _, err = os.Stat(filepath.Join(dir, "options")); err == nil {
+		opt := id + "_Options"
+		data, err := b.compiler.Compile(filepath.Join(dir, "options"), lower.Inputs{Config: cfg})
+		if err != nil {
+			return nil, err
+		}
+		b.toc(f, opt, a.Title+" - Options", a.Version, "## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
+		f[opt+"/Options.lua"] = data
+	} else if !os.IsNotExist(err) {
+		return nil, err
+	}
+	if !a.Catalog {
+		b.cache[id] = f
+	}
+	return f, nil
+}
+func (b *Builder) Files(ids []string) (Files, error) {
+	selected, err := b.Resolve(ids)
+	if err != nil {
+		return nil, err
+	}
+	f := Files{Runtime + "/Runtime.lua": b.runtime}
+	b.toc(f, Runtime, "NSGo Runtime", b.Version, "", "Runtime.lua")
+	for _, id := range selected {
+		tree, err := b.build(id, selected)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", id, err)
+		}
+		for path, data := range tree {
+			f[path] = data
+		}
+	}
+	return f, nil
+}
+func (f Files) Zip(w io.Writer) error {
+	z := zip.NewWriter(w)
+	var paths []string
+	for path := range f {
+		paths = append(paths, path)
+	}
+	sort.Strings(paths)
+	for _, path := range paths {
+		file, err := z.Create(path)
+		if err != nil {
+			return err
+		}
+		if _, err = file.Write(f[path]); err != nil {
+			return err
+		}
+	}
+	return z.Close()
+}
+func (b *Builder) Write(out, name string, ids []string) error {
+	f, err := b.Files(ids)
+	if err != nil {
+		return err
+	}
+	if err = os.MkdirAll(out, 0755); err != nil {
+		return err
+	}
+	file, err := os.CreateTemp(out, "pack-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(file.Name())
+	if err = file.Chmod(0644); err == nil {
+		err = f.Zip(file)
+	}
+	closeErr := file.Close()
+	if err != nil {
+		return err
+	}
+	if closeErr != nil {
+		return closeErr
+	}
+	return os.Rename(file.Name(), filepath.Join(out, name+".zip"))
+}
+
+func (s *Suite) CheckNew(id, command string) error {
+	if !validID.MatchString(id) || !validCommand.MatchString(command) || strings.EqualFold(id, Runtime) || strings.EqualFold(id, s.Name) {
+		return fmt.Errorf("invalid or reserved name %q or command %q", id, command)
+	}
+	for name, a := range s.Addons {
+		if strings.EqualFold(name, id) || command == a.Command {
+			return fmt.Errorf("conflict with %s", name)
+		}
+	}
+	return nil
+}

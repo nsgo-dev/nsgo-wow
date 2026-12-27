@@ -1,0 +1,106 @@
+package main
+
+import . "github.com/nsgo-dev/nsgo-wow/packages/native"
+
+var cfg = Config()
+
+func setup(cell, label, tool, execute, db V) V {
+	root := World.Get("NSGoWoW").Get("panel").Invoke(400, 300)
+	root.Do("SetPoint", "CENTER")
+	root.Do("SetFrameStrata", "DIALOG")
+	root.Do("Hide")
+	title := label.Invoke(root, 10, -10, "TOPLEFT")
+	tool.Invoke(root, "5", 158, func() { execute.Invoke("5") })
+	tool.Invoke(root, "20", 108, func() { execute.Invoke("20") })
+	tool.Invoke(root, "40", 58, func() { execute.Invoke("40") })
+	tool.Invoke(root, "关闭", 8, func() { execute.Invoke("live") })
+	tool.Invoke(root, "排序", 220, func() { execute.Invoke("sort") })
+	tool.Invoke(root, "资源", 270, func() { execute.Invoke("power") })
+	tool.Invoke(root, "血量", 320, func() { execute.Invoke("percent") })
+	cells := Table()
+	headers := Table()
+	count := 0.0
+	return Wrap(func(n float64) {
+		if n == -1 {
+			n = count
+		}
+		count = n
+		if n == 0 {
+			root.Do("Hide")
+			return
+		}
+		w := Number(cfg.Get("raidwidth"))
+		h := Number(cfg.Get("raidheight"))
+		gap := Number(cfg.Get("raidgap"))
+		cols := n / 5
+		width := Number(Call("math.max", 485, 10+cols*(w+gap)-gap))
+		root.Do("SetSize", width, 60+5*(h+gap))
+		root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/width))
+		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    预览 ", n))
+		i := 1.0
+		for i <= 40 {
+			col := Number(Call("math.floor", (i-1)/5))
+			row := Number(Call("math.fmod", i-1, 5))
+			x := (width-cols*(w+gap)+gap)/2 + col*(w+gap)
+			if row == 0 {
+				if i <= n && !headers.Get(i).Has() {
+					headers.Set(i, label.Invoke(root, 0, 0, "TOPLEFT"))
+				}
+				header := headers.Get(i)
+				if header.Has() {
+					header.Do("ClearAllPoints")
+					header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -34)
+					header.Do("SetText", Cat("小队  ", col+1))
+					header.Do("SetShown", i <= n)
+				}
+			}
+			if i <= n {
+				if !cells.Get(i).Has() {
+					cells.Set(i, cell.Invoke(root, false))
+				}
+				f := cells.Get(i)
+				f.Do("ClearAllPoints")
+				f.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -53-row*(h+gap))
+				f.Do("SetSize", w, h)
+				f.Do("Show")
+				pct := 40 + Number(Call("math.fmod", i*23, 61))
+				hp := f.Get("hp")
+				hp.Do("SetValue", pct)
+				job := row
+				if !db.Get("sort").Has() {
+					job = Number(Call("math.fmod", i+col, 5))
+				}
+				role := "输出"
+				hp.Do("SetStatusBarColor", 0.16, 0.43, 0.7)
+				if job == 0 {
+					role = "坦克"
+					hp.Do("SetStatusBarColor", 0.64, 0.33, 0.19)
+				} else if job == 1 {
+					role = "治疗"
+					hp.Do("SetStatusBarColor", 0.11, 0.54, 0.42)
+				} else if job == 3 {
+					hp.Do("SetStatusBarColor", 0.54, 0.29, 0.63)
+				}
+				f.Get("role").Do("SetText", role)
+				f.Get("who").Do("SetText", Format("成员 %02d", i))
+				f.Get("power").Do("SetShown", db.Get("power"))
+				f.Get("power").Do("SetValue", 20+Number(Call("math.fmod", i*7, 80)))
+				if db.Get("power").Has() {
+					hp.Do("SetPoint", "BOTTOMRIGHT", -2, 6)
+				} else {
+					hp.Do("SetPoint", "BOTTOMRIGHT", -2, 2)
+				}
+				if db.Get("percent").Has() {
+					f.Get("value").Do("SetText", Cat(pct, "%"))
+				} else {
+					f.Get("value").Do("SetText", "")
+				}
+			} else if cells.Get(i).Has() {
+				cells.Get(i).Do("Hide")
+			}
+			i++
+		}
+		root.Do("Show")
+	})
+}
+func main() { World.Set(Name, setup) }

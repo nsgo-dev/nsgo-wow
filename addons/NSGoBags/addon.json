@@ -1,0 +1,8 @@
+{
+  "title": "NSGo Bags",
+  "category": "日常",
+  "command": "nsbags",
+  "version": "0.1.0",
+  "description": "背包与材料包剩余空间提醒",
+  "action": ""
+}
