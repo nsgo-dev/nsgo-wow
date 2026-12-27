@@ -20,6 +20,8 @@ import (
 type Inputs struct {
 	VM, Program []byte
 	Config      map[string]string
+	Locales     map[string]map[string]string
+	Parent      string
 }
 type writer struct {
 	strings.Builder
@@ -72,6 +74,9 @@ func (c *Compiler) Compile(dir string, in Inputs) ([]byte, error) {
 	}
 	w := &writer{fs: token.NewFileSet(), in: in}
 	w.t("local", "v_Name", ",", "v_Private", "=", "...", ";")
+	if len(in.Locales) > 0 {
+		w.localize()
+	}
 	var syntax []*ast.File
 	var decls []ast.Decl
 	var funcs []*ast.FuncDecl
@@ -395,6 +400,14 @@ func (w *writer) call(v *ast.CallExpr, multi bool) {
 			w.Write(chunk)
 			w.t("\n", "end", ")", "(", ")")
 			return
+		case "L":
+			key := w.name(a[0], false)
+			if _, ok := w.in.Locales["enUS"][key]; !ok {
+				w.fail(v, "missing English message "+key)
+				return
+			}
+			w.t("v_Private", "[", quote("messages"), "]", "[", quote(key), "]")
+			return
 		case "Config":
 			w.config()
 			return
@@ -486,10 +499,42 @@ func (w *writer) call(v *ast.CallExpr, multi bool) {
 	w.list(a)
 	w.t(")")
 }
-func (w *writer) config() {
+func (w *writer) config() { w.dictionary(w.in.Config) }
+func (w *writer) dictionary(values map[string]string) {
 	w.t("{")
-	for _, k := range slices.Sorted(maps.Keys(w.in.Config)) {
-		w.t("[", quote(k), "]", "=", quote(w.in.Config[k]), ",")
+	for _, k := range slices.Sorted(maps.Keys(values)) {
+		w.t("[", quote(k), "]", "=", quote(values[k]), ",")
 	}
 	w.t("}")
+}
+
+// The options module reuses its parent's dictionary. Locale selection occurs
+// before initializers so labels cached by the roster use the correct language.
+func (w *writer) localize() {
+	suite := []string{"_G", "[", quote("NSGoWoW"), "]"}
+	target := []string{"v_Private", "[", quote("messages"), "]", "="}
+	if w.in.Parent != "" {
+		w.t(target...)
+		w.t(suite...)
+		w.t("[", quote("registry"), "]", "[", quote(w.in.Parent), "]", "[", quote("messages"), "]", ";")
+		return
+	}
+	w.t("local", "addonLocale", "=")
+	w.t(suite...)
+	w.t("[", quote("locale"), "]", "(", ")", ";")
+	for _, code := range slices.Sorted(maps.Keys(w.in.Locales)) {
+		if code == "enUS" {
+			continue
+		}
+		w.t("if", "addonLocale", "==", quote(code), "then")
+		w.t(target...)
+		w.dictionary(w.in.Locales[code])
+		w.t("else")
+	}
+	w.t(target...)
+	w.dictionary(w.in.Locales["enUS"])
+	for i := 1; i < len(w.in.Locales); i++ {
+		w.t("end")
+	}
+	w.t(";")
 }

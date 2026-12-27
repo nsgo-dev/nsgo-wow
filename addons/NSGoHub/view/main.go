@@ -32,6 +32,20 @@ func discover() {
 	}
 }
 func action(kind, arg string) {
+	if kind == "language" {
+		db := World.Get("NSGoRuntimeDB")
+		if !db.Has() {
+			db = Table()
+			World.Set("NSGoRuntimeDB", db)
+		}
+		if arg == "lang auto" {
+			db.Set("language", nil)
+		} else {
+			db.Set("language", Call("string.sub", arg, 6))
+		}
+		Call("print", L("apply"))
+		return
+	}
 	discover()
 	total := 0.0
 	if kind == "toggle" {
@@ -42,13 +56,13 @@ func action(kind, arg string) {
 		if World.Get(opt).Has() {
 			World.Get(opt).Invoke(catalog)
 		} else {
-			Call("print", "插件中心界面未加载，可使用 /nswow list")
+			Call("print", L("noPanel"))
 		}
 		return
 	}
 	if kind == "mem" {
 		if !World.Get("UpdateAddOnMemoryUsage").Has() || !World.Get("GetAddOnMemoryUsage").Has() {
-			Call("print", "内存统计不可用")
+			Call("print", L("noMemory"))
 			return
 		}
 		Call("UpdateAddOnMemoryUsage")
@@ -65,7 +79,7 @@ func action(kind, arg string) {
 		id := catalog.Get(Text(i))
 		meta := registry.Get(id)
 		if !meta.Has() {
-			Call("print", Cat(id, "  未加载"))
+			Call("print", Cat(id, "  ", L("unloaded")))
 		} else if kind == "mem" {
 			mem := Number(Call("GetAddOnMemoryUsage", id))
 			opt := Cat(id, "_Options")
@@ -80,7 +94,7 @@ func action(kind, arg string) {
 		i++
 	}
 	if kind == "mem" {
-		Call("print", Format("NSGo 合计  %.1f KiB", total))
+		Call("print", Format(L("total"), total))
 	}
 }
 func main() { Private.Set("Action", action) }

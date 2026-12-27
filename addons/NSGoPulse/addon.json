@@ -1,8 +1,8 @@
 {
   "title": "NSGo Pulse",
-  "category": "界面",
+  "category": "UI",
   "command": "nspulse",
   "version": "0.1.0",
-  "description": "可拖动的帧率、延迟与时间条",
+  "description": "Draggable frame rate, latency and clock display",
   "action": ""
 }

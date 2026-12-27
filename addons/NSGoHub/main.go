@@ -3,6 +3,10 @@ package main
 import "github.com/nsgo-dev/nsgo-wow/packages/api"
 
 func command(arg string) {
+	if arg == "lang enUS" || arg == "lang zhCN" || arg == "lang zhTW" || arg == "lang auto" {
+		api.Action("language", arg)
+		return
+	}
 	if arg == "mem" || arg == "list" {
 		api.Action(arg, "")
 		return
@@ -11,6 +15,6 @@ func command(arg string) {
 		api.Action("toggle", "")
 		return
 	}
-	api.Print("/nswow [list | mem]")
+	api.Print("/nswow [list | mem]    /nswow lang [auto | enUS | zhCN | zhTW]")
 }
 func main() { api.Slash(command) }

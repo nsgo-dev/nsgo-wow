@@ -23,3 +23,6 @@ func (v V) Set(key, value any)                  { panic("client only") }
 func (v V) Has() bool                           { panic("client only") }
 func (v V) Invoke(args ...any) V                { panic("client only") }
 func (v V) Do(method string, args ...any) V     { panic("client only") }
+
+// L looks up a literal key in the current add-on's localized catalog.
+func L(key string) string { panic("client only") }

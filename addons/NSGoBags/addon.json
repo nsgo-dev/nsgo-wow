@@ -1,8 +1,8 @@
 {
   "title": "NSGo Bags",
-  "category": "日常",
+  "category": "Daily",
   "command": "nsbags",
   "version": "0.1.0",
-  "description": "背包与材料包剩余空间提醒",
+  "description": "Bag and reagent bag space alerts",
   "action": ""
 }

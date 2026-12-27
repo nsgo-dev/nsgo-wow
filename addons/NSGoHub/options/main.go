@@ -38,11 +38,11 @@ func draw() {
 			row.Get("hint").Do("SetText", Cat("/", meta.Get("command")))
 			b.Set("plugin", meta)
 		} else if id.Has() {
-			row.Get("name").Do("SetText", Cat("|cff8798aa", id, "    未加载|r"))
+			row.Get("name").Do("SetText", Cat("|cff8798aa", id, "    ", L("unloaded"), "|r"))
 		}
 		i++
 	}
-	footer.Do("SetText", Format("%d 个模块    第 %d 页    /nswow mem", n, page+1))
+	footer.Do("SetText", Format(L("footer"), n, page+1))
 }
 func open(self V) {
 	meta := self.Get("plugin")
@@ -53,8 +53,8 @@ func create() {
 	root = World.Get("NSGoWoW").Get("panel").Invoke(440, 388)
 	root.Do("SetPoint", "CENTER")
 	root.Do("SetFrameStrata", "DIALOG")
-	label("GameFontNormalLarge", 20, -20).Do("SetText", "|cff62dfc0NSGo|r   插件中心")
-	button("关闭", 362, -14, 60).Do("SetScript", "OnClick", func() { root.Do("Hide") })
+	label("GameFontNormalLarge", 20, -20).Do("SetText", Cat("|cff62dfc0NSGo|r   ", L("title")))
+	button(L("close"), 362, -14, 60).Do("SetScript", "OnClick", func() { root.Do("Hide") })
 	rows = Table()
 	i := 1.0
 	for i <= 8 {
@@ -62,20 +62,20 @@ func create() {
 		row := Table()
 		row.Set("name", label("GameFontNormal", 20, y))
 		row.Set("hint", label("GameFontHighlightSmall", 227, y))
-		b := button("打开", 346, y+5, 76)
+		b := button(L("open"), 346, y+5, 76)
 		b.Do("SetScript", "OnClick", open)
 		row.Set("open", b)
 		rows.Set(i, row)
 		i++
 	}
 	footer = label("GameFontHighlightSmall", 20, -355)
-	button("上一页", 280, -348, 70).Do("SetScript", "OnClick", func() {
+	button(L("prev"), 280, -348, 70).Do("SetScript", "OnClick", func() {
 		if page > 0 {
 			page--
 			draw()
 		}
 	})
-	button("下一页", 352, -348, 70).Do("SetScript", "OnClick", func() {
+	button(L("next"), 352, -348, 70).Do("SetScript", "OnClick", func() {
 		if (page+1)*8 < Number(catalog.Get("count")) {
 			page++
 			draw()

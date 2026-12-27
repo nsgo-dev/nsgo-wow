@@ -55,7 +55,7 @@ func initSettings() {
 func info(arg string) {
 	if arg == "mem" {
 		if !World.Get("UpdateAddOnMemoryUsage").Has() || !World.Get("GetAddOnMemoryUsage").Has() {
-			Call("print", "内存统计不可用")
+			Call("print", L("noMemory"))
 			return
 		}
 		Call("UpdateAddOnMemoryUsage")
@@ -63,12 +63,12 @@ func info(arg string) {
 		if preview.Has() {
 			opt = Number(Call("GetAddOnMemoryUsage", Cat(Name, "_Options")))
 		}
-		Call("print", Format("NSGo Cell  主体 %.1f   预览 %.1f   共享运行库 %.1f KiB", Call("GetAddOnMemoryUsage", Name), opt, Call("GetAddOnMemoryUsage", "NSGoRuntime")))
+		Call("print", Format(L("memory"), Call("GetAddOnMemoryUsage", Name), opt, Call("GetAddOnMemoryUsage", "NSGoRuntime")))
 		return
 	}
-	Call("print", "/nscell 显隐   test / 5 / 20 / 40 预览   live 退出   mem 内存")
-	Call("print", "lock 锁定   reset 复位   small / normal / large 缩放   power 资源   percent 百分比   sort 职责排序")
-	Call("print", "bind 查看绑定   bind shift1 2061 设置法术，支持 shift / ctrl / alt + 1 / 2，填 0 清除")
+	Call("print", L("help"))
+	Call("print", L("settings"))
+	Call("print", L("bindHelp"))
 }
 func bind(arg string) bool {
 	bindings := db.Get("bindings")
@@ -81,20 +81,20 @@ func bind(arg string) bool {
 			}
 			i++
 		}
-		Call("print", "示例  /nscell bind shift1 2061")
+		Call("print", L("example"))
 		return false
 	}
 	key := Call("string.match", arg, "^bind%s+(%a+[12])%s+%d+$")
 	if !key.Has() || !modifiers.Get(key).Has() {
-		Call("print", "输入 /nscell help 查看命令")
+		Call("print", L("usage"))
 		return false
 	}
 	id := Number(Call("string.match", arg, "(%d+)$"))
 	if id == 0 {
 		bindings.Set(key, nil)
-		Call("print", Cat("已清除  ", key))
+		Call("print", Cat(L("cleared"), key))
 	} else if id > 2147483647 || !Call("C_Spell.GetSpellName", id).Has() {
-		Call("print", "找不到法术")
+		Call("print", L("spellMissing"))
 		return false
 	} else {
 		bindings.Set(key, id)
@@ -108,9 +108,9 @@ func configure(arg string) bool {
 	} else if arg == "lock" || arg == "sort" || arg == "power" || arg == "percent" {
 		db.Set(arg, !db.Get(arg).Has())
 		if db.Get(arg).Has() {
-			Call("print", Cat("NSGo Cell  ", arg, "  已开启"))
+			Call("print", Cat("NSGo Cell  ", arg, L("enabled")))
 		} else {
-			Call("print", Cat("NSGo Cell  ", arg, "  已关闭"))
+			Call("print", Cat("NSGo Cell  ", arg, L("disabled")))
 		}
 	} else if arg == "reset" {
 		db.Set("x", 34)
@@ -142,7 +142,7 @@ func show(arg string) {
 			Call("C_AddOns.LoadAddOn", opt)
 		}
 		if !World.Get(opt).Has() {
-			Call("print", "未加载 NSGo Cell 预览组件")
+			Call("print", L("noPreview"))
 			return
 		}
 		preview = World.Get(opt).Invoke(createCell, label, tool, execute, db)
@@ -176,12 +176,12 @@ func action(kind, arg string) {
 }
 func main() {
 	Private.Set("Action", action)
-	roles.Set("TANK", "坦克")
-	roles.Set("HEALER", "治疗")
-	roles.Set("DAMAGER", "输出")
-	states.Set("ready", "已就绪")
-	states.Set("waiting", "等待中")
-	states.Set("notready", "未就绪")
+	roles.Set("TANK", L("tank"))
+	roles.Set("HEALER", L("heal"))
+	roles.Set("DAMAGER", L("damage"))
+	states.Set("ready", L("ready"))
+	states.Set("waiting", L("waiting"))
+	states.Set("notready", L("notReady"))
 	i := 1
 	for i <= 6 {
 		mod := "shift"

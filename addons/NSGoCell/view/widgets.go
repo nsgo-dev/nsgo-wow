@@ -11,7 +11,11 @@ func label(parent V, x, y float64, anchor string) V {
 }
 func tool(parent V, title string, x float64, callback V) {
 	b := Call("CreateFrame", "Button", nil, parent, "UIPanelButtonTemplate")
-	b.Do("SetSize", 46, 21)
+	width := 46
+	if title == L("preview") {
+		width = 66
+	}
+	b.Do("SetSize", width, 21)
 	b.Do("SetPoint", "TOPRIGHT", parent, "TOPRIGHT", -x, -5)
 	b.Do("SetText", title)
 	b.Do("SetScript", "OnClick", callback)
@@ -149,9 +153,9 @@ func refresh(f V, mask float64) {
 	f.Set("inactive", offline || dead)
 	if offline || dead {
 		if offline {
-			role = Wrap("离线")
+			role = Wrap(L("offline"))
 		} else {
-			role = Wrap("阵亡")
+			role = Wrap(L("dead"))
 		}
 		f.Get("hp").Do("SetValue", 0)
 		f.Get("power").Do("SetValue", 0)

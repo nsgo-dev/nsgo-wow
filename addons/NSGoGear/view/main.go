@@ -23,9 +23,9 @@ func minimum(metric string) float64 {
 func report(kind, arg string) {
 	n := minimum("")
 	if n < 0 {
-		Call("print", "NSGo Gear  没有可检测耐久的装备")
+		Call("print", L("none"))
 		return
 	}
-	Call("print", Format("NSGo Gear  最低耐久 %d%%", n))
+	Call("print", Format(L("minimum"), n))
 }
 func main() { Private.Set("Count", minimum); Private.Set("Action", report) }

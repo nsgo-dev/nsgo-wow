@@ -1,39 +1,58 @@
 # NSGo WoW
 
-一个 Go 模块管理多个 WoW 正式服插件。插件共享一份 NSGoRuntime。插件逻辑、界面适配器、打包工具和测试均用 Go 编写。构建时从固定版本的 [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) 读取解释器，直接在 ZIP 中生成客户端需要的脚本和清单。源码树不保存 Lua 文件、脚本模板或脚本测试夹具。
+English · [简体中文](README.zh-CN.md)
 
-## 安装与使用
+Seven World of Warcraft Retail add-ons written in Go. Install the whole suite, choose a profile, or use a single add-on. All of them share one [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) interpreter. The repository contains Go source, translations, and build configuration. The packager generates the Lua files and TOC manifests inside the release ZIPs.
 
-默认针对 Interface 120107。选取一个发行包，退出游戏后把 ZIP 里的一级文件夹解压到 `_retail_/Interface/AddOns/`。每个包都带同一份 `NSGoRuntime`，同一版本的多个包可以合并到同一目录。切换版本时建议先备份旧插件，用同一次构建的目录替换旧版。单插件包也需要启用 NSGoRuntime。插件中心和 Cell 预览需要保留各自的 `_Options` 目录。
+## Install
 
-| 发行包 | 包含的插件 |
+Build a ZIP or download the NSGoWoW artifact from a successful [Actions run](https://github.com/nsgo-dev/nsgo-wow/actions). Unpack the artifact first, then choose one of these ZIPs.
+
+| ZIP | Contents |
 | --- | --- |
-| NSGoWoW.zip | 全部七个 |
-| NSGoWoW-raid.zip | Hub、Cell、Ready、Gear、Pulse |
-| NSGoWoW-daily.zip | Hub、Bags、Gear、Map、Pulse |
-| NSGoCell.zip 等单包 | 指定插件及其依赖 |
+| NSGoWoW.zip | All seven add-ons |
+| NSGoWoW-raid.zip | Hub, Cell, Ready, Gear, Pulse |
+| NSGoWoW-daily.zip | Hub, Bags, Gear, Map, Pulse |
+| NSGoCell.zip and other single add-ons | One add-on and its dependencies |
 
-按角色启停插件用游戏自带的插件列表。Hub 可单独禁用。安装整包后输入 `/nswow` 打开控制中心。
+Exit the game. Extract the folders in the selected ZIP directly into `_retail_/Interface/AddOns/`. Keep the shared `NSGoRuntime` folder and any `_Options` folders. Single add-ons from the same build can share this directory. Back up older versions before replacing them. The current target is Interface 120107.
 
-| 插件 | 命令 | 功能 |
+Start the game and use the in-game AddOns list to enable or disable individual modules. Keep NSGoRuntime enabled. The other modules work without Hub.
+
+## Languages
+
+The suite follows the client language by default. English, Simplified Chinese and Traditional Chinese are supported. Other locales fall back to English. With Hub enabled, choose a preference below, then run `/reload`. The preference applies to all characters on the account. The game's own AddOns list uses the client locale.
+
+| Command | Language |
+| --- | --- |
+| `/nswow lang auto` | Follow the game client |
+| `/nswow lang enUS` | English |
+| `/nswow lang zhCN` | Simplified Chinese |
+| `/nswow lang zhTW` | Traditional Chinese |
+
+## Commands
+
+| Add-on | Command | What it does |
 | --- | --- | --- |
-| Hub | `/nswow`、`list`、`mem` | 打开模块、检查加载状态、按模块列出内存并汇总 |
-| Cell | `/nscell`、`help`、`mem` | 显隐团队框架、查看命令、分别显示主体与预览和共享库内存 |
-| Ready | `/nsready`、`start` | 查看职责和就位情况，仅队长或助理可手动发起确认 |
-| Gear | `/nsgear` | 最低耐久低于 20% 时提醒，恢复后可再次触发 |
-| Bags | `/nsbags` | 普通包空位少于 5 格时提醒，材料包单独统计 |
-| Map | `/nsmap`、`save`、`show`、`clear` | 查看坐标，为当前角色保存、查看或清除一个位置 |
-| Pulse | `/nspulse`、`on`、`off`、`reset` | 可拖动的帧率、本地与世界延迟、时钟，每两秒更新，关闭即停 |
+| Hub | `/nswow` | Open the panel. Use `list` to list modules and `mem` to report memory, counting the runtime once. |
+| Cell | `/nscell` | Toggle raid frames. Use `help` for controls and `mem` for the frame, preview and runtime breakdown. |
+| Ready | `/nsready` | Report group roles and ready status. Leaders and assistants can use `start` to begin a check. |
+| Gear | `/nsgear` | Check the lowest durability. Warns when it falls below 20%. |
+| Bags | `/nsbags` | Show bag and reagent capacity. Warns below five free regular slots. |
+| Map | `/nsmap` | Show coordinates. Use `save`, `show` or `clear` for one saved location per character. |
+| Pulse | `/nspulse` | Toggle a draggable FPS, latency and time display. Supports `on`, `off` and `reset`. |
 
-Cell 可以独立于第三方团队框架使用。左键选中，右键菜单。输入 `/nscell 5`、`/nscell 20`、`/nscell 40` 打开模拟团队，`/nscell live` 退出。进入战斗自动关闭预览，战斗中保留当前安全按钮，脱战后重新排列。
+### Raid frames
 
-- `/nscell sort` 切换组内职责排序，`power` 和 `percent` 控制资源条和血量百分比。
-- `/nscell lock` 锁定位置，`reset` 重置位置和缩放，`small`、`normal`、`large` 切换大小。
-- `/nscell bind shift1 2061` 设置 Shift 加左键施法。支持 shift、ctrl、alt 搭配 1 或 2。法术 ID 写 0 可清除，`/nscell bind` 列出绑定。
+Cell works independently of third-party raid frames. Left-click to target and right-click for the unit menu. Try `/nscell 5`, `/nscell 20` or `/nscell 40` for a preview. Use `/nscell live` to exit. Entering combat closes the preview. Secure button layout changes wait until combat ends.
 
-## 构建
+- `/nscell sort` toggles role sorting within each group. Use `power` and `percent` for resource bars and health percentages.
+- `/nscell lock` locks the position. Use `reset` to restore the layout, or `small`, `normal` and `large` to change scale.
+- `/nscell bind shift1 2061` binds a spell to Shift and left-click. Combine shift, ctrl or alt with 1 or 2. Use spell ID 0 to clear a binding. `/nscell bind` lists bindings.
 
-使用 go.mod 指定的 Go 工具链，在仓库根目录执行。发布文件写入 dist，使用者无需安装 Go 或额外的动态库。
+## Build and test
+
+Use the Go toolchain specified in go.mod. Run these commands from the repository root. Output goes to dist.
 
 ```sh
 make test
@@ -44,9 +63,9 @@ make addon ID=NSGoCell
 make profile NAME=daily
 ```
 
-`make build` 只生成整包，`make all` 同时生成整包、全部预设包与单包。也可直接运行 `go run ./cmd/wowpack all`。
+`make build` creates the full suite. `make all` builds every distribution. You can also run `go run ./cmd/wowpack all`. Tests cover dependency resolution, reproducibility, one interpreter per archive, simulated client events, locale selection, callback errors and 40-player update bursts. Use the game client to verify actual memory use, secure actions and rendering.
 
-## 新增插件
+## Add a module
 
 ```sh
 make new ID=NSGoHello CMD=nshello
@@ -54,25 +73,23 @@ make test
 make addon ID=NSGoHello
 ```
 
-脚手架会创建以下三个文件。整包自动发现新目录，预设包在 suite.json 的 profiles 中选择成员。
+The full suite discovers new add-ons automatically. Edit the profiles in suite.json to include one in a curated pack.
 
-| 路径 | 职责 |
+| File under addons/NSGoHello | Purpose |
 | --- | --- |
-| addons/NSGoHello/addon.json | 标题、分类、描述、版本、无斜线命令名、可选的 requires 依赖数组和 action 默认参数 |
-| addons/NSGoHello/main.go | 通过 packages/api 注册事件和命令，编译为 VM 指令 |
-| addons/NSGoHello/view/main.go | 使用 packages/native 的 Go 接口实现控件、游戏 API 调用和事件适配 |
+| addon.json | English metadata, command, optional dependencies and default action |
+| main.go | Event policy and commands compiled for the shared VM using packages/api |
+| view/main.go | Game API calls and widgets using packages/native |
+| options/main.go | Optional on-demand component loaded by the parent |
+| locales/enUS.json | Optional English message keys |
+| locales/zhCN.json and locales/zhTW.json | Translated messages, category and description |
 
-可选的 `options/main.go` 生成按需加载的独立组件。父插件负责在需要时请求加载。插件目录名以 NSGo 加大写字母开头，只用英文字母和数字。命令以 ns 开头，只用小写字母和数字。构建器拒绝命令冲突、缺失依赖和依赖环。
+Use `L("key")` in views and `api.Notify("key")` for VM notifications. Preserve format placeholders in translations. Missing keys fall back to English. Each add-on constructs only the selected dictionary and shares it with its options component.
 
-## 运行机制
+## Architecture
 
-- packages/runtime 只加载一次完整的 v2 解释器。每个插件单独创建程序状态、寄存器池、回调和私有表。插件通过全局登记表公开命令，彼此没有安全沙箱隔离。公共事件用一个框架分发，单个回调报错由客户端错误处理器接收。
-- packages/grid 使用 NSGo 在打包时求解布局。Cell 的高频事件由控件层按单位合并，只有待处理时才挂接下一帧刷新。血量和资源值直接交给原生控件。Hub 界面和 Cell 预览首次使用时再加载。
-- 插件入口遵循 nsgo-luavm 支持的 Go 子集。界面代码另由 internal/lower 解析并检查类型，仅支持 packages/native 点导入、简单变量、函数、条件和条件循环。用 Cat 拼接文本，Nth 取游戏 API 的指定返回值，Has 判断客户端真值。不要在适配器使用标准库、并发或任意脚本片段。
-- internal/pack 根据依赖闭包组装 ZIP。所有包使用相同的运行库，避免后装的单包覆盖已经安装的模块所需的解释器功能。
+Each add-on has its own program state, register pool, callbacks and private table. A shared event frame dispatches low-frequency events with error handling per subscriber. This separation does not provide a security sandbox.
 
-## 验收
+Cell uses NSGo to calculate grid geometry at build time. Its widget adapter coalesces unit events per frame and sends health and power values directly to native controls. Hub and Cell load their extra panels on demand. Pulse stops its ticker when hidden.
 
-`make test` 执行静态检查、模拟客户端加载、单包合并、回调故障隔离、40 人事件合并、按需加载、命令与设置测试，检查压缩包可复现及解释器只有一份。CI 还会构建全部发行包。
-
-实际客户端可在重新登录后先运行 `/nswow mem`，再打开 Hub 和 Cell 预览，比较加载前后读数。共享库只计一次。关闭已经加载的预览不会卸载代码。模拟客户端不能验证游戏的真实内存归属、受保护操作或界面显示效果。
+The VM supports a subset of Go. The separate adapter compiler in internal/lower checks Go types and accepts a dot import of packages/native, simple variables, functions, conditionals and condition-only loops. Use Cat to concatenate text, Nth for multiple return values and Has for client truthiness.

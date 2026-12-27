@@ -9,7 +9,7 @@ var waiting int
 func report(kind, arg string) {
 	if kind == "start" {
 		if !Call("IsInGroup").Has() || (!Call("UnitIsGroupLeader", "player").Has() && !Call("UnitIsGroupAssistant", "player").Has()) {
-			Call("print", "请由队长或助理发起就位确认")
+			Call("print", L("leader"))
 			return
 		}
 		if World.Get("DoReadyCheck").Has() {
@@ -17,12 +17,12 @@ func report(kind, arg string) {
 		} else if World.Get("C_PartyInfo").Has() && World.Get("C_PartyInfo").Get("DoReadyCheck").Has() {
 			Call("C_PartyInfo.DoReadyCheck")
 		} else {
-			Call("print", "当前客户端无法发起确认")
+			Call("print", L("unsupported"))
 		}
 		return
 	}
 	if kind == "summary" {
-		Call("print", Format("NSGo Ready  就位 %d    未就位 %d    未回应 %d", ready, no, waiting))
+		Call("print", Format(L("summary"), ready, no, waiting))
 		return
 	}
 	n := Number(Call("math.max", 1, Call("GetNumGroupMembers")))
@@ -66,7 +66,7 @@ func report(kind, arg string) {
 		i++
 	}
 	if kind == "report" {
-		Call("print", Format("NSGo Ready  %d 人    坦 %d    治疗 %d    输出 %d    就位 %d    等待 %d", n, tanks, heals, damage, ready, waiting))
+		Call("print", Format(L("roles"), n, tanks, heals, damage, ready, waiting))
 	}
 }
 func main() { Private.Set("Action", report) }

@@ -1,0 +1,9 @@
+{
+  "cleared": "NSGo Map  已清除標記",
+  "last": "NSGo Map  上次標記  ",
+  "usage": "用 /nsmap save 儲存目前位置",
+  "saved": "已標記  ",
+  "unavailable": "NSGo Map  目前區域無法讀取座標",
+  "category": "日常",
+  "description": "顯示座標，為每個角色儲存一個地點"
+}

@@ -1,0 +1,15 @@
+{
+  "unloaded": "未加载",
+  "footer": "%d 个模块    第 %d 页    /nswow mem",
+  "title": "插件中心",
+  "close": "关闭",
+  "open": "打开",
+  "prev": "上一页",
+  "next": "下一页",
+  "noPanel": "插件中心界面未加载，可使用 /nswow list",
+  "noMemory": "内存统计不可用",
+  "total": "NSGo 合计  %.1f KiB",
+  "category": "界面",
+  "description": "插件控制中心与内存统计",
+  "apply": "语言偏好已保存。请用 /reload 生效。"
+}

@@ -11,7 +11,7 @@ func check() {
 	}
 	if value < 5 {
 		if !warned {
-			api.Print("|cffffb459NSGo|r  背包剩余空间不足 5 格")
+			api.Notify("bagsLow")
 			warned = true
 		}
 	} else {

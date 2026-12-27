@@ -250,7 +250,7 @@ func TestMergeAndRecover(t *testing.T) {
 	c.SetGlobal("geterrorhandler", c.result(c.fn(func(l *lua.LState) int { failures++; return 0 })))
 	c.SetGlobal("C_Container", lua.LNil)
 	c.event("PLAYER_LOGIN")
-	if failures != 1 || len(c.messages) != 3 || !strings.Contains(c.messages[2], "耐久") {
+	if failures != 1 || len(c.messages) != 3 || !strings.Contains(c.messages[2], "durability") {
 		t.Fatal(failures, c.messages)
 	}
 }
@@ -293,5 +293,59 @@ func TestRosterBurst(t *testing.T) {
 	c.call(f.RawGetString("OnUpdate"), f)
 	if hp != 41 || power != 41 || f.RawGetString("OnUpdate") != lua.LNil {
 		t.Fatal("failed to coalesce", hp, power)
+	}
+}
+
+func TestClientLocale(t *testing.T) {
+	b := builder(t)
+	files, err := b.Files(b.IDs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ locale, override, category, help, warning string }{
+		{"enUS", "", "Group", "toggle frames", "durability"},
+		{"zhCN", "", "团队", "显隐", "耐久"},
+		{"zhTW", "", "團隊", "顯示或隱藏", "耐久度"},
+		{"deDE", "", "Group", "toggle frames", "durability"},
+		{"zhCN", "enUS", "Group", "toggle frames", "durability"},
+	} {
+		t.Run(tc.locale+tc.override, func(t *testing.T) {
+			c := &client{LState: lua.NewState(), t: t, files: files, slots: 10, durability: 1}
+			defer c.Close()
+			c.mock()
+			c.SetGlobal("GetLocale", c.result(lua.LString(tc.locale)))
+			c.load(pack.Runtime)
+			db := c.NewTable()
+			if tc.override != "" {
+				db.RawSetString("language", lua.LString(tc.override))
+			}
+			c.SetGlobal("NSGoRuntimeDB", db)
+			for _, id := range b.IDs {
+				c.load(id)
+			}
+			c.event("PLAYER_LOGIN")
+			if len(c.messages) != 1 || !strings.Contains(c.messages[0], tc.warning) {
+				t.Fatal(c.messages)
+			}
+			registry := c.GetField(c.GetGlobal("NSGoWoW"), "registry")
+			meta := c.GetField(registry, "NSGoCell")
+			if actual := c.GetField(meta, "category").String(); actual != tc.category {
+				t.Fatal(actual)
+			}
+			c.cmd("Cell", "help")
+			if !strings.Contains(c.messages[1], tc.help) {
+				t.Fatal(c.messages)
+			}
+			c.cmd("Cell", "40")
+			c.cmd("Hub", "")
+			c.cmd("Hub", "lang zhTW")
+			if db.RawGetString("language").String() != "zhTW" {
+				t.Fatal("override was not saved")
+			}
+			c.cmd("Hub", "lang auto")
+			if db.RawGetString("language") != lua.LNil {
+				t.Fatal("failed to restore client locale")
+			}
+		})
 	}
 }

@@ -23,7 +23,7 @@ func scaffold(s *pack.Suite, id, command string) error {
 	if err := os.Mkdir(filepath.Join(dir, "view"), 0755); err != nil {
 		return err
 	}
-	meta, err := json.MarshalIndent(pack.Addon{Title: "NSGo " + strings.TrimPrefix(id, "NSGo"), Command: command, Description: "新插件", Category: "工具", Version: "0.1.0"}, "", "  ")
+	meta, err := json.MarshalIndent(pack.Addon{Title: "NSGo " + strings.TrimPrefix(id, "NSGo"), Command: command, Description: "New add-on", Category: "Tools", Version: "0.1.0"}, "", "  ")
 	if err != nil {
 		return err
 	}

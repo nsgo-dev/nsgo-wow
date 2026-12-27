@@ -11,7 +11,7 @@ func check() {
 	}
 	if value < 20 {
 		if !warned {
-			api.Print("|cffffb459NSGo|r  装备最低耐久不足 20%")
+			api.Notify("gearLow")
 			warned = true
 		}
 	} else {

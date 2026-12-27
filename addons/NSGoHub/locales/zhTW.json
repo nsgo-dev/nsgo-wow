@@ -1,0 +1,15 @@
+{
+  "unloaded": "未載入",
+  "footer": "%d 個模組    第 %d 頁    /nswow mem",
+  "title": "插件中心",
+  "close": "關閉",
+  "open": "開啟",
+  "prev": "上一頁",
+  "next": "下一頁",
+  "noPanel": "無法載入插件中心，請使用 /nswow list",
+  "noMemory": "無法取得記憶體用量",
+  "total": "NSGo 合計  %.1f KiB",
+  "category": "介面",
+  "description": "插件控制中心與記憶體用量",
+  "apply": "語言偏好已儲存。請用 /reload 套用。"
+}

@@ -1,0 +1,8 @@
+{
+  "combat": "Cannot start a ready check in combat.",
+  "usage": "/nsready show group roles   /nsready start begin a ready check",
+  "leader": "Only the group leader or an assistant can start a ready check.",
+  "unsupported": "Ready checks are unavailable on this client.",
+  "summary": "NSGo Ready  Ready %d    Not ready %d    No response %d",
+  "roles": "NSGo Ready  %d players    Tanks %d    Healers %d    DPS %d    Ready %d    Waiting %d"
+}

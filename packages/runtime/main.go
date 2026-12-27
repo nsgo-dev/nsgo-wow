@@ -51,6 +51,8 @@ func panel(width, height float64) V {
 func start(meta V, implementation V, program V) {
 	id := Text(meta.Get("id"))
 	slash := Text(meta.Get("command"))
+	meta.Set("messages", implementation.Get("messages"))
+	meta.Set("category", implementation.Get("messages").Get("category"))
 	registry.Set(id, meta)
 	Call("table.insert", order, id)
 
@@ -66,6 +68,7 @@ func start(meta V, implementation V, program V) {
 			meta.Set("execute", callback)
 		})
 		implementation.Set("Print", World.Get("print"))
+		implementation.Set("Notify", func(key string) { Call("print", implementation.Get("messages").Get(key)) })
 		implementation.Set("Itoa", World.Get("tostring"))
 		implementation.Set("Combat", func() bool { return Call("InCombatLockdown").Has() })
 		return implementation
@@ -74,9 +77,21 @@ func start(meta V, implementation V, program V) {
 func main() {
 	frame = Call("CreateFrame", "Frame")
 	frame.Do("SetScript", "OnEvent", deliver)
+	suite.Set("locale", locale)
 	suite.Set("panel", panel)
 	suite.Set("start", start)
 	suite.Set("registry", registry)
 	suite.Set("order", order)
 	World.Set("NSGoWoW", suite)
+}
+
+func locale() string {
+	db := World.Get("NSGoRuntimeDB")
+	if db.Has() && db.Get("language").Has() {
+		return Text(db.Get("language"))
+	}
+	if World.Get("GetLocale").Has() {
+		return Text(Call("GetLocale"))
+	}
+	return "enUS"
 }

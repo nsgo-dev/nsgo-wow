@@ -13,10 +13,10 @@ func setup(cell, label, tool, execute, db V) V {
 	tool.Invoke(root, "5", 158, func() { execute.Invoke("5") })
 	tool.Invoke(root, "20", 108, func() { execute.Invoke("20") })
 	tool.Invoke(root, "40", 58, func() { execute.Invoke("40") })
-	tool.Invoke(root, "关闭", 8, func() { execute.Invoke("live") })
-	tool.Invoke(root, "排序", 220, func() { execute.Invoke("sort") })
-	tool.Invoke(root, "资源", 270, func() { execute.Invoke("power") })
-	tool.Invoke(root, "血量", 320, func() { execute.Invoke("percent") })
+	tool.Invoke(root, L("close"), 8, func() { execute.Invoke("live") })
+	tool.Invoke(root, L("sort"), 220, func() { execute.Invoke("sort") })
+	tool.Invoke(root, L("power"), 270, func() { execute.Invoke("power") })
+	tool.Invoke(root, L("percent"), 320, func() { execute.Invoke("percent") })
 	cells := Table()
 	headers := Table()
 	count := 0.0
@@ -33,10 +33,10 @@ func setup(cell, label, tool, execute, db V) V {
 		h := Number(cfg.Get("raidheight"))
 		gap := Number(cfg.Get("raidgap"))
 		cols := n / 5
-		width := Number(Call("math.max", 485, 10+cols*(w+gap)-gap))
+		width := Number(Call("math.max", 560, 10+cols*(w+gap)-gap))
 		root.Do("SetSize", width, 60+5*(h+gap))
 		root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/width))
-		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    预览 ", n))
+		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    ", L("preview"), " ", n))
 		i := 1.0
 		for i <= 40 {
 			col := Number(Call("math.floor", (i-1)/5))
@@ -50,7 +50,7 @@ func setup(cell, label, tool, execute, db V) V {
 				if header.Has() {
 					header.Do("ClearAllPoints")
 					header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x, -34)
-					header.Do("SetText", Cat("小队  ", col+1))
+					header.Do("SetText", Cat(L("group"), col+1))
 					header.Do("SetShown", i <= n)
 				}
 			}
@@ -70,19 +70,19 @@ func setup(cell, label, tool, execute, db V) V {
 				if !db.Get("sort").Has() {
 					job = Number(Call("math.fmod", i+col, 5))
 				}
-				role := "输出"
+				role := L("damage")
 				hp.Do("SetStatusBarColor", 0.16, 0.43, 0.7)
 				if job == 0 {
-					role = "坦克"
+					role = L("tank")
 					hp.Do("SetStatusBarColor", 0.64, 0.33, 0.19)
 				} else if job == 1 {
-					role = "治疗"
+					role = L("heal")
 					hp.Do("SetStatusBarColor", 0.11, 0.54, 0.42)
 				} else if job == 3 {
 					hp.Do("SetStatusBarColor", 0.54, 0.29, 0.63)
 				}
 				f.Get("role").Do("SetText", role)
-				f.Get("who").Do("SetText", Format("成员 %02d", i))
+				f.Get("who").Do("SetText", Format(L("member"), i))
 				f.Get("power").Do("SetShown", db.Get("power"))
 				f.Get("power").Do("SetValue", 20+Number(Call("math.fmod", i*7, 80)))
 				if db.Get("power").Has() {

@@ -13,7 +13,7 @@ func command(arg string) {
 		return
 	}
 	if api.Combat() {
-		api.Print("战斗中暂不能调整框架")
+		api.Notify("combat")
 		return
 	}
 	if arg == "test" || arg == "5" || arg == "20" || arg == "40" || arg == "live" {

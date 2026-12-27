@@ -1,8 +1,8 @@
 {
   "title": "NSGo Ready",
-  "category": "团队",
+  "category": "Group",
   "command": "nsready",
   "version": "0.1.0",
-  "description": "检查队伍职责与就位情况",
+  "description": "Group roles and ready checks",
   "action": ""
 }

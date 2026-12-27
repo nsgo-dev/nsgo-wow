@@ -21,7 +21,7 @@ func window() {
 		db.Set("y", Number(self.Do("GetTop"))-Number(World.Get("UIParent").Do("GetHeight"))/Number(self.Do("GetScale")))
 	})
 	root.Set("title", label(root, 8, -10, "TOPLEFT"))
-	tool(root, "预览", 6, Wrap(func() { execute("test") }))
+	tool(root, L("preview"), 6, Wrap(func() { execute("test") }))
 }
 func rank(u string) int {
 	role := safe(Call("UnitGroupRolesAssigned", u))
@@ -182,7 +182,7 @@ func draw() {
 			}
 			header.Do("ClearAllPoints")
 			header.Do("SetPoint", "TOPLEFT", root, "TOPLEFT", x+2, -top)
-			header.Do("SetText", Cat("|cff62dfc0小队  ", g, "|r"))
+			header.Do("SetText", Cat("|cff62dfc0", L("group"), g, "|r"))
 			header.Do("Show")
 			i = 1
 			for i <= 5 && group.Get(i).Has() {

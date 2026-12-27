@@ -222,7 +222,11 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	if err != nil {
 		return nil, err
 	}
-	view, err := b.compiler.Compile(filepath.Join(dir, "view"), lower.Inputs{Config: cfg})
+	locales, notes, err := loadLocales(dir, a)
+	if err != nil {
+		return nil, err
+	}
+	view, err := b.compiler.Compile(filepath.Join(dir, "view"), lower.Inputs{Config: cfg, Locales: locales})
 	if err != nil {
 		return nil, err
 	}
@@ -233,14 +237,14 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	f[id+"/View.lua"] = view
 	f[id+"/Program.lua"] = entry
 	deps := append([]string{Runtime}, a.Requires...)
-	b.toc(f, id, a.Title, a.Version, fmt.Sprintf("## Notes: %s\n## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", a.Description, strings.Join(deps, ", "), id), "View.lua", "Program.lua")
+	b.toc(f, id, a.Title, a.Version, fmt.Sprintf("## Notes: %s\n%s## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", a.Description, notes, strings.Join(deps, ", "), id), "View.lua", "Program.lua")
 	if _, err = os.Stat(filepath.Join(dir, "options")); err == nil {
 		opt := id + "_Options"
-		data, err := b.compiler.Compile(filepath.Join(dir, "options"), lower.Inputs{Config: cfg})
+		data, err := b.compiler.Compile(filepath.Join(dir, "options"), lower.Inputs{Config: cfg, Locales: locales, Parent: id})
 		if err != nil {
 			return nil, err
 		}
-		b.toc(f, opt, a.Title+" - Options", a.Version, "## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
+		b.toc(f, opt, a.Title+" - Options", a.Version, "## Title-zhCN: "+a.Title+" - 选项\n## Title-zhTW: "+a.Title+" - 選項\n## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
 		f[opt+"/Options.lua"] = data
 	} else if !os.IsNotExist(err) {
 		return nil, err
@@ -256,7 +260,7 @@ func (b *Builder) Files(ids []string) (Files, error) {
 		return nil, err
 	}
 	f := Files{Runtime + "/Runtime.lua": b.runtime}
-	b.toc(f, Runtime, "NSGo Runtime", b.Version, "", "Runtime.lua")
+	b.toc(f, Runtime, "NSGo Runtime", b.Version, "## SavedVariables: NSGoRuntimeDB\n", "Runtime.lua")
 	for _, id := range selected {
 		tree, err := b.build(id, selected)
 		if err != nil {

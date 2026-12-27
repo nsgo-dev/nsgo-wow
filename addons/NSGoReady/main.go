@@ -19,7 +19,7 @@ func finish() {
 func command(arg string) {
 	if arg == "start" {
 		if api.Combat() {
-			api.Print("战斗中无法发起就位确认")
+			api.Notify("combat")
 			return
 		}
 		api.Action("start", "")
@@ -29,7 +29,7 @@ func command(arg string) {
 		api.Action("report", "")
 		return
 	}
-	api.Print("/nsready 查看队伍  /nsready start 发起就位确认")
+	api.Notify("usage")
 }
 func main() {
 	api.On("READY_CHECK", begin)
