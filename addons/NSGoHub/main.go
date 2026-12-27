@@ -7,6 +7,10 @@ func command(arg string) {
 		api.Action("language", arg)
 		return
 	}
+	if arg == "setup" || arg == "classic" || arg == "dark" {
+		api.Action(arg, "")
+		return
+	}
 	if arg == "mem" || arg == "list" {
 		api.Action(arg, "")
 		return
@@ -15,12 +19,13 @@ func command(arg string) {
 		api.Action("toggle", "")
 		return
 	}
-	api.Print("/nswow [list | mem]    /nswow lang [auto | enUS | zhCN | zhTW]")
+	api.Print("/nswow [setup | classic | dark | list | mem]    /nswow lang [auto | enUS | zhCN | zhTW]")
 }
 func attach() { api.Action("attach", "") }
 func main() {
 	api.Slash(command)
 	api.On("PLAYER_LOGIN", attach)
-	api.On("PLAYER_ENTERING_WORLD", attach)
-	api.On("PLAYER_REGEN_ENABLED", attach)
+	api.On("PLAYER_ENTERING_WORLD", func() { attach(); api.Action("welcome", "") })
+	api.On("PLAYER_REGEN_ENABLED", func() { attach(); api.Action("resume", "") })
+	api.On("PLAYER_REGEN_DISABLED", func() { api.Action("pause", "") })
 }

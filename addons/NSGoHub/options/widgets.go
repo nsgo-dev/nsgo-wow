@@ -56,21 +56,42 @@ func tile(x, y float64) V {
 	return b
 }
 func searchBox() {
-	surface(root, 474, 29, 231, 31, 250, 34)
+	x := 571.0
+	y := 29.0
+	w := 134.0
+	if dark {
+		x = 686
+		y = 15
+		w = 225
+		box(root, x, y, w, 30, 0.115, 0.115, 0.12)
+	} else {
+		surface(root, x, y, w, 31, 250, 34)
+	}
 	search = Call("CreateFrame", "EditBox", nil, root)
-	place(search, root, 483, 29, 190, 31)
+	place(search, root, x+8, y, w-40, 30)
 	search.Do("SetFontObject", "GameFontHighlight")
 	search.Do("SetAutoFocus", false)
 	search.Do("SetMaxLetters", 40)
-	placeholder = label(root, "GameFontHighlight", 483, 29, 186, 31, "LEFT")
+	placeholder = label(root, "GameFontHighlight", x+8, y, w-39, 30, "LEFT")
 	placeholder.Do("SetTextColor", 0.64, 0.58, 0.5)
 	placeholder.Do("SetText", L("search"))
-	clear := button(675, 31, 27, 27, "×", 288, 34, Wrap(func() { search.Do("SetText", ""); search.Do("ClearFocus") }))
+	clearText := Wrap(func() { search.Do("SetText", ""); search.Do("ClearFocus") })
+	var clear V
+	if dark {
+		clear = flat(root, x+w-28, y+2, 26, 26, "×", clearText)
+	} else {
+		clear = button(x+w-29, y+2, 27, 27, "×", 288, 34, clearText)
+	}
+	root.Set("clearSearch", clear)
 	clear.Do("Hide")
 	search.Do("SetScript", "OnTextChanged", func(self V) {
-		query = Text(Call("string.lower", self.Do("GetText")))
-		placeholder.Do("SetShown", query == "")
-		clear.Do("SetShown", query != "")
+		value := Text(Call("string.lower", self.Do("GetText")))
+		placeholder.Do("SetShown", value == "")
+		clear.Do("SetShown", value != "")
+		if value == query {
+			return
+		}
+		query = value
 		if selected == "changes" {
 			selected = ""
 		}
@@ -80,9 +101,9 @@ func searchBox() {
 	search.Do("SetScript", "OnEscapePressed", func(self V) { self.Do("SetText", ""); self.Do("ClearFocus") })
 	search.Do("SetScript", "OnEnterPressed", func(self V) { self.Do("ClearFocus") })
 }
-func create() {
-	root = Call("CreateFrame", "Frame", "NSGoHubPanel", World.Get("UIParent"))
-	root.Do("SetSize", 768, 480)
+func shell(name string, w, h float64) {
+	root = Call("CreateFrame", "Frame", name, World.Get("UIParent"))
+	root.Do("SetSize", w, h)
 	root.Do("SetFrameStrata", "DIALOG")
 	root.Do("SetPoint", "CENTER")
 	root.Do("SetClampedToScreen", true)
@@ -91,10 +112,12 @@ func create() {
 	root.Do("RegisterForDrag", "LeftButton")
 	root.Do("SetScript", "OnDragStart", func(self V) { self.Do("StartMoving") })
 	root.Do("SetScript", "OnDragStop", func(self V) { self.Do("StopMovingOrSizing") })
-	root.Do("SetScript", "OnHide", func() { search.Do("ClearFocus") })
 	if World.Get("UISpecialFrames").Has() {
-		Call("table.insert", World.Get("UISpecialFrames"), "NSGoHubPanel")
+		Call("table.insert", World.Get("UISpecialFrames"), name)
 	}
+}
+func create() {
+	shell("NSGoHubPanel", 768, 480)
 	surface(root, 0, 0, 768, 480, 0, 0)
 	title := label(root, "GameFontNormalLarge", 90, 16, 160, 46, "CENTER")
 	title.Do("SetTextColor", 0.24, 0.115, 0.035)
@@ -102,14 +125,10 @@ func create() {
 	title.Do("SetText", L("suite"))
 	button(267, 29, 96, 31, L("changes"), 214, 32, Wrap(func() { selectItem("changes") }))
 	button(368, 29, 98, 31, L("manage"), 214, 32, Wrap(manage))
+	button(469, 29, 96, 31, L("setup"), 214, 32, Wrap(showSetup))
 	button(712, 28, 33, 32, "|cffffe2c4×|r", 214, 32, Wrap(func() { root.Do("Hide") }))
 	searchBox()
-	tab(1, L("all"), "")
-	tab(2, L("combatTab"), "Combat")
-	tab(3, L("group"), "Group")
-	tab(4, L("daily"), "Daily")
-	tab(5, L("mapTab"), "Map")
-	tab(6, L("ui"), "UI")
+	categories()
 	i := 1
 	for i <= 8 {
 		col := (i - 1) % 2
@@ -160,4 +179,13 @@ func create() {
 	}
 	status = label(root, "GameFontHighlightSmall", 414, 427, 310, 22, "LEFT")
 	status.Do("SetTextColor", 0.84, 0.76, 0.61)
+}
+
+func categories() {
+	tab(1, L("all"), "")
+	tab(2, L("combatTab"), "Combat")
+	tab(3, L("group"), "Group")
+	tab(4, L("daily"), "Daily")
+	tab(5, L("mapTab"), "Map")
+	tab(6, L("ui"), "UI")
 }

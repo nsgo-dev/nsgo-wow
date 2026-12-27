@@ -14,6 +14,10 @@ func control(i int, text, command string, highlight bool) {
 	b := controls.Get(i)
 	b.Get("caption").Do("SetText", text)
 	b.Set("arg", command)
+	if dark {
+		darkControl(b, i, highlight)
+		return
+	}
 	if i >= 7 && selected == "NSGoCell" {
 		b.Do("ClearAllPoints")
 		place(b, root, 414+Number((i-7)%3)*105, 325+Number(Call("math.floor", (i-7)/3))*42, 99, 34)
@@ -77,7 +81,7 @@ func runControl(b V) {
 	if !meta.Has() {
 		return
 	}
-	if meta.Get("mode1").Has() {
+	if meta.Get("mode1").Has() && arg != "hide" {
 		root.Do("Hide")
 	}
 	if selected == "NSGoCell" && (arg == "5" || arg == "20" || arg == "40") {
@@ -146,23 +150,37 @@ func usage() {
 	control(10, L("report"), "mem", false)
 	status.Do("SetText", Format("NSGo Hub    %.1f KiB", hub))
 }
+func cellToggle(i int, title, command string, enabled bool) {
+	if !dark {
+		control(i, flag(title, enabled), command, false)
+		return
+	}
+	control(i, title, command, false)
+	b := controls.Get(i)
+	b.Get("check").Do("Show")
+	b.Get("mark").Do("SetShown", enabled)
+	b.Get("caption").Do("ClearAllPoints")
+	place(b.Get("caption"), b, 28, 0, 83, 34)
+	b.Get("caption").Do("SetJustifyH", "LEFT")
+	b.Get("caption").Do("SetTextColor", 0.94, 0.94, 0.96)
+}
 func cell() {
 	db := World.Get("NSGoCellDB")
 	if !db.Has() {
 		db = Table()
 	}
-	control(1, flag(L("show"), !db.Get("hidden").Has()), "", false)
-	control(2, flag(L("lock"), db.Get("lock").Has()), "lock", false)
-	control(3, flag(L("power"), db.Get("power").Has()), "power", false)
-	control(4, flag(L("percent"), db.Get("percent").Has()), "percent", false)
-	control(5, flag(L("sort"), db.Get("sort").Has()), "sort", false)
+	cellToggle(1, L("show"), "", !db.Get("hidden").Has())
+	cellToggle(2, L("lock"), "lock", db.Get("lock").Has())
+	cellToggle(3, L("power"), "power", db.Get("power").Has())
+	cellToggle(4, L("percent"), "percent", db.Get("percent").Has())
+	cellToggle(5, L("sort"), "sort", db.Get("sort").Has())
 	control(6, L("reset"), "reset", false)
-	control(7, L("small"), "small", false)
-	control(8, L("normal"), "normal", false)
-	control(9, L("large"), "large", false)
-	control(10, Format(L("preview"), 5), "5", true)
-	control(11, Format(L("preview"), 20), "20", true)
-	control(12, Format(L("preview"), 40), "40", true)
+	control(7, L("small"), "small", dark && db.Get("scale").Has() && Number(db.Get("scale")) < 1)
+	control(8, L("normal"), "normal", dark && (!db.Get("scale").Has() || Number(db.Get("scale")) == 1))
+	control(9, L("large"), "large", dark && db.Get("scale").Has() && Number(db.Get("scale")) > 1)
+	control(10, Format(L("preview"), 5), "5", !dark)
+	control(11, Format(L("preview"), 20), "20", !dark)
+	control(12, Format(L("preview"), 40), "40", !dark)
 }
 func details() {
 	i := 1
@@ -179,6 +197,9 @@ func details() {
 		i++
 	}
 	status.Do("SetText", "")
+	if dark {
+		darkSections()
+	}
 	if selected == "home" {
 		home()
 		return
@@ -213,6 +234,16 @@ func details() {
 			hint.Do("SetText", about)
 		}
 		field(1, L("launch"), Cat("/", meta.Get("command"), "   ·   v", meta.Get("version")))
+		if dark {
+			windows := World.Get("NSGoWoW").Get("windows")
+			if windows.Has() && windows.Get(selected).Has() {
+				field(2, L("window"), L("visible"))
+				field(3, L("activeMode"), Text(meta.Get("messages").Get(windows.Get(selected).Get("mode"))))
+			} else {
+				field(2, L("window"), L("hidden"))
+				field(3, L("activeMode"), "—")
+			}
+		}
 		i = 1
 		for i <= 4 {
 			mode := meta.Get(Cat("mode", i))

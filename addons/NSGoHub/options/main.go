@@ -27,15 +27,26 @@ var group = ""
 var selected = "home"
 var page = 0
 var pages = 1.0
+var dark bool
+var perPage = 8
+var locate bool
+var classicRoot V
+var darkRoot V
 
 func tab(index float64, title, key string) {
-	b := button(19+(index-1)*121.5, 75, 120.5, 39, title, 126, 40, Wrap(func() {
+	click := Wrap(func() {
 		group = key
 		page = 0
 		selected = ""
 		search.Do("ClearFocus")
 		draw()
-	}))
+	})
+	var b V
+	if dark {
+		b = flat(root, 210+(index-1)*124, 64, 121, 29, title, click)
+	} else {
+		b = button(19+(index-1)*121.5, 75, 120.5, 39, title, 126, 40, click)
+	}
 	b.Set("section", key)
 	tabs.Set(index, b)
 }
@@ -100,25 +111,31 @@ func draw() {
 		if (group == "" || Text(item.Get("section")) == group) && (query == "" || Call("string.find", item.Get("terms"), query, 1, true).Has()) {
 			total++
 			matches.Set(total, item)
+			if locate && Text(item.Get("id")) == selected {
+				page = (total - 1 - (total-1)%perPage) / perPage
+			}
 		}
 		i++
 	}
-	pages = Number(Call("math.max", 1, Call("math.ceil", Number(total)/8)))
+	locate = false
+	pages = Number(Call("math.max", 1, Call("math.ceil", Number(total)/Number(perPage))))
 	if Number(page) >= pages {
 		page = 0
 	}
 	visible := false
 	i = 1
-	for i <= 8 {
+	for i <= perPage {
 		b := tiles.Get(i)
-		index := page*8 + i
+		index := page*perPage + i
 		b.Do("SetShown", index <= total)
 		if index <= total {
 			item := matches.Get(index)
 			b.Set("id", item.Get("id"))
 			b.Get("caption").Do("SetText", item.Get("name"))
-			b.Get("hint").Do("SetText", item.Get("command"))
-			b.Get("icon").Do("SetTexture", item.Get("icon"))
+			if !dark {
+				b.Get("hint").Do("SetText", item.Get("command"))
+				b.Get("icon").Do("SetTexture", item.Get("icon"))
+			}
 			if Text(item.Get("id")) == selected {
 				visible = true
 			}
@@ -127,15 +144,17 @@ func draw() {
 	}
 	if !visible && selected != "changes" {
 		if total > 0 {
-			selected = Text(matches.Get(page*8 + 1).Get("id"))
+			selected = Text(matches.Get(page*perPage + 1).Get("id"))
 		} else {
 			selected = "home"
 		}
 	}
 	i = 1
-	for i <= 8 {
+	for i <= perPage {
 		b := tiles.Get(i)
-		if Text(b.Get("id")) == selected {
+		if dark {
+			paint(b, Text(b.Get("id")) == selected)
+		} else if Text(b.Get("id")) == selected {
 			skin(b.Get("bg"), 64, 58)
 		} else {
 			skin(b.Get("bg"), 2, 58)
@@ -145,7 +164,9 @@ func draw() {
 	i = 1
 	for i <= 6 {
 		b := tabs.Get(i)
-		if Text(b.Get("section")) == group {
+		if dark {
+			paint(b, Text(b.Get("section")) == group)
+		} else if Text(b.Get("section")) == group {
 			skin(b.Get("bg"), 170, 40)
 		} else {
 			skin(b.Get("bg"), 126, 40)
@@ -180,18 +201,94 @@ func manage() {
 		status.Do("SetText", L("manageHint"))
 	}
 }
-func toggle(list V, force bool) {
+
+// Keep only one active set of references. Each presentation allocates
+// its controls on first use and reuses them on subsequent switches.
+func activate(sidebar bool) {
+	if root.Has() && dark == sidebar {
+		return
+	}
+	if root.Has() {
+		root.Do("Hide")
+	}
+	dark = sidebar
+	perPage = 8
+	root = classicRoot
+	if dark {
+		perPage = 16
+		root = darkRoot
+	}
+	if !root.Has() {
+		tiles = Table()
+		tabs = Table()
+		lines = Table()
+		controls = Table()
+		if dark {
+			createDark()
+			darkRoot = root
+		} else {
+			create()
+			classicRoot = root
+		}
+		edit := search
+		root.Do("SetScript", "OnHide", func() { edit.Do("ClearFocus") })
+		root.Set("hub_tiles", tiles)
+		root.Set("hub_tabs", tabs)
+		root.Set("hub_lines", lines)
+		root.Set("hub_controls", controls)
+		root.Set("hub_heading", heading)
+		root.Set("hub_hint", hint)
+		root.Set("hub_status", status)
+		root.Set("hub_search", search)
+		root.Set("hub_placeholder", placeholder)
+		root.Set("hub_pager", pager)
+		root.Set("hub_previous", previous)
+		root.Set("hub_next", next)
+		root.Set("hub_empty", empty)
+	} else {
+		tiles = root.Get("hub_tiles")
+		tabs = root.Get("hub_tabs")
+		lines = root.Get("hub_lines")
+		controls = root.Get("hub_controls")
+		heading = root.Get("hub_heading")
+		hint = root.Get("hub_hint")
+		status = root.Get("hub_status")
+		search = root.Get("hub_search")
+		placeholder = root.Get("hub_placeholder")
+		pager = root.Get("hub_pager")
+		previous = root.Get("hub_previous")
+		next = root.Get("hub_next")
+		empty = root.Get("hub_empty")
+	}
+	locate = true
+}
+func toggle(list V, kind string) {
 	catalog = list
-	if !force && root.Has() && root.Do("IsShown").Has() {
+	if kind == "setup" || kind == "welcome" {
+		showSetup()
+		return
+	}
+	if kind == "classic" || kind == "dark" {
+		applyLayout(kind, scaleValue())
+		return
+	}
+	if wizard.Has() && wizard.Do("IsShown").Has() {
+		restoreHub = false
+		wizard.Do("Hide")
+	}
+	if kind == "toggle" && root.Has() && root.Do("IsShown").Has() {
 		root.Do("Hide")
 		return
 	}
-	if !root.Has() {
-		create()
-	}
-	parent := World.Get("UIParent")
-	root.Do("SetScale", Call("math.min", 1, (Number(parent.Do("GetWidth"))-20)/768, (Number(parent.Do("GetHeight"))-20)/480))
+	showHub()
+}
+func showHub() {
+	activate(layoutName() == "dark")
+	sizePanel()
 	populate()
+	search.Do("SetText", query)
+	placeholder.Do("SetShown", query == "")
+	root.Get("clearSearch").Do("SetShown", query != "")
 	draw()
 	root.Do("Show")
 }

@@ -23,7 +23,11 @@ Open the game’s AddOns list and expand **NSGo Suite**. Keep **[NSGo] Core Libr
 
 ## Open the control center
 
-With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`. Filter the left column by category, name or slash command. Selecting a tile displays its controls on the right. Use **AddOns** to open the native add-on manager. Press Esc to dismiss the panel.
+On first entry, choose **Classic** for icon tiles or **Sidebar** for a dark settings panel. Existing users with no layout preference also see the chooser. It waits for combat to end. **Decide later** dismisses it until the next login or UI reload.
+
+Both layouts share module settings. Select **Layout** or run `/nswow setup` to revisit the choice. Switch instantly with `/nswow classic` or `/nswow dark`. Layout and scale are account-wide. Individual character settings stay intact. Set the preferred size from 75% to 130% in the chooser. The panel shrinks to fit smaller screens. In Sidebar, scroll to change pages and release the scale slider to resize.
+
+With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`. Filter the left column by category, name or slash command. Selecting a module displays its controls on the right. Use **AddOns** to open the native add-on manager. Press Esc to dismiss the panel.
 
 The Hub skin is generated in Go at build time. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
 

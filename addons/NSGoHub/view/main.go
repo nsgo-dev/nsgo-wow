@@ -31,7 +31,62 @@ func discover() {
 		}
 	}
 }
+
+// Only a first visit or an explicit request loads the setup UI.
+var offered bool
+var deferred bool
+
+func showOptions(kind string) {
+	if Call("InCombatLockdown").Has() {
+		if kind == "welcome" {
+			deferred = true
+		} else {
+			Call("print", L("combat"))
+		}
+		return
+	}
+	opt := Cat(Name, "_Options")
+	if !World.Get(opt).Has() {
+		Call("C_AddOns.LoadAddOn", opt)
+	}
+	if !World.Get(opt).Has() {
+		Call("print", L("noPanel"))
+		return
+	}
+	discover()
+	offered = true
+	deferred = false
+	World.Get(opt).Invoke(catalog, kind)
+}
 func action(kind, arg string) {
+	if kind == "pause" {
+		setup := World.Get("NSGoHubSetup")
+		if setup.Has() && setup.Do("IsShown").Has() {
+			setup.Do("Hide")
+			deferred = true
+		}
+		return
+	}
+	if kind == "resume" {
+		if deferred {
+			showOptions("welcome")
+		}
+		return
+	}
+	if kind == "welcome" {
+		if !offered {
+			db := World.Get("NSGoRuntimeDB")
+			if !db.Has() || (Text(db.Get("layout")) != "classic" && Text(db.Get("layout")) != "dark") {
+				showOptions(kind)
+			}
+			offered = true
+		}
+		return
+	}
+	if kind == "setup" || kind == "dark" || kind == "classic" || kind == "toggle" || kind == "open" {
+		showOptions(kind)
+		return
+	}
 	if kind == "attach" {
 		attachMenu()
 		return
@@ -52,18 +107,6 @@ func action(kind, arg string) {
 	}
 	discover()
 	total := 0.0
-	if kind == "toggle" || kind == "open" {
-		opt := Cat(Name, "_Options")
-		if !World.Get(opt).Has() {
-			Call("C_AddOns.LoadAddOn", opt)
-		}
-		if World.Get(opt).Has() {
-			World.Get(opt).Invoke(catalog, kind == "open")
-		} else {
-			Call("print", L("noPanel"))
-		}
-		return
-	}
 	if kind == "mem" {
 		if !World.Get("UpdateAddOnMemoryUsage").Has() || !World.Get("GetAddOnMemoryUsage").Has() {
 			Call("print", L("noMemory"))

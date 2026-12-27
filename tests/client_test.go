@@ -70,7 +70,7 @@ func (c *client) cmd(id, arg string) {
 func (c *client) mock() {
 	noop := c.result()
 	methods := c.NewTable()
-	for _, key := range strings.Fields("SetFrameLevel SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
+	for _, key := range strings.Fields("SetThumbTexture SetValueStep SetObeyStepOnDrag SetOrientation SetDrawLayer EnableMouseWheel SetFrameLevel SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
 		methods.RawSetString(key, noop)
 	}
 	mt := c.NewTable()
@@ -84,6 +84,15 @@ func (c *client) mock() {
 				f.RawSet(k, lua.LNil)
 			}
 		})
+		return 0
+	}))
+	methods.RawSetString("GetValue", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("value")); return 1 }))
+	methods.RawSetString("SetValue", c.fn(func(l *lua.LState) int {
+		f := l.CheckTable(1)
+		f.RawSetString("value", l.Get(2))
+		if cb := f.RawGetString("OnValueChanged"); cb != lua.LNil {
+			c.call(cb, f, l.Get(2))
+		}
 		return 0
 	}))
 	methods.RawSetString("GetFrameLevel", c.result(lua.LNumber(1)))
@@ -390,6 +399,9 @@ func TestGameMenu(t *testing.T) {
 	c := &client{LState: lua.NewState(), t: t, files: files}
 	defer c.Close()
 	c.mock()
+	prefs := c.NewTable()
+	prefs.RawSetString("layout", lua.LString("classic"))
+	c.SetGlobal("NSGoRuntimeDB", prefs)
 	menu := c.NewTable()
 	c.SetGlobal("GameMenuFrame", menu)
 	menu.RawSetString("MarkDirty", c.result())
