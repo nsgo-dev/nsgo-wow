@@ -3,5 +3,9 @@
   "zone": "Zone",
   "alive": "Active",
   "empty": "No visible map markers",
-  "listTitle": "Rare radar"
+  "listTitle": "Rare radar",
+  "treasure": "Treasures",
+  "rare": "Rares",
+  "reset": "All markers",
+  "navigate": "Choose a marker to navigate"
 }

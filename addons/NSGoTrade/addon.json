@@ -9,5 +9,6 @@
     "both",
     "mine",
     "theirs"
-  ]
+  ],
+  "deferred": true
 }

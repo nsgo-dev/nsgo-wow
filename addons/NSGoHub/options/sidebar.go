@@ -19,7 +19,7 @@ func createDark() {
 	box(root, 1, 1, 214, 698, 0.045, 0.074, 0.13)
 	box(root, 215, 1, 1, 698, 0.15, 0.225, 0.32)
 	brand(root, 19, 14)
-	ink(root, "GameFontNormalLarge", 241, 18, 310, 34, "LEFT", L("suite"))
+	workspaceBar(241, 18)
 	toolbar(577, 18, 965, 18)
 	searchBox()
 	categories()
@@ -93,6 +93,9 @@ func darkSections() {
 	if selected == "NSGoCell" && registry.Get(selected).Has() {
 		root.Get("infoGroup").Do("SetText", L("frames"))
 		root.Get("actionGroup").Do("SetText", L("sizeGroup"))
+	} else if selected == "empty" {
+		root.Get("infoGroup").Do("SetText", L("filters"))
+		root.Get("actionGroup").Do("SetText", L("search"))
 	} else if selected == "home" {
 		root.Get("actionGroup").Do("SetText", L("language"))
 	} else if selected == "changes" {
@@ -157,7 +160,7 @@ func scaleSlider() {
 	})
 	slider.Do("SetScript", "OnMouseUp", func(self V) {
 		if !Call("InCombatLockdown").Has() {
-			World.Get("NSGoRuntimeDB").Set("hubScale", self.Do("GetValue"))
+			ensurePrefs().Set("hubScale", self.Do("GetValue"))
 		}
 		sizePanel()
 	})

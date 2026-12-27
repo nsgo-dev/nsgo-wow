@@ -6,5 +6,13 @@
   "attempt": "第 %d 次",
   "listTitle": "首领计时",
   "description": "首领时间轴、生命值与战斗计时",
-  "category": "战斗"
+  "category": "战斗",
+  "notice": "首领机制即将到来",
+  "voice": "语音",
+  "warning": "机制提醒",
+  "test": "测试提醒",
+  "timelineHint": "提醒跟随游戏时间轴高亮",
+  "noVoice": "没有可用语音，使用文字提醒。",
+  "on": "开",
+  "off": "关"
 }

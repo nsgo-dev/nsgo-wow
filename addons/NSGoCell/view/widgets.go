@@ -110,6 +110,10 @@ func refresh(f V, mask float64) {
 		return
 	}
 	if !Call("UnitExists", u).Has() {
+		f.Set("auraDirty", nil)
+		if f.Get("aura").Has() {
+			f.Get("aura").Do("Hide")
+		}
 		f.Get("who").Do("SetText", "")
 		f.Get("role").Do("SetText", "")
 		f.Get("value").Do("SetText", "")
@@ -119,6 +123,7 @@ func refresh(f V, mask float64) {
 		f.Set("inactive", true)
 		return
 	}
+	aura(f, u)
 	f.Get("who").Do("SetText", Call("UnitName", u))
 	color := World.Get("RAID_CLASS_COLORS").Get(safe(Nth(2, Call("UnitClass", u))))
 	if color.Has() {

@@ -6,5 +6,12 @@
   "empty": "没有匹配物品",
   "listTitle": "背包浏览",
   "description": "按物品名搜索，筛选装备和灰色物品，点击查看详情",
-  "category": "日常"
+  "category": "日常",
+  "grid": "图标网格",
+  "list": "列表",
+  "bank": "银行仓库",
+  "bags": "随身背包",
+  "visit": "请先打开银行",
+  "search": "名称或编号",
+  "clear": "清空搜索"
 }

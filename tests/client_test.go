@@ -114,6 +114,7 @@ func (c *client) mock() {
 		}))
 	}
 	methods.RawSetString("GetAttribute", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGet(l.Get(2))); return 1 }))
+	methods.RawSetString("UnregisterEvent", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSet(l.Get(2), lua.LNil); return 0 }))
 	methods.RawSetString("RegisterEvent", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSet(l.Get(2), lua.LTrue); return 0 }))
 	for _, key := range []string{"Show", "Hide", "SetShown"} {
 		methods.RawSetString(key, c.fn(func(l *lua.LState) int {

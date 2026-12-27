@@ -5,5 +5,9 @@
   "empty": "当前没有可见的地图标记",
   "listTitle": "稀有雷达",
   "description": "显示客户端可见的稀有、宝箱和地图事件，点击导航",
-  "category": "地图"
+  "category": "地图",
+  "treasure": "宝箱",
+  "rare": "稀有怪",
+  "reset": "全部标记",
+  "navigate": "点击标记开始导航"
 }

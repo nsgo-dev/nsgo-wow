@@ -10,5 +10,6 @@
     "star",
     "train",
     "trade"
-  ]
+  ],
+  "deferred": true
 }

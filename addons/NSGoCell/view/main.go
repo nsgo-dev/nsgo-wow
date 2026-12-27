@@ -103,6 +103,9 @@ func bind(arg string) bool {
 	return true
 }
 func configure(arg string) bool {
+	if arg == "layout" {
+		return true
+	}
 	if arg == "" {
 		db.Set("hidden", !db.Get("hidden").Has())
 	} else if arg == "lock" || arg == "sort" || arg == "power" || arg == "percent" {
@@ -115,6 +118,9 @@ func configure(arg string) bool {
 	} else if arg == "reset" {
 		db.Set("x", 34)
 		db.Set("y", -230)
+		db.Set("width", nil)
+		db.Set("height", nil)
+		db.Set("gap", nil)
 		db.Set("lock", false)
 		db.Set("hidden", false)
 		db.Set("scale", 1)
@@ -197,6 +203,7 @@ func main() {
 	}
 	events = Call("CreateFrame", "Frame")
 	events.Do("SetScript", "OnEvent", onEvent)
+	masks.Set("UNIT_AURA", 5)
 	unitEvent("UNIT_HEALTH")
 	unitEvent("UNIT_MAXHEALTH")
 	unitEvent("UNIT_POWER_UPDATE")

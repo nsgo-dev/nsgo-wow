@@ -6,5 +6,15 @@
   "empty": "暂无记录，请检查系统伤害统计开关。",
   "listTitle": "战斗统计",
   "description": "当前伤害、治疗、打断和全程伤害排名",
-  "category": "战斗"
+  "category": "战斗",
+  "history": "战斗历史",
+  "current": "实时排名",
+  "back": "返回排名",
+  "rate": "每秒数值",
+  "total": "总量",
+  "choose": "选择一场战斗",
+  "drill": "选择成员查看技能明细",
+  "restricted": "战斗中不可查看明细",
+  "abilities": "技能明细",
+  "unavailable": "暂无可读取的数据"
 }

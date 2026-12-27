@@ -9,5 +9,6 @@
     "diff",
     "layout",
     "save"
-  ]
+  ],
+  "deferred": true
 }

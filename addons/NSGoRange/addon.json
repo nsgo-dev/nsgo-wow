@@ -8,5 +8,6 @@
   "modes": [
     "check",
     "party"
-  ]
+  ],
+  "deferred": true
 }

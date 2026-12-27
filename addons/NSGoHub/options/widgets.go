@@ -78,7 +78,7 @@ func create() {
 	backdrop(root, 900, 598)
 	scene(root, 1, 1, 898, 135)
 	brand(root, 24, 18)
-	ink(root, "GameFontNormalLarge", 193, 22, 295, 40, "LEFT", L("suite"))
+	workspaceBar(193, 22)
 	toolbar(275, 82, 848, 16)
 	searchBox()
 	categories()

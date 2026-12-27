@@ -4,5 +4,15 @@
   "interrupt": "Interrupts",
   "overall": "Overall",
   "empty": "No session. Check the game damage meter.",
-  "listTitle": "Combat meter"
+  "listTitle": "Combat meter",
+  "history": "History",
+  "current": "Live",
+  "back": "Back to rank",
+  "rate": "Per second",
+  "total": "Totals",
+  "choose": "Select a session",
+  "drill": "Select a player for spell details",
+  "restricted": "Details unavailable during combat",
+  "abilities": "Spell details",
+  "unavailable": "No readable data"
 }

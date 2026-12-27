@@ -4,5 +4,12 @@
   "junk": "Junk",
   "reagent": "Reagents",
   "empty": "No matching items",
-  "listTitle": "Bag browser"
+  "listTitle": "Bag browser",
+  "grid": "Icon grid",
+  "list": "List",
+  "bank": "Bank tabs",
+  "bags": "Bags",
+  "visit": "Open bank first",
+  "search": "Name / ID",
+  "clear": "Clear search"
 }

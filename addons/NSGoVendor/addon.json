@@ -8,5 +8,6 @@
   "modes": [
     "review",
     "service"
-  ]
+  ],
+  "deferred": true
 }

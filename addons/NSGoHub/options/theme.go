@@ -66,12 +66,29 @@ func ink(parent V, font string, x, y, w, h float64, align, title string) V {
 	t.Do("SetText", title)
 	return t
 }
-func muted(t V)  { t.Do("SetTextColor", 0.65, 0.74, 0.85) }
-func accent(t V) { t.Do("SetTextColor", 0.47, 0.91, 0.84) }
+func muted(t V) { t.Do("SetTextColor", 0.65, 0.74, 0.85) }
+func accent(t V) {
+	if themeName() == "gold" {
+		t.Do("SetTextColor", 1, 0.82, 0.44)
+	} else if themeName() == "violet" {
+		t.Do("SetTextColor", 0.84, 0.73, 1)
+	} else {
+		t.Do("SetTextColor", 0.47, 0.91, 0.84)
+	}
+}
 func paint(b V, active bool) {
 	t := b.Get("caption")
 	bg := b.Get("bg")
 	bg.Do("Show")
+	if bg.Get("SetVertexColor").Has() {
+		if active && themeName() == "gold" {
+			bg.Do("SetVertexColor", 1, 0.72, 0.38)
+		} else if active && themeName() == "violet" {
+			bg.Do("SetVertexColor", 1, 0.62, 1)
+		} else {
+			bg.Do("SetVertexColor", 1, 1, 1)
+		}
+	}
 	if b.Get("rail").Has() {
 		b.Get("rail").Do("SetShown", active)
 		bg.Do("SetShown", active)

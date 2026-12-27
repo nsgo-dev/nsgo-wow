@@ -6,5 +6,13 @@
   "attempt": "第 %d 次",
   "listTitle": "首領計時",
   "description": "首領時間軸、生命值與戰鬥計時",
-  "category": "戰鬥"
+  "category": "戰鬥",
+  "notice": "首領機制即將到來",
+  "voice": "語音",
+  "warning": "機制提醒",
+  "test": "測試提醒",
+  "timelineHint": "提醒跟隨遊戲時間軸高亮",
+  "noVoice": "沒有可用語音，使用文字提醒。",
+  "on": "開",
+  "off": "關"
 }

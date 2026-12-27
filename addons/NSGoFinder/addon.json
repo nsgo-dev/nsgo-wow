@@ -10,5 +10,6 @@
     "friends",
     "recent",
     "score"
-  ]
+  ],
+  "deferred": true
 }

@@ -32,6 +32,15 @@ func setup(cell, label, tool, execute, db V) V {
 		w := Number(cfg.Get("raidwidth"))
 		h := Number(cfg.Get("raidheight"))
 		gap := Number(cfg.Get("raidgap"))
+		if db.Get("width").Has() {
+			w = Number(db.Get("width"))
+		}
+		if db.Get("height").Has() {
+			h = Number(db.Get("height"))
+		}
+		if db.Get("gap").Has() {
+			gap = Number(db.Get("gap"))
+		}
 		cols := n / 5
 		width := Number(Call("math.max", 560, 10+cols*(w+gap)-gap))
 		root.Do("SetSize", width, 60+5*(h+gap))

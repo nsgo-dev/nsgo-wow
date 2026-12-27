@@ -10,5 +10,6 @@
     "npc",
     "ready",
     "expires"
-  ]
+  ],
+  "deferred": true
 }

@@ -35,6 +35,7 @@ type Addon struct {
 	Action      string   `json:"action,omitempty"`
 	Requires    []string `json:"requires,omitempty"`
 	Grid        bool     `json:"grid,omitempty"`
+	Deferred    bool     `json:"deferred,omitempty"`
 	Catalog     bool     `json:"catalog,omitempty"`
 }
 type Suite struct {
@@ -237,6 +238,9 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 		}
 		for lang, dict := range locales {
 			dict["caption"] = listing[lang].title
+			if a.Deferred {
+				dict["loadFailure"] = map[string]string{"enUS": "Enable this component in AddOns.", "zhCN": "请在插件列表中启用该组件。", "zhTW": "請在插件清單啟用此元件。"}[lang]
+			}
 		}
 	}
 	seen := map[string]bool{"hide": true}
@@ -249,7 +253,24 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 		meta[fmt.Sprintf("mode%d", i+1)] = mode
 	}
 
-	view, err := b.compiler.Compile(filepath.Join(dir, "view"), lower.Inputs{Config: cfg, Locales: locales})
+	viewDir := filepath.Join(dir, "view")
+	if a.Deferred {
+		if len(a.Modes) == 0 {
+			return nil, fmt.Errorf("%s: only panels can defer the view", id)
+		}
+		if _, err := os.Stat(filepath.Join(dir, "options")); !os.IsNotExist(err) {
+			return nil, fmt.Errorf("%s: options directory already in use", id)
+		}
+		opt := id + "_Options"
+		data, err := b.compiler.Compile(viewDir, lower.Inputs{Config: cfg, Locales: locales, Deferred: id})
+		if err != nil {
+			return nil, err
+		}
+		f[opt+"/Options.lua"] = data
+		b.toc(f, opt, a.Version, a.Icon, listing, "## Dependencies: "+id+"\n## LoadOnDemand: 1\n", "Options.lua")
+		viewDir = filepath.Join(b.Root, "packages/deferred")
+	}
+	view, err := b.compiler.Compile(viewDir, lower.Inputs{Config: cfg, Locales: locales})
 	if err != nil {
 		return nil, err
 	}

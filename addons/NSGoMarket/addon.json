@@ -10,5 +10,6 @@
     "unit",
     "bids",
     "expires"
-  ]
+  ],
+  "deferred": true
 }

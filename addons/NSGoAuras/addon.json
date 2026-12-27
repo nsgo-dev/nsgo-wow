@@ -9,5 +9,6 @@
     "buffs",
     "debuffs",
     "target"
-  ]
+  ],
+  "deferred": true
 }

@@ -2,7 +2,7 @@
   "title": "NSGo Inventory",
   "category": "Daily",
   "command": "nsbag",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search by name, filter gear and junk, click a row for its tooltip",
   "icon": "INV_Misc_Bag_10",
   "modes": [
@@ -10,5 +10,6 @@
     "gear",
     "junk",
     "reagent"
-  ]
+  ],
+  "deferred": true
 }

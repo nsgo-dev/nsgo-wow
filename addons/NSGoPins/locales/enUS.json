@@ -7,5 +7,13 @@
   "herb": "Herb node",
   "ore": "Ore node",
   "empty": "No pins. Select Add to save a location.",
-  "listTitle": "Map notes"
+  "listTitle": "Map notes",
+  "route": "Next stop",
+  "reset": "Restart route",
+  "clearRoute": "End route",
+  "treasure": "Treasure",
+  "rare": "Rare",
+  "hint": "Follow saved points in this zone in order",
+  "finish": "Route complete",
+  "blocked": "Waypoint unavailable"
 }

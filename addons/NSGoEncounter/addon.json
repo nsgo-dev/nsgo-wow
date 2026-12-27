@@ -2,7 +2,7 @@
   "title": "NSGo Encounter",
   "category": "Combat",
   "command": "nsboss",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Game timeline, boss health and encounter attempts",
   "icon": "INV_Misc_Head_Dragon_01",
   "modes": [

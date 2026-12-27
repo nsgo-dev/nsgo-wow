@@ -9,5 +9,6 @@
     "zone",
     "soon",
     "watched"
-  ]
+  ],
+  "deferred": true
 }

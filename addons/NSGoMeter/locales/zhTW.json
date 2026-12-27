@@ -6,5 +6,15 @@
   "empty": "暫無紀錄，請檢查系統傷害統計開關。",
   "listTitle": "戰鬥統計",
   "description": "目前傷害、治療、斷法與全程傷害排名",
-  "category": "戰鬥"
+  "category": "戰鬥",
+  "history": "戰鬥歷史",
+  "current": "即時排名",
+  "back": "返回排名",
+  "rate": "每秒數值",
+  "total": "總量",
+  "choose": "選擇一場戰鬥",
+  "drill": "選擇成員查看技能明細",
+  "restricted": "戰鬥中無法查看明細",
+  "abilities": "技能明細",
+  "unavailable": "暫無可讀取的資料"
 }

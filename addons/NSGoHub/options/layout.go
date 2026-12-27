@@ -5,16 +5,17 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 var wizard V
 var staged = 100.0
 var restoreHub bool
+var preset = ""
 
 func layoutName() string {
-	db := World.Get("NSGoRuntimeDB")
+	db := prefs()
 	if db.Has() && (Text(db.Get("layout")) == "dark" || Text(db.Get("layout")) == "classic") {
 		return Text(db.Get("layout"))
 	}
 	return ""
 }
 func scaleValue() float64 {
-	db := World.Get("NSGoRuntimeDB")
+	db := prefs()
 	if db.Has() && Call("type", db.Get("hubScale")) == Wrap("number") {
 		return Number(Call("math.max", 75, Call("math.min", 130, db.Get("hubScale"))))
 	}
@@ -41,9 +42,13 @@ func applyLayout(layout string, scale float64) {
 	if !World.Get("NSGoRuntimeDB").Has() {
 		World.Set("NSGoRuntimeDB", Table())
 	}
-	db := World.Get("NSGoRuntimeDB")
+	db := prefs()
 	db.Set("layout", layout)
 	db.Set("hubScale", scale)
+	if wizard.Has() && wizard.Do("IsShown").Has() && preset != "" {
+		recommend(preset)
+		preset = ""
+	}
 	restoreHub = false
 	if wizard.Has() {
 		wizard.Do("Hide")
@@ -63,7 +68,7 @@ func adjust(parent V, step float64) {
 		staged = n
 		parent.Get("scaleText").Do("SetText", Format("%d%%", n))
 	} else if !Call("InCombatLockdown").Has() {
-		World.Get("NSGoRuntimeDB").Set("hubScale", n)
+		ensurePrefs().Set("hubScale", n)
 		sizePanel()
 	}
 }
@@ -117,6 +122,7 @@ func showSetup() {
 		wizard.Do("SetFrameStrata", "FULLSCREEN_DIALOG")
 		wizard.Do("SetScript", "OnHide", func() {
 			if restoreHub && !Call("InCombatLockdown").Has() {
+				details()
 				root.Do("Show")
 			}
 			restoreHub = false
@@ -140,12 +146,28 @@ func showSetup() {
 		wizard.Set("dark", card(395, "dark", L("dark"), L("darkHint")))
 		ink(wizard, "GameFontNormal", 32, 474, 116, 32, "LEFT", L("size"))
 		scaleControls(wizard, 149, 474)
+		wizard.Set("preset", flat(wizard, 415, 474, 171, 32, "", Wrap(func(self V) {
+			if preset == "" {
+				preset = "starter"
+				self.Get("caption").Do("SetText", L("preset"))
+			} else if preset == "starter" {
+				preset = "role"
+				self.Get("caption").Do("SetText", L("role"))
+			} else {
+				preset = ""
+				self.Get("caption").Do("SetText", L("noPreset"))
+			}
+			paint(self, preset != "")
+		})))
 		wizard.Set("dismiss", flat(wizard, 599, 474, 137, 32, L("later"), Wrap(func() { wizard.Do("Hide") })))
 	}
 	if root.Has() && root.Do("IsShown").Has() {
 		restoreHub = true
 		root.Do("Hide")
 	}
+	preset = ""
+	wizard.Get("preset").Get("caption").Do("SetText", L("noPreset"))
+	paint(wizard.Get("preset"), false)
 	staged = scaleValue()
 	wizard.Get("scaleText").Do("SetText", Format("%d%%", staged))
 	current := layoutName()

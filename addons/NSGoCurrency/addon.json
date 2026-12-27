@@ -10,5 +10,6 @@
     "week",
     "near",
     "bag"
-  ]
+  ],
+  "deferred": true
 }

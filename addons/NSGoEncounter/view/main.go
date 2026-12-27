@@ -5,6 +5,7 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 var suite = World.Get("NSGoWoW")
 
 func render(b V, mode string) {
+	b.Get("footer").Invoke(Cat(L("warning"), " · ", state("alerts")), Cat(L("voice"), " · ", state("voice")), L("test"), L("timelineHint"))
 	if mode == "attempts" {
 		db := suite.Get("db").Invoke(Name)
 		if !db.Get("count").Has() {
@@ -34,10 +35,12 @@ func render(b V, mode string) {
 	}
 	ids := Call("C_EncounterTimeline.GetSortedEventList", 9)
 	i := 1
-	for ids.Get(i).Has() {
+	for ids.Has() && ids.Get(i).Has() {
 		id := ids.Get(i)
 		info := Call("C_EncounterTimeline.GetEventInfo", id)
-		b.Get("number").Invoke(info.Get("spellName"), Call("C_EncounterTimeline.GetEventTimeRemaining", id), info.Get("duration"))
+		if info.Has() {
+			b.Get("number").Invoke(info.Get("spellName"), Call("C_EncounterTimeline.GetEventTimeRemaining", id), info.Get("duration"))
+		}
 		i++
 	}
 }
@@ -54,8 +57,13 @@ func record(seconds float64) {
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Tick", 0.5)
+	Private.Set("ActionButton", alertButton)
 	var start V
 	Private.Set("Signal", func(metric string) {
+		if metric == "login" {
+			listen()
+			return
+		}
 		if metric == "start" {
 			start = Call("GetTime")
 		} else if start.Has() {

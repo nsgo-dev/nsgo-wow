@@ -61,7 +61,11 @@ func command(meta, callback V) {
 func start(meta V, implementation V, program V) {
 	id := Text(meta.Get("id"))
 	meta.Set("messages", implementation.Get("messages"))
+	meta.Set("count", implementation.Get("Count"))
 	meta.Set("category", implementation.Get("messages").Get("category"))
+	if implementation.Get("deferred").Has() {
+		meta.Set("view", implementation)
+	}
 	registry.Set(id, meta)
 	Call("table.insert", order, id)
 

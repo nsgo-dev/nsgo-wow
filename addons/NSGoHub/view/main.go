@@ -60,6 +60,20 @@ func showOptions(kind string) {
 }
 func action(kind, arg string) {
 	if kind == "pause" {
+		// Never load options for a combat event. Dismiss the dashboard
+		// without reopening it when combat ends.
+		panel := World.Get("NSGoHubPanel")
+		if panel.Has() {
+			panel.Do("Hide")
+		}
+		sidebar := World.Get("NSGoHubDarkPanel")
+		if sidebar.Has() {
+			sidebar.Do("Hide")
+		}
+		desk := World.Get("NSGoWorkspace")
+		if desk.Has() {
+			desk.Do("Hide")
+		}
 		setup := World.Get("NSGoHubSetup")
 		if setup.Has() && setup.Do("IsShown").Has() {
 			setup.Do("Hide")
@@ -75,7 +89,7 @@ func action(kind, arg string) {
 	}
 	if kind == "welcome" {
 		if !offered {
-			db := World.Get("NSGoRuntimeDB")
+			db := activePrefs()
 			if !db.Has() || (Text(db.Get("layout")) != "classic" && Text(db.Get("layout")) != "dark") {
 				showOptions(kind)
 			}
@@ -89,6 +103,7 @@ func action(kind, arg string) {
 	}
 	if kind == "attach" {
 		attachMenu()
+		restyle()
 		return
 	}
 	if kind == "language" {
@@ -144,4 +159,4 @@ func action(kind, arg string) {
 		Call("print", Format(L("total"), total))
 	}
 }
-func main() { Private.Set("Action", action) }
+func main() { Private.Set("Action", action); World.Get("NSGoWoW").Set("restyle", restyle) }

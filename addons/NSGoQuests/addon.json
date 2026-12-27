@@ -10,5 +10,6 @@
     "watch",
     "done",
     "route"
-  ]
+  ],
+  "deferred": true
 }

@@ -9,5 +9,13 @@
   "empty": "暂无记录，点击添加保存采集点。",
   "listTitle": "地图笔记",
   "description": "点击记录导航。输入 /nspin 45 32 名称 添加坐标。",
-  "category": "地图"
+  "category": "地图",
+  "route": "下一站",
+  "reset": "重新导航",
+  "clearRoute": "结束路线",
+  "treasure": "宝箱",
+  "rare": "稀有怪",
+  "hint": "按保存顺序导航至本区各点",
+  "finish": "路线完成",
+  "blocked": "此地图无法设置导航"
 }

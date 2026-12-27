@@ -5,5 +5,9 @@
   "empty": "目前沒有可見的地圖標記",
   "listTitle": "稀有雷達",
   "description": "顯示用戶端可見的稀有、寶箱和地圖事件，點選導航",
-  "category": "地圖"
+  "category": "地圖",
+  "treasure": "寶箱",
+  "rare": "稀有怪",
+  "reset": "全部標記",
+  "navigate": "點選標記開始導航"
 }

@@ -25,11 +25,24 @@ Open the game’s AddOns list and expand **NSGo Suite**. Keep **[NSGo] Core Libr
 
 On first entry, choose **Classic** for icon tiles or **Sidebar** for a dark settings panel. Existing users with no layout preference also see the chooser. It waits for combat to end. **Decide later** dismisses it until the next login or UI reload.
 
-Both layouts share module settings. Select **Layout** or run `/nswow setup` to revisit the choice. Switch instantly with `/nswow classic` or `/nswow dark`. Layout and scale are account-wide. Individual character settings stay intact. Set the preferred size from 75% to 130% in the chooser. The panel shrinks to fit smaller screens. In Sidebar, scroll to change pages and release the scale slider to resize.
+Both layouts share module settings. Select **Layout** or run `/nswow setup` to revisit the choice. Switch instantly with `/nswow classic` or `/nswow dark`. Layout and scale default to account scope and can be switched to per-character profiles. Individual character settings stay intact. Set the preferred size from 75% to 130% in the chooser. The panel shrinks to fit smaller screens. In Sidebar, scroll to change pages and release the scale slider to resize.
 
-With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`. Filter the left column by category, name or slash command. Selecting a module displays its controls on the right. Use **AddOns** to open the native add-on manager. Press Esc to dismiss the panel.
+With Hub enabled, press **Esc → NSGo Suite** outside combat, or type `/nswow`. Filter by category, name, tool mode or slash command such as `/nsmeter heal`. Both layouts show the active tool mode. Entering combat closes the settings window. Selecting a module displays its controls on the right. Use **AddOns** to open the native add-on manager. Press Esc to dismiss the panel.
 
 Go combines the [observatory painting](internal/skin/observatory.png), original line icons, thumbnails and controls into one 1024 × 512 texture at build time. EveryAPI generated the painting with gpt-image-2 using [this prompt](internal/skin/observatory.txt). Builds need no image service or API credentials. The options component loads its texture, translations and widgets on first use. Keep the `NSGoHub_Options` directory alongside `NSGoHub` when installing an update.
+
+## Profiles and tools in 0.5.0
+
+Keep all 66 folders for a full install. There are 38 modules, a shared runtime and 27 on-demand components. Restart the game after installing the new components. Disabled components can be restored from the game's AddOns list.
+
+- Choose a preset in setup or open **Profiles**. Starter, class, role and exploration presets replace favorites with shortcuts for installed modules. Shortcuts keeps up to eight favorites and eight recently used modules.
+- Pick account or character scope. Export copies a selectable `NS1` code into the input. Import validates the entire code before applying layout, scale, accent, optional game accents and favorites. It excludes spell bindings, history, messages and other private data.
+- The optional game accents add trim to action buttons, portraits, chat windows and tooltips and tint enabled NSGo nameplate percentages. Diagnostics ranks modules by memory including loaded views and marks open windows.
+- In **Cell editor**, select Shift, Ctrl or Alt with either mouse button. Enter a spell ID or 0 to clear. Adjust raid width, height and spacing. The optional icon shows the first harmful aura or the first one the game considers dispellable by the player.
+- `/nsbag` offers a searchable list and a 45-slot icon grid. Filter by name, item ID or type and inspect gear levels. Bank browsing reads accessible character and account tabs while at a bank. It does not move items.
+- `/nsmeter heal` shows current rankings. After combat, choose History and a session, then select a player for available spell details. Switch between totals and rates. History comes from the game.
+- `/nsboss` has optional text alerts and system speech for timeline highlights. Alerts are throttled to one every two seconds. Use Test alert to check speech availability. Both controls start off.
+- `/nsrare zone` filters client markers by type and atlas name. Some markers may not be recognized. `/nspin save` records gathering nodes, rares and treasures. Use Next stop to follow saved points in zone order. Ending the route keeps the current user waypoint. No offline spawn database is included.
 
 ## Languages
 

@@ -9,5 +9,6 @@
     "active",
     "offers",
     "options"
-  ]
+  ],
+  "deferred": true
 }

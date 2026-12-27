@@ -21,7 +21,10 @@ func control(i int, text, command string, highlight bool) {
 	x := 486 + Number((i-1)%2)*189
 	y := 295 + Number(Call("math.floor", (i-1)/2))*41
 	w := 178.0
-	if i >= 7 && selected == "NSGoCell" {
+	if i >= 5 && registry.Get(selected).Has() && registry.Get(selected).Get("mode1").Has() {
+		// The second field ends at 393. Leave a gutter before the mode buttons.
+		y = 405 + Number(Call("math.floor", (i-5)/2))*43
+	} else if i >= 7 && selected == "NSGoCell" {
 		x = 486 + Number((i-7)%3)*125
 		y = 431 + Number(Call("math.floor", (i-7)/3))*44
 		w = 117
@@ -47,16 +50,23 @@ func flag(title string, on bool) string {
 }
 func runControl(b V) {
 	arg := Text(b.Get("arg"))
+	if arg == "@diagnostics" {
+		openDesk(3)
+		return
+	}
 	if arg == "@manage" {
 		manage()
 		return
 	}
-	if arg == "@back" {
+	if arg == "@back" || arg == "@reset" {
 		group = ""
 		page = 0
 		query = ""
 		selected = "home"
 		search.Do("SetText", "")
+		search.Do("ClearFocus")
+		placeholder.Do("Show")
+		root.Get("clearSearch").Do("Hide")
 		draw()
 		return
 	}
@@ -80,8 +90,13 @@ func runControl(b V) {
 	if !meta.Has() {
 		return
 	}
-	if meta.Get("mode1").Has() && arg != "hide" {
-		root.Do("Hide")
+	remember(selected)
+	if meta.Get("mode1").Has() {
+		if arg != "hide" {
+			root.Do("Hide")
+		}
+		meta.Get("execute").Invoke(arg)
+		return
 	}
 	if selected == "NSGoCell" && (arg == "5" || arg == "20" || arg == "40") {
 		root.Do("Hide")
@@ -147,6 +162,7 @@ func usage() {
 	field(3, L("modules"), Format("%.1f KiB", other))
 	control(9, L("refresh"), "@refresh", true)
 	control(10, L("report"), "mem", false)
+	control(11, L("diagnostics"), "@diagnostics", false)
 	status.Do("SetText", Format("NSGo Hub    %.1f KiB", hub))
 }
 func cellToggle(i int, title, command string, enabled bool) {
@@ -179,12 +195,12 @@ func cell() {
 	cellToggle(4, L("percent"), "percent", db.Get("percent").Has())
 	cellToggle(5, L("sort"), "sort", db.Get("sort").Has())
 	control(6, L("reset"), "reset", false)
-	control(7, L("small"), "small", dark && db.Get("scale").Has() && Number(db.Get("scale")) < 1)
-	control(8, L("normal"), "normal", dark && (!db.Get("scale").Has() || Number(db.Get("scale")) == 1))
-	control(9, L("large"), "large", dark && db.Get("scale").Has() && Number(db.Get("scale")) > 1)
-	control(10, Format(L("preview"), 5), "5", !dark)
-	control(11, Format(L("preview"), 20), "20", !dark)
-	control(12, Format(L("preview"), 40), "40", !dark)
+	control(7, L("small"), "small", db.Get("scale").Has() && Number(db.Get("scale")) < 1)
+	control(8, L("normal"), "normal", !db.Get("scale").Has() || Number(db.Get("scale")) == 1)
+	control(9, L("large"), "large", db.Get("scale").Has() && Number(db.Get("scale")) > 1)
+	control(10, Format(L("preview"), 5), "5", false)
+	control(11, Format(L("preview"), 20), "20", false)
+	control(12, Format(L("preview"), 40), "40", false)
 }
 func details() {
 	i := 1
@@ -204,6 +220,23 @@ func details() {
 	if dark {
 		darkSections()
 	}
+	if selected == "empty" {
+		heading.Do("SetText", L("empty"))
+		hint.Do("SetText", L("trySearch"))
+		tab := 1
+		for tab <= 6 {
+			b := tabs.Get(tab)
+			if Text(b.Get("section")) == group {
+				field(1, L("filterGroup"), Text(b.Get("caption").Do("GetText")))
+			}
+			tab++
+		}
+		if query != "" {
+			field(2, L("search"), Text(Call("string.gsub", search.Do("GetText"), "|", "||")))
+		}
+		control(9, L("resetFilters"), "@reset", true)
+		return
+	}
 	if selected == "home" {
 		home()
 		return
@@ -215,9 +248,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("classic"), L("newTiles"))
-		field(2, L("dark"), L("newNav"))
-		field(3, L("setup"), L("newSetup"))
+		field(1, L("quick"), L("newTiles"))
+		field(2, L("diagnostics"), L("newNav"))
+		field(3, L("profiles"), L("newSetup"))
 		control(9, L("back"), "@back", false)
 		return
 	}
@@ -238,25 +271,35 @@ func details() {
 			hint.Do("SetText", about)
 		}
 		field(1, L("launch"), Cat("/", meta.Get("command"), "   ·   v", meta.Get("version")))
+		windows := suite.Get("windows")
+		active := ""
+		title := L("hidden")
+		if windows.Has() && windows.Get(selected).Has() {
+			active = Text(windows.Get(selected).Get("mode"))
+			title = Text(meta.Get("messages").Get(active))
+		}
 		if dark {
-			windows := World.Get("NSGoWoW").Get("windows")
-			if windows.Has() && windows.Get(selected).Has() {
+			if active != "" {
 				field(2, L("window"), L("visible"))
-				field(3, L("activeMode"), Text(meta.Get("messages").Get(windows.Get(selected).Get("mode"))))
+				field(3, L("activeMode"), title)
 			} else {
 				field(2, L("window"), L("hidden"))
 				field(3, L("activeMode"), "—")
 			}
+		} else {
+			field(2, L("activeMode"), title)
 		}
 		i = 1
 		for i <= 4 {
 			mode := meta.Get(Cat("mode", i))
 			if mode.Has() {
-				control(i+4, Text(meta.Get("messages").Get(mode)), Text(mode), i == 1)
+				control(i+4, Text(meta.Get("messages").Get(mode)), Text(mode), Text(mode) == active)
 			}
 			i++
 		}
-		control(9, L("hideWindow"), "hide", false)
+		if active != "" {
+			control(9, L("hideWindow"), "hide", false)
+		}
 		return
 	}
 	if selected == "NSGoCell" {
@@ -275,9 +318,10 @@ func details() {
 		control(8, L("clear"), "clear", false)
 	} else if selected == "NSGoPulse" {
 		db := World.Get("NSGoPulseDB")
-		field(1, L("display"), flag(L("NSGoPulse"), db.Has() && db.Get("visible").Has()))
-		control(5, L("on"), "on", true)
-		control(6, L("off"), "off", false)
+		visible := db.Has() && db.Get("visible").Has()
+		field(1, L("display"), flag(L("NSGoPulse"), visible))
+		control(5, L("on"), "on", visible)
+		control(6, L("off"), "off", !visible)
 		control(7, L("reset"), "reset", false)
 	} else if selected == "NSGoReady" {
 		field(1, L("party"), Text(Call("math.max", 1, Call("GetNumGroupMembers"))))
@@ -296,7 +340,15 @@ func details() {
 			field(2, L("reagents"), Text(Call("C_Container.GetContainerNumFreeSlots", 5)))
 			field(3, L("alert"), L("bagsAlert"))
 		} else {
-			field(1, L("alert"), L("gearAlert"))
+			value := "—"
+			if meta.Get("count").Has() {
+				minimum := Number(meta.Get("count").Invoke("minimum"))
+				if minimum >= 0 {
+					value = Format("%d%%", minimum)
+				}
+			}
+			field(1, L("minimum"), value)
+			field(2, L("alert"), L("gearAlert"))
 		}
 		control(9, L("report"), "", true)
 		control(10, L("refresh"), "@refresh", false)

@@ -6,5 +6,12 @@
   "empty": "沒有符合物品",
   "listTitle": "背包瀏覽",
   "description": "依物品名搜尋，篩選裝備和灰色物品，點選檢視詳情",
-  "category": "日常"
+  "category": "日常",
+  "grid": "圖示網格",
+  "list": "清單",
+  "bank": "銀行倉庫",
+  "bags": "隨身背包",
+  "visit": "請先開啟銀行",
+  "search": "名稱或編號",
+  "clear": "清空搜尋"
 }

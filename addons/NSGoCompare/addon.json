@@ -9,5 +9,6 @@
     "higher",
     "all",
     "lower"
-  ]
+  ],
+  "deferred": true
 }

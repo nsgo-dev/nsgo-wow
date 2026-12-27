@@ -2,7 +2,7 @@
   "title": "NSGo Pins",
   "category": "Map",
   "command": "nspin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Click a saved point to navigate. Use /nspin 45 32 label for custom coordinates.",
   "icon": "INV_Misc_Spyglass_03",
   "modes": [
@@ -10,5 +10,6 @@
     "all",
     "save",
     "remove"
-  ]
+  ],
+  "deferred": true
 }

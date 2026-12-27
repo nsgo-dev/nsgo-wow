@@ -9,5 +9,13 @@
   "empty": "暫無紀錄，點選新增儲存採集點。",
   "listTitle": "地圖筆記",
   "description": "點選紀錄導航。輸入 /nspin 45 32 名稱 新增座標。",
-  "category": "地圖"
+  "category": "地圖",
+  "route": "下一站",
+  "reset": "重新導覽",
+  "clearRoute": "結束路線",
+  "treasure": "寶箱",
+  "rare": "稀有怪",
+  "hint": "按儲存順序導覽至本區各點",
+  "finish": "路線完成",
+  "blocked": "此地圖無法設定導航"
 }

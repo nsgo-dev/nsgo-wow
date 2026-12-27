@@ -22,6 +22,7 @@ type Inputs struct {
 	Config      map[string]string
 	Locales     map[string]map[string]string
 	Parent      string
+	Deferred    string
 }
 type writer struct {
 	strings.Builder
@@ -74,7 +75,11 @@ func (c *Compiler) Compile(dir string, in Inputs) ([]byte, error) {
 	}
 	w := &writer{fs: token.NewFileSet(), in: in}
 	w.t("local", "v_Name", ",", "v_Private", "=", "...", ";")
-	if len(in.Locales) > 0 {
+	if in.Deferred != "" {
+		// The options TOC has a different namespace. Bind the original module's
+		// private table so callbacks see the same Name, events and translations.
+		w.t("v_Name", "=", quote(in.Deferred), ";", "v_Private", "=", "_G", "[", quote("NSGoWoW"), "]", "[", quote("registry"), "]", "[", "v_Name", "]", "[", quote("view"), "]", ";")
+	} else if len(in.Locales) > 0 {
 		w.localize()
 	}
 	var syntax []*ast.File

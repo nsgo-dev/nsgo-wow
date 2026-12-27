@@ -9,5 +9,6 @@
     "inbox",
     "on",
     "off"
-  ]
+  ],
+  "deferred": true
 }

@@ -8,6 +8,20 @@ var events V
 var units = Table()
 var labels = Table()
 
+var theme = "teal"
+var skinned bool
+
+func style(l V) {
+	if !skinned {
+		l.Do("SetTextColor", 1, 1, 1)
+	} else if theme == "violet" {
+		l.Do("SetTextColor", 0.8, 0.69, 1)
+	} else if theme == "gold" {
+		l.Do("SetTextColor", 1, 0.82, 0.44)
+	} else {
+		l.Do("SetTextColor", 0.47, 0.91, 0.84)
+	}
+}
 func update(unit V) {
 	label := units.Get(unit)
 	if label.Has() {
@@ -30,6 +44,7 @@ func attach(unit V) {
 		l.Do("SetPoint", "BOTTOM", plate, "TOP", 0, 1)
 		labels.Set(plate, l)
 	}
+	style(labels.Get(plate))
 	units.Set(unit, labels.Get(plate))
 	update(unit)
 	labels.Get(plate).Do("Show")
@@ -94,6 +109,18 @@ func render(b V, mode string) {
 	}
 }
 func main() {
+	suite.Set("plateTheme", func(key string, enabled bool) {
+		theme = key
+		skinned = enabled
+		i := 1
+		for i <= 60 {
+			label := units.Get(Cat("nameplate", i))
+			if label.Has() {
+				style(label)
+			}
+			i++
+		}
+	})
 	Private.Set("Render", render)
 	Private.Set("Signal", func(task string) {
 		if World.Get(Cat(Name, "DB")).Has() && World.Get(Cat(Name, "DB")).Get("enabled").Has() {

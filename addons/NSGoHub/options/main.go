@@ -3,7 +3,9 @@ package main
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 var cfg = Config()
-var registry = World.Get("NSGoWoW").Get("registry")
+var suite = World.Get("NSGoWoW")
+var registry = suite.Get("registry")
+var indexed = 0
 var catalog V
 var root V
 var tiles = Table()
@@ -62,11 +64,33 @@ func add(id, name, command, icon, section string) {
 	item.Set("command", command)
 	item.Set("section", section)
 	item.Set("icon", Number(icon))
-	item.Set("terms", Call("string.lower", Cat(name, " ", id, " ", command, " ", section)))
+	terms := Cat(name, " ", id, " ", command, " ", section)
+	meta := registry.Get(id)
+	if meta.Has() {
+		terms = Cat(terms, " ", meta.Get("category"))
+		i := 1
+		for i <= 4 {
+			mode := meta.Get(Cat("mode", i))
+			if mode.Has() {
+				terms = Cat(terms, " ", command, " ", mode, " ", meta.Get("messages").Get(mode))
+			}
+			i++
+		}
+	}
+	item.Set("terms", Call("string.lower", terms))
 	names.Set(id, item)
 	Call("table.insert", items, item)
 }
 func populate() {
+	// Registration order is append-only. Both layouts share the same
+	// search index, including modules added after the first open.
+	order := suite.Get("order")
+	if items.Get(1).Has() && !order.Get(indexed+1).Has() {
+		return
+	}
+	for order.Get(indexed + 1).Has() {
+		indexed++
+	}
 	items = Table()
 	add("home", L("general"), "/nswow", "0", "UI")
 	appendCategory(false)
@@ -104,14 +128,16 @@ func choose(b V) { selectItem(Text(b.Get("id"))) }
 func selectItem(id string) {
 	search.Do("ClearFocus")
 	selected = id
+	remember(id)
 	draw()
 }
 func draw() {
+	filter := Text(Call("string.match", query, "^%s*(.-)%s*$"))
 	total := 0
 	i := 1
 	for items.Get(i).Has() {
 		item := items.Get(i)
-		if (group == "" || Text(item.Get("section")) == group) && (query == "" || Call("string.find", item.Get("terms"), query, 1, true).Has()) {
+		if (group == "" || Text(item.Get("section")) == group) && (filter == "" || Call("string.find", item.Get("terms"), filter, 1, true).Has()) {
 			total++
 			matches.Set(total, item)
 			if locate && Text(item.Get("id")) == selected {
@@ -149,7 +175,7 @@ func draw() {
 		if total > 0 {
 			selected = Text(matches.Get(page*perPage + 1).Get("id"))
 		} else {
-			selected = "home"
+			selected = "empty"
 		}
 	}
 	i = 1
@@ -178,6 +204,7 @@ func draw() {
 	}
 	next.Do("SetEnabled", Number(page+1) < pages)
 	pager.Do("SetText", Format("%d  /  %d", page+1, pages))
+	updatePin()
 	details()
 }
 func manage() {
@@ -255,6 +282,12 @@ func activate(sidebar bool) {
 }
 func toggle(list V, kind string) {
 	catalog = list
+	if desk.Has() && desk.Do("IsShown").Has() {
+		desk.Do("Hide")
+		if kind == "toggle" {
+			return
+		}
+	}
 	if kind == "setup" || kind == "welcome" {
 		showSetup()
 		return
@@ -283,4 +316,11 @@ func showHub() {
 	draw()
 	root.Do("Show")
 }
-func main() { World.Set(Name, toggle) }
+func main() {
+	World.Set(Name, toggle)
+	suite.Set("boardChanged", func(id string) {
+		if selected == id && root.Has() && root.Do("IsShown").Has() {
+			details()
+		}
+	})
+}

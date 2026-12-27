@@ -8,5 +8,6 @@
   "modes": [
     "target",
     "pull"
-  ]
+  ],
+  "deferred": true
 }

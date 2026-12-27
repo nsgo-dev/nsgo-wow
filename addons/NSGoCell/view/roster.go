@@ -137,6 +137,15 @@ func draw() {
 		return
 	}
 	redraw = false
+	if db.Get("auras").Has() && !db.Get("hidden").Has() {
+		if !events.Get("tracksAuras").Has() {
+			events.Do("RegisterEvent", "UNIT_AURA")
+			events.Set("tracksAuras", true)
+		}
+	} else if events.Get("tracksAuras").Has() {
+		events.Do("UnregisterEvent", "UNIT_AURA")
+		events.Set("tracksAuras", nil)
+	}
 	if db.Get("hidden").Has() {
 		if root.Has() {
 			root.Do("Hide")
@@ -155,6 +164,18 @@ func draw() {
 	width := Number(cfg.Get(Cat(prefix, "width")))
 	height := Number(cfg.Get(Cat(prefix, "height")))
 	gap := Number(cfg.Get(Cat(prefix, "gap")))
+	if db.Get("width").Has() {
+		width = Number(db.Get("width"))
+		if !raid {
+			width = Number(Call("math.max", 164, width))
+		}
+	}
+	if db.Get("height").Has() {
+		height = Number(db.Get("height"))
+	}
+	if db.Get("gap").Has() {
+		gap = Number(db.Get("gap"))
+	}
 	left := Number(cfg.Get(Cat(prefix, "x")))
 	top := Number(cfg.Get(Cat(prefix, "y")))
 	start := top + Number(cfg.Get(Cat(prefix, "head"))) + gap
@@ -239,6 +260,9 @@ func flush(self V) {
 			refresh(f, Number(f.Get("dirty")))
 			f.Set("dirty", nil)
 		}
+		if f.Get("auraDirty").Has() {
+			aura(f, f.Get("token"))
+		}
 		i++
 	}
 }
@@ -252,6 +276,14 @@ func onEvent(self V, event string, unit V) {
 			return
 		}
 		mask := Number(masks.Get(event))
+		if mask == 5 {
+			if !db.Get("auras").Has() {
+				return
+			}
+			f.Set("auraDirty", true)
+			schedule()
+			return
+		}
 		if mask == 2 && !db.Get("power").Has() {
 			return
 		}

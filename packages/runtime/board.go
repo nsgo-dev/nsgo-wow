@@ -21,14 +21,16 @@ func clock(seconds float64) string {
 	n := Number(Call("math.abs", seconds))
 	return Format("%02d:%02d", Call("math.floor", n/60), Call("math.fmod", n, 60))
 }
-func waypoint(id, x, y V) {
+func waypoint(id, x, y V) bool {
 	if Call("InCombatLockdown").Has() || !safe(id) || !safe(x) || !safe(y) || !id.Has() || !x.Has() || !y.Has() {
-		return
+		return false
 	}
-	if Call("C_Map.CanSetUserWaypointOnMap", id).Has() {
+	if World.Get("C_Map").Get("CanSetUserWaypointOnMap").Has() && Call("C_Map.CanSetUserWaypointOnMap", id).Has() {
 		Call("C_Map.SetUserWaypoint", Call("UiMapPoint.CreateFromCoordinates", id, x, y))
 		Call("C_SuperTrack.SetSuperTrackedUserWaypoint", true)
+		return true
 	}
+	return false
 }
 func textAt(parent V, x, y, width float64, align string) V {
 	t := parent.Do("CreateFontString", nil, "OVERLAY", "GameFontHighlight")
@@ -66,6 +68,12 @@ func addRow(b, label, value, token, maximum V, numeric bool) {
 		return
 	}
 	row := b.Get("rows").Get(pos)
+	if row.Get("icon").Has() && row.Get("icon").Do("IsShown").Has() {
+		row.Get("icon").Do("Hide")
+		row.Get("left").Do("ClearAllPoints")
+		row.Get("left").Do("SetPoint", "TOPLEFT", 5, 0)
+		row.Get("left").Do("SetWidth", 212)
+	}
 	row.Set("token", token)
 	row.Get("hover").Do("SetShown", token.Has() && b.Get("pick").Has())
 	row.Get("left").Do("SetText", label)
@@ -96,13 +104,14 @@ func refreshBoard(b V) {
 	b.Set("n", 0)
 	b.Get("render").Invoke(b, b.Get("mode"))
 	n := Number(b.Get("n"))
-	if n <= Number(b.Get("page"))*9 && Number(b.Get("page")) > 0 {
+	limit := Number(b.Get("limit"))
+	if n <= Number(b.Get("page"))*limit && Number(b.Get("page")) > 0 {
 		b.Set("page", 0)
 		b.Set("n", 0)
 		b.Get("render").Invoke(b, b.Get("mode"))
 		n = Number(b.Get("n"))
 	}
-	start := Number(b.Get("page")) * 9
+	start := Number(b.Get("page")) * limit
 	i := n - start + 1
 	for i <= 9 {
 		r := b.Get("rows").Get(i)
@@ -116,8 +125,8 @@ func refreshBoard(b V) {
 	}
 	b.Get("empty").Do("SetShown", n == 0)
 	b.Get("prev").Do("SetEnabled", start > 0)
-	b.Get("next").Do("SetEnabled", n > start+9)
-	b.Get("pager").Do("SetText", Format("%d / %d", Number(b.Get("page"))+1, Call("math.max", 1, Call("math.ceil", n/9))))
+	b.Get("next").Do("SetEnabled", n > start+limit)
+	b.Get("pager").Do("SetText", Format("%d / %d", Number(b.Get("page"))+1, Call("math.max", 1, Call("math.ceil", n/limit))))
 }
 func stopBoard(b V) {
 	if b.Get("cancel").Has() {
@@ -128,8 +137,18 @@ func stopBoard(b V) {
 		b.Set("ticker", nil)
 	}
 }
+
+// Notify only on mode/visibility changes, never on a data refresh or tick.
+func boardChanged(id V) {
+	if suite.Get("boardChanged").Has() {
+		suite.Get("boardChanged").Invoke(id)
+	}
+}
 func changeMode(b V, mode string) {
 	stopBoard(b)
+	if b.Get("switch").Has() {
+		b.Get("switch").Invoke(b, mode)
+	}
 	b.Set("mode", mode)
 	b.Set("page", 0)
 	i := 1
@@ -154,11 +173,12 @@ func changeMode(b V, mode string) {
 			}
 		}))
 	}
+	boardChanged(b.Get("owner"))
 }
 func rowClick(self V) {
 	b := self.Do("GetParent")
 	if !Call("InCombatLockdown").Has() && b.Get("pick").Has() && self.Get("token").Has() {
-		b.Get("pick").Invoke(self.Get("token"), b.Get("mode"))
+		b.Get("pick").Invoke(self.Get("token"), b.Get("mode"), b)
 		refreshBoard(b)
 	}
 }
@@ -173,11 +193,17 @@ func releaseBoard(b V) {
 	}
 	stopBoard(b)
 	b.Do("UnregisterAllEvents")
-	windows.Set(b.Get("owner"), nil)
+	owner := b.Get("owner")
+	windows.Set(owner, nil)
 	b.Set("owner", nil)
 	if b.Do("IsShown").Has() {
 		b.Do("Hide")
 	}
+	if b.Get("release").Has() {
+		b.Get("release").Invoke(b)
+		b.Set("release", nil)
+	}
+	clearExtras(b)
 	b.Set("render", nil)
 	b.Set("pick", nil)
 	b.Set("cancel", nil)
@@ -193,6 +219,7 @@ func releaseBoard(b V) {
 	}
 	b.Set("free", spare)
 	spare = b
+	boardChanged(owner)
 }
 
 func allocateBoard() V {
@@ -260,7 +287,15 @@ func allocateBoard() V {
 	b.Set("next", tool(b, 126, y, 40, ">", Wrap(func() { b.Set("page", Number(b.Get("page"))+1); refreshBoard(b) })))
 	b.Set("reload", tool(b, 194, y, 172, "", Wrap(func() { refreshBoard(b) })))
 	b.Set("row", func(label, value, token V) { addRow(b, label, value, token, Wrap(nil), false) })
-	b.Set("number", func(label, value, maximum V) { addRow(b, label, value, Wrap(nil), maximum, true) })
+	b.Set("number", func(label, value, maximum, token V) { addRow(b, label, value, token, maximum, true) })
+	b.Set("icon", func(texture V) { itemIcon(b, texture) })
+	b.Set("footer", func(a, c, d, note V) {
+		extra := b.Get("extras")
+		extra.Get(1).Get("label").Do("SetText", a)
+		extra.Get(2).Get("label").Do("SetText", c)
+		extra.Get(3).Get("label").Do("SetText", d)
+		b.Get("note").Do("SetText", note)
+	})
 	return b
 }
 func createBoard(meta, impl V) V {
@@ -271,7 +306,10 @@ func createBoard(meta, impl V) V {
 	} else {
 		b = allocateBoard()
 	}
+	b.Set("limit", 9)
 	b.Set("owner", meta.Get("id"))
+	b.Set("release", impl.Get("Release"))
+	bindExtras(b, impl)
 	if impl.Get("events").Has() {
 		index := 1
 		for impl.Get("events").Get(index).Has() {
@@ -313,6 +351,15 @@ func openBoard(meta, impl V, arg string) {
 		}
 		return
 	}
+	if impl.Get("deferred").Has() && !impl.Get("Render").Has() {
+		opt := Cat(id, "_Options")
+		Call("C_AddOns.LoadAddOn", opt)
+		if !impl.Get("Render").Has() {
+			Call("print", Cat("NSGo  ", opt, "  ", meta.Get("messages").Get("loadFailure")))
+			return
+		}
+		World.Set(opt, true)
+	}
 	if !b.Has() {
 		b = createBoard(meta, impl)
 		windows.Set(id, b)
@@ -329,6 +376,9 @@ func openBoard(meta, impl V, arg string) {
 	b.Set("query", "")
 	if arg != "" && arg != mode {
 		b.Set("query", arg)
+	}
+	if b.Get("filter").Has() {
+		b.Get("edit").Do("SetText", b.Get("query"))
 	}
 	changeMode(b, mode)
 }

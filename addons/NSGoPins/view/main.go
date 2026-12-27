@@ -41,10 +41,17 @@ func current(label string) {
 }
 func render(b V, mode string) {
 	id := Call("C_Map.GetBestMapForUnit", "player")
+	note := L("hint")
+	if b.Get("routeNote").Has() && b.Get("zone") == id {
+		note = Text(b.Get("routeNote"))
+	}
+	b.Get("footer").Invoke(L("route"), L("reset"), L("clearRoute"), note)
 	if mode == "save" {
 		b.Get("row").Invoke(L("here"), "+", Call("GetZoneText"))
 		b.Get("row").Invoke(L("herb"), "+", L("herb"))
 		b.Get("row").Invoke(L("ore"), "+", L("ore"))
+		b.Get("row").Invoke(L("rare"), "+", L("rare"))
+		b.Get("row").Invoke(L("treasure"), "+", L("treasure"))
 		return
 	}
 	q := b.Get("query")
@@ -102,4 +109,6 @@ func pick(key V, mode string) {
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
+	Private.Set("Release", endRoute)
+	Private.Set("ActionButton", route)
 }

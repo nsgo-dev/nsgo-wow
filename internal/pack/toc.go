@@ -41,6 +41,14 @@ func (b *Builder) toc(f Files, id, version, icon string, listing map[string]list
 			case "zhTW":
 				label = "選項"
 			}
+			if b.Addons[strings.TrimSuffix(id, "_Options")].Deferred {
+				label = "On demand"
+				if locale == "zhCN" {
+					label = "按需加载"
+				} else if locale == "zhTW" {
+					label = "按需載入"
+				}
+			}
 			title += " |cff9baec2(" + label + ")|r"
 		}
 		if id == Runtime || b.Addons[id].Catalog {

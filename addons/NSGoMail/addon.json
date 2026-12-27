@@ -10,5 +10,6 @@
     "urgent",
     "items",
     "cod"
-  ]
+  ],
+  "deferred": true
 }

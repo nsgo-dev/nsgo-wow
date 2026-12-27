@@ -4,5 +4,13 @@
   "attempts": "Attempts",
   "empty": "Waiting for an encounter",
   "attempt": "Attempt %d",
-  "listTitle": "Boss timers"
+  "listTitle": "Boss timers",
+  "notice": "Mechanic incoming",
+  "voice": "Voice",
+  "warning": "Alerts",
+  "test": "Test alert",
+  "timelineHint": "Alerts follow the game timeline highlights",
+  "noVoice": "No voice available. Text alerts only.",
+  "on": "On",
+  "off": "Off"
 }
