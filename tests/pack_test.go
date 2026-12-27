@@ -68,6 +68,10 @@ func TestDistributions(t *testing.T) {
 						t.Fatal("missing", line)
 					}
 				}
+			} else if path == "NSGoHub_Options/Suite.tga" {
+				if !slices.Contains(selected, "NSGoHub") || len(data) != 18+1024*512*4 || data[2] != 2 || data[16] != 32 {
+					t.Fatal("invalid Hub texture")
+				}
 			} else {
 				t.Fatal(path)
 			}

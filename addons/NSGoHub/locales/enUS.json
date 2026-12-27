@@ -1,14 +1,10 @@
 {
   "unloaded": "Not loaded",
-  "footer": "%d add-ons    Page %d    /nswow mem",
-  "title": "Add-ons",
-  "close": "Close",
-  "open": "Open",
-  "prev": "Prev",
-  "next": "Next",
   "noPanel": "Could not open the panel. Try /nswow list.",
   "noMemory": "Memory usage is unavailable.",
   "total": "NSGo total  %.1f KiB",
   "apply": "Language preference saved. Use /reload to apply.",
-  "listTitle": "Control Center"
+  "listTitle": "Control Center",
+  "suite": "NSGo Suite",
+  "combat": "Open the suite after combat."
 }

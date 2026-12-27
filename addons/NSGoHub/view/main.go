@@ -32,6 +32,10 @@ func discover() {
 	}
 }
 func action(kind, arg string) {
+	if kind == "attach" {
+		attachMenu()
+		return
+	}
 	if kind == "language" {
 		db := World.Get("NSGoRuntimeDB")
 		if !db.Has() {
@@ -48,13 +52,13 @@ func action(kind, arg string) {
 	}
 	discover()
 	total := 0.0
-	if kind == "toggle" {
+	if kind == "toggle" || kind == "open" {
 		opt := Cat(Name, "_Options")
 		if !World.Get(opt).Has() {
 			Call("C_AddOns.LoadAddOn", opt)
 		}
 		if World.Get(opt).Has() {
-			World.Get(opt).Invoke(catalog)
+			World.Get(opt).Invoke(catalog, kind == "open")
 		} else {
 			Call("print", L("noPanel"))
 		}

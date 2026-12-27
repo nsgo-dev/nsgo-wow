@@ -16,6 +16,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo-luavm"
 	"github.com/nsgo-dev/nsgo-wow/internal/lower"
+	"github.com/nsgo-dev/nsgo-wow/internal/skin"
 	"github.com/nsgo-dev/nsgo-wow/packages/grid"
 )
 
@@ -239,7 +240,24 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	b.toc(f, id, a.Version, a.Icon, listing, fmt.Sprintf("## Dependencies: %s\n## SavedVariablesPerCharacter: %sDB\n", strings.Join(deps, ", "), id), "View.lua", "Program.lua")
 	if _, err = os.Stat(filepath.Join(dir, "options")); err == nil {
 		opt := id + "_Options"
-		data, err := b.compiler.Compile(filepath.Join(dir, "options"), lower.Inputs{Config: cfg, Locales: locales, Parent: id})
+		inputs := lower.Inputs{Config: cfg, Locales: locales, Parent: id}
+		if id == "NSGoHub" {
+			// Defer the full Hub vocabulary to the same on-demand boundary as its widgets.
+			panelLocales, _, err := loadLocales(filepath.Join(dir, "options"), a)
+			if err != nil {
+				return nil, err
+			}
+			inputs.Locales = panelLocales
+			inputs.Parent = ""
+			f[opt+"/Suite.tga"] = skin.Atlas()
+			cfg["version"] = b.Version
+			for _, other := range b.IDs {
+				module := b.Addons[other]
+				cfg[other+"Icon"] = module.Icon
+				cfg[other+"Group"] = module.Category
+			}
+		}
+		data, err := b.compiler.Compile(filepath.Join(dir, "options"), inputs)
 		if err != nil {
 			return nil, err
 		}

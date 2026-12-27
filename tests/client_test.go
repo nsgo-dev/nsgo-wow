@@ -70,13 +70,15 @@ func (c *client) cmd(id, arg string) {
 func (c *client) mock() {
 	noop := c.result()
 	methods := c.NewTable()
-	for _, key := range strings.Fields("SetText SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
+	for _, key := range strings.Fields("SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
 		methods.RawSetString(key, noop)
 	}
 	mt := c.NewTable()
 	mt.RawSetString("__index", methods)
 	object := func() *lua.LTable { f := c.NewTable(); c.SetMetatable(f, mt); return f }
 	child := c.fn(func(l *lua.LState) int { l.Push(object()); return 1 })
+	methods.RawSetString("GetText", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("text")); return 1 }))
+	methods.RawSetString("SetText", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSetString("text", l.Get(2)); return 0 }))
 	methods.RawSetString("CreateTexture", child)
 	methods.RawSetString("CreateFontString", child)
 	methods.RawSetString("GetFont", c.result(lua.LString("font")))
@@ -102,7 +104,15 @@ func (c *client) mock() {
 	methods.RawSetString("IsShown", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("shown")); return 1 }))
 	c.SetGlobal("UIParent", object())
 	c.SetGlobal("SlashCmdList", c.NewTable())
-	c.SetGlobal("CreateFrame", c.fn(func(l *lua.LState) int { f := object(); c.frames = append(c.frames, f); l.Push(f); return 1 }))
+	c.SetGlobal("CreateFrame", c.fn(func(l *lua.LState) int {
+		f := object()
+		if l.Get(2) != lua.LNil {
+			l.SetGlobal(l.CheckString(2), f)
+		}
+		c.frames = append(c.frames, f)
+		l.Push(f)
+		return 1
+	}))
 	c.SetGlobal("geterrorhandler", c.result(c.fn(func(l *lua.LState) int { c.t.Error(l.Get(1)); return 0 })))
 	c.SetGlobal("print", c.fn(func(l *lua.LState) int { c.messages = append(c.messages, l.Get(1).String()); return 0 }))
 	c.SetGlobal("InCombatLockdown", c.fn(func(l *lua.LState) int { l.Push(lua.LBool(c.combat)); return 1 }))
@@ -347,5 +357,161 @@ func TestClientLocale(t *testing.T) {
 				t.Fatal("failed to restore client locale")
 			}
 		})
+	}
+}
+
+func TestGameMenu(t *testing.T) {
+	b := builder(t)
+	files, err := b.Files([]string{"NSGoHub"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := &client{LState: lua.NewState(), t: t, files: files}
+	defer c.Close()
+	c.mock()
+	menu := c.NewTable()
+	c.SetGlobal("GameMenuFrame", menu)
+	menu.RawSetString("MarkDirty", c.result())
+	first := c.NewTable()
+	first.RawSetString("layoutIndex", lua.LNumber(-800))
+	children := c.NewTable()
+	children.Append(first)
+	menu.RawSetString("GetLayoutChildren", c.result(children))
+	c.SetGlobal("GetLocale", c.result(lua.LString("zhCN")))
+	hidden := false
+	c.SetGlobal("HideUIPanel", c.fn(func(l *lua.LState) int { hidden = l.Get(1) == menu; return 0 }))
+	c.load(pack.Runtime)
+	c.load("NSGoHub")
+	c.event("PLAYER_LOGIN")
+	button := c.GetGlobal("NSGoSuiteMenuButton")
+	if button == lua.LNil || c.GetField(button, "layoutIndex") != lua.LNumber(-801) || !strings.Contains(c.GetField(button, "text").String(), "NSGo 整合包") {
+		t.Fatal("menu entry", button)
+	}
+	c.event("PLAYER_ENTERING_WORLD")
+	if len(c.frames) != 2 || c.GetGlobal("NSGoHub_Options") != lua.LNil {
+		t.Fatal("duplicate button or eager load")
+	}
+	c.combat = true
+	c.call(c.GetField(button, "OnClick"), button)
+	if hidden || c.GetGlobal("NSGoHub_Options") != lua.LNil {
+		t.Fatal("menu action in combat")
+	}
+	c.combat = false
+	c.call(c.GetField(button, "OnClick"), button)
+	if !hidden || c.GetGlobal("NSGoHub_Options") == lua.LNil {
+		t.Fatal("did not open Hub")
+	}
+}
+
+func TestHubControls(t *testing.T) {
+	b := builder(t)
+	files, err := b.Files(b.IDs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := &client{LState: lua.NewState(), t: t, files: files, durability: 80, slots: 4}
+	defer c.Close()
+	c.mock()
+	c.SetGlobal("UISpecialFrames", c.NewTable())
+	c.SetGlobal("AddonList", c.NewTable())
+	managed := false
+	c.SetGlobal("ShowUIPanel", c.fn(func(l *lua.LState) int { managed = l.Get(1) == c.GetGlobal("AddonList"); return 0 }))
+	c.load(pack.Runtime)
+	for _, id := range b.IDs {
+		c.load(id)
+	}
+	c.event("PLAYER_LOGIN")
+	c.cmd("Hub", "")
+	find := func(field, value string) *lua.LTable {
+		for _, f := range c.frames {
+			if f.RawGetString("shown") == lua.LFalse {
+				continue
+			}
+			if field == "caption" {
+				if v, ok := f.RawGetString(field).(*lua.LTable); ok && v.RawGetString("text").String() == value {
+					return f
+				}
+			} else if f.RawGetString(field).String() == value {
+				return f
+			}
+		}
+		return nil
+	}
+	click := func(field, value string) {
+		t.Helper()
+		f := find(field, value)
+		if f == nil {
+			t.Fatalf("missing %s %q", field, value)
+		}
+		c.call(f.RawGetString("OnClick"), f)
+	}
+	var edit *lua.LTable
+	for _, f := range c.frames {
+		if f.RawGetString("OnTextChanged") != lua.LNil {
+			edit = f
+			break
+		}
+	}
+	if edit == nil {
+		t.Fatal("missing search")
+	}
+	search := func(s string) {
+		edit.RawSetString("text", lua.LString(s))
+		c.call(edit.RawGetString("OnTextChanged"), edit)
+	}
+	search("/NSCELL")
+	if find("id", "NSGoCell") == nil || find("id", "NSGoBags") != nil {
+		t.Fatal("command filter")
+	}
+	search("[")
+	if find("id", "NSGoCell") != nil {
+		t.Fatal("literal search")
+	}
+	search("")
+	click("section", "Group")
+	if find("id", "NSGoCell") == nil || find("id", "NSGoMap") != nil {
+		t.Fatal("group filter")
+	}
+	click("id", "NSGoCell")
+	click("arg", "lock")
+	if c.GetField(c.GetGlobal("NSGoCellDB"), "lock") != lua.LTrue {
+		t.Fatal("lock")
+	}
+	c.combat = true
+	click("arg", "lock")
+	c.combat = false
+	if c.GetField(c.GetGlobal("NSGoCellDB"), "lock") != lua.LTrue {
+		t.Fatal("combat")
+	}
+	click("arg", "40")
+	if c.GetField(c.GetGlobal("NSGoHubPanel"), "shown") != lua.LFalse || c.GetGlobal("NSGoCell_Options") == lua.LNil {
+		t.Fatal("preview")
+	}
+	c.cmd("Cell", "live")
+	c.cmd("Hub", "")
+	click("section", "")
+	click("id", "NSGoMap")
+	click("arg", "save")
+	if c.GetGlobal("NSGoMapDB") == lua.LNil {
+		t.Fatal("save")
+	}
+	click("id", "NSGoPulse")
+	click("arg", "on")
+	click("arg", "off")
+	if c.starts != 1 || c.cancels != 1 {
+		t.Fatal("pulse")
+	}
+	for _, id := range []string{"NSGoBags", "NSGoGear", "NSGoReady", "memory", "home"} {
+		click("id", id)
+	}
+	click("arg", "lang zhTW")
+	if c.GetField(c.GetGlobal("NSGoRuntimeDB"), "language").String() != "zhTW" {
+		t.Fatal("language")
+	}
+	click("caption", "What's new")
+	click("arg", "@back")
+	click("caption", "AddOns")
+	if !managed {
+		t.Fatal("native add-on manager")
 	}
 }

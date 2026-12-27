@@ -17,4 +17,10 @@ func command(arg string) {
 	}
 	api.Print("/nswow [list | mem]    /nswow lang [auto | enUS | zhCN | zhTW]")
 }
-func main() { api.Slash(command) }
+func attach() { api.Action("attach", "") }
+func main() {
+	api.Slash(command)
+	api.On("PLAYER_LOGIN", attach)
+	api.On("PLAYER_ENTERING_WORLD", attach)
+	api.On("PLAYER_REGEN_ENABLED", attach)
+}
