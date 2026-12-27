@@ -1,0 +1,12 @@
+{
+  "level": "Item level",
+  "wear": "Durability",
+  "stats": "Stats",
+  "avg": "Equipped item level",
+  "crit": "Crit",
+  "haste": "Haste",
+  "mastery": "Mastery",
+  "armor": "Armor",
+  "empty": "No data yet",
+  "listTitle": "Equipment stats"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "Status",
+  "on": "Enable",
+  "off": "Disable",
+  "hp": "HP overlay",
+  "count": "Visible plates",
+  "empty": "No data yet",
+  "listTitle": "Nameplates"
+}

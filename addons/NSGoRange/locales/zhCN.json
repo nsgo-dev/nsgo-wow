@@ -1,0 +1,11 @@
+{
+  "check": "指定法术",
+  "party": "小队",
+  "empty": "输入 /nsrange 加法术 ID。",
+  "yes": "范围内",
+  "no": "超出范围",
+  "unknown": "无法判断",
+  "listTitle": "技能距离",
+  "description": "输入 /nsrange 法术ID 检查目标及焦点的技能距离",
+  "category": "战斗"
+}

@@ -1,0 +1,10 @@
+{
+  "damage": "伤害",
+  "heal": "治疗",
+  "interrupt": "打断",
+  "overall": "全程伤害",
+  "empty": "暂无记录，请检查系统伤害统计开关。",
+  "listTitle": "战斗统计",
+  "description": "当前伤害、治疗、打断和全程伤害排名",
+  "category": "战斗"
+}

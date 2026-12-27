@@ -1,0 +1,11 @@
+{
+  "balance": "收支",
+  "history": "明細",
+  "cash": "目前餘額",
+  "income": "累計收入",
+  "cost": "累計支出",
+  "empty": "暫無資料",
+  "listTitle": "金幣帳本",
+  "description": "角色餘額、收入、支出與最近 40 筆變動",
+  "category": "日常"
+}

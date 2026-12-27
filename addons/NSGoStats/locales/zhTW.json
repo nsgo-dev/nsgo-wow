@@ -1,0 +1,14 @@
+{
+  "level": "裝等",
+  "wear": "耐久",
+  "stats": "屬性",
+  "avg": "已裝備裝等",
+  "crit": "致命一擊",
+  "haste": "加速",
+  "mastery": "精通",
+  "armor": "護甲",
+  "empty": "暫無資料",
+  "listTitle": "裝備屬性",
+  "description": "逐件檢視裝等、耐久、副屬性和基本屬性",
+  "category": "介面"
+}

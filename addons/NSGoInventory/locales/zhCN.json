@@ -1,0 +1,10 @@
+{
+  "all": "全部",
+  "gear": "装备",
+  "junk": "灰色",
+  "reagent": "材料包",
+  "empty": "没有匹配物品",
+  "listTitle": "背包浏览",
+  "description": "按物品名搜索，筛选装备和灰色物品，点击查看详情",
+  "category": "日常"
+}

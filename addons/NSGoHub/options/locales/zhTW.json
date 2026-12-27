@@ -46,9 +46,6 @@
   "normal": "標準框架",
   "large": "大型框架",
   "preview": "預覽 %d 人",
-  "newMenu": "從 ESC 主選單直接開啟整合包",
-  "newSearch": "依名稱或指令搜尋功能",
-  "newManager": "直接開啟遊戲插件列表",
   "back": "返回",
   "saved": "已儲存的位置",
   "location": "目前位置",
@@ -66,5 +63,12 @@
   "bagsAlert": "一般背包剩餘空間不足 5 格",
   "gearAlert": "任一裝備耐久度低於 20%",
   "simplified": "簡體中文",
-  "traditional": "繁體中文"
+  "traditional": "繁體中文",
+  "combatTab": "戰鬥增強",
+  "mapTab": "地圖任務",
+  "launch": "快捷指令",
+  "hideWindow": "關閉工具",
+  "newCombat": "戰鬥統計、首領時間軸、傳奇鑰石計時",
+  "newDaily": "背包搜尋、拍賣追蹤和製造訂單",
+  "newMap": "任務追蹤、自訂導航點和稀有目標"
 }

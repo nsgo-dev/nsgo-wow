@@ -1,0 +1,10 @@
+{
+  "diff": "Changes",
+  "layout": "All slots",
+  "save": "Snapshot",
+  "snapshot": "Save current layout",
+  "slot": "Bar %d · %d",
+  "empty": "No changes or no saved snapshot",
+  "blocked": "Unavailable in combat",
+  "listTitle": "Action bars"
+}

@@ -1,0 +1,9 @@
+{
+  "balance": "Balance",
+  "history": "History",
+  "cash": "Gold on hand",
+  "income": "Income",
+  "cost": "Spent",
+  "empty": "No data yet",
+  "listTitle": "Gold ledger"
+}

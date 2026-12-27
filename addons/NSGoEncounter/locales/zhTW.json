@@ -1,0 +1,10 @@
+{
+  "timeline": "時間軸",
+  "boss": "首領血量",
+  "attempts": "嘗試紀錄",
+  "empty": "等待首領戰鬥",
+  "attempt": "第 %d 次",
+  "listTitle": "首領計時",
+  "description": "首領時間軸、生命值與戰鬥計時",
+  "category": "戰鬥"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "狀態",
+  "on": "啟用",
+  "off": "停用",
+  "summary": "物品詳情",
+  "level": "物品等級",
+  "owned": "持有數量",
+  "empty": "暫無資料",
+  "listTitle": "物品提示",
+  "description": "可在物品提示顯示編號、物品等級和持有數量",
+  "category": "介面"
+}

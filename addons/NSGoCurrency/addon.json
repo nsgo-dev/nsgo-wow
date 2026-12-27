@@ -1,0 +1,14 @@
+{
+  "title": "NSGo Currency",
+  "category": "Daily",
+  "command": "nscurrency",
+  "version": "0.1.0",
+  "description": "Filter visible currencies by name, weekly cap or backpack tracking.",
+  "icon": "INV_Misc_Coin_01",
+  "modes": [
+    "all",
+    "week",
+    "near",
+    "bag"
+  ]
+}

@@ -70,13 +70,24 @@ func (c *client) cmd(id, arg string) {
 func (c *client) mock() {
 	noop := c.result()
 	methods := c.NewTable()
-	for _, key := range strings.Fields("SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
+	for _, key := range strings.Fields("SetFrameLevel SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
 		methods.RawSetString(key, noop)
 	}
 	mt := c.NewTable()
 	mt.RawSetString("__index", methods)
 	object := func() *lua.LTable { f := c.NewTable(); c.SetMetatable(f, mt); return f }
 	child := c.fn(func(l *lua.LState) int { l.Push(object()); return 1 })
+	methods.RawSetString("UnregisterAllEvents", c.fn(func(l *lua.LState) int {
+		f := l.CheckTable(1)
+		f.ForEach(func(k, v lua.LValue) {
+			if v == lua.LTrue && strings.ToUpper(k.String()) == k.String() {
+				f.RawSet(k, lua.LNil)
+			}
+		})
+		return 0
+	}))
+	methods.RawSetString("GetFrameLevel", c.result(lua.LNumber(1)))
+	methods.RawSetString("GetParent", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("parent")); return 1 }))
 	methods.RawSetString("GetText", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("text")); return 1 }))
 	methods.RawSetString("SetText", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSetString("text", l.Get(2)); return 0 }))
 	methods.RawSetString("CreateTexture", child)
@@ -97,15 +108,24 @@ func (c *client) mock() {
 	methods.RawSetString("RegisterEvent", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSet(l.Get(2), lua.LTrue); return 0 }))
 	for _, key := range []string{"Show", "Hide", "SetShown"} {
 		methods.RawSetString(key, c.fn(func(l *lua.LState) int {
-			l.CheckTable(1).RawSetString("shown", lua.LBool(key == "Show" || key == "SetShown" && l.ToBool(2)))
+			f := l.CheckTable(1)
+			prev := f.RawGetString("shown")
+			shown := lua.LBool(key == "Show" || key == "SetShown" && l.ToBool(2))
+			f.RawSetString("shown", shown)
+			if cb := f.RawGetString("OnHide"); prev == lua.LTrue && !shown && cb != lua.LNil {
+				c.call(cb, f)
+			}
 			return 0
 		}))
 	}
 	methods.RawSetString("IsShown", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("shown")); return 1 }))
+	c.SetGlobal("GetTime", c.result(lua.LNumber(100)))
+	c.SetGlobal("UISpecialFrames", c.NewTable())
 	c.SetGlobal("UIParent", object())
 	c.SetGlobal("SlashCmdList", c.NewTable())
 	c.SetGlobal("CreateFrame", c.fn(func(l *lua.LState) int {
 		f := object()
+		f.RawSetString("parent", l.Get(3))
 		if l.Get(2) != lua.LNil {
 			l.SetGlobal(l.CheckString(2), f)
 		}
@@ -159,6 +179,7 @@ func (c *client) mock() {
 	maps := c.NewTable()
 	maps.RawSetString("GetBestMapForUnit", c.result(lua.LNumber(1)))
 	maps.RawSetString("GetPlayerMapPosition", c.result(pos))
+	maps.RawSetString("GetMapInfo", c.result(lua.LNil))
 	c.SetGlobal("C_Map", maps)
 	c.SetGlobal("GetZoneText", c.result(lua.LString("测试区")))
 	c.SetGlobal("UpdateAddOnMemoryUsage", noop)
@@ -507,6 +528,23 @@ func TestHubControls(t *testing.T) {
 	click("arg", "lang zhTW")
 	if c.GetField(c.GetGlobal("NSGoRuntimeDB"), "language").String() != "zhTW" {
 		t.Fatal("language")
+	}
+	click("section", "Combat")
+	click("id", "NSGoMeter")
+	click("arg", "heal")
+	if c.board("Meter").RawGetString("mode").String() != "heal" || c.GetField(c.GetGlobal("NSGoHubPanel"), "shown") != lua.LFalse {
+		t.Fatal("Hub launch")
+	}
+	c.cmd("Meter", "hide")
+	c.cmd("Hub", "")
+	click("section", "Daily")
+	click("caption", "Next")
+	if find("id", "NSGoVendor") == nil {
+		t.Fatal("missing second page")
+	}
+	click("section", "Map")
+	if find("id", "NSGoMap") == nil || find("id", "NSGoPins") == nil {
+		t.Fatal("map tab")
 	}
 	click("caption", "What's new")
 	click("arg", "@back")

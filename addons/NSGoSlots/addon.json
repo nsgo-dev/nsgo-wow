@@ -1,0 +1,13 @@
+{
+  "title": "NSGo Slots",
+  "category": "UI",
+  "command": "nsslots",
+  "version": "0.1.0",
+  "description": "Save a 120-slot snapshot and compare changes without modifying buttons",
+  "icon": "INV_Misc_Book_07",
+  "modes": [
+    "diff",
+    "layout",
+    "save"
+  ]
+}

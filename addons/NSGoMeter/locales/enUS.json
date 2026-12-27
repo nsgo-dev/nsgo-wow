@@ -1,0 +1,8 @@
+{
+  "damage": "Damage",
+  "heal": "Healing",
+  "interrupt": "Interrupts",
+  "overall": "Overall",
+  "empty": "No session. Check the game damage meter.",
+  "listTitle": "Combat meter"
+}

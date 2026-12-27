@@ -1,0 +1,12 @@
+{
+  "active": "進行中",
+  "offers": "可接任務",
+  "options": "對話選項",
+  "done": "可交任務",
+  "watch": "追蹤",
+  "stop": "取消追蹤",
+  "empty": "請先與任務 NPC 對話",
+  "listTitle": "NPC 對話",
+  "description": "查看目前 NPC 的選項和任務進度，點擊已接任務切換追蹤。",
+  "category": "地圖"
+}

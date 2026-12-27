@@ -105,9 +105,11 @@ func create() {
 	button(712, 28, 33, 32, "|cffffe2c4×|r", 214, 32, Wrap(func() { root.Do("Hide") }))
 	searchBox()
 	tab(1, L("all"), "")
-	tab(2, L("group"), "Group")
-	tab(3, L("daily"), "Daily")
-	tab(4, L("ui"), "UI")
+	tab(2, L("combatTab"), "Combat")
+	tab(3, L("group"), "Group")
+	tab(4, L("daily"), "Daily")
+	tab(5, L("mapTab"), "Map")
+	tab(6, L("ui"), "UI")
 	i := 1
 	for i <= 8 {
 		col := (i - 1) % 2

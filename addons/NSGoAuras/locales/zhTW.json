@@ -1,0 +1,10 @@
+{
+  "buffs": "增益",
+  "debuffs": "減益",
+  "target": "目標減益",
+  "active": "生效中",
+  "empty": "暫無資料",
+  "listTitle": "光環監控",
+  "description": "檢視自身增益、減益和目標減益，顯示可讀取的剩餘時間",
+  "category": "戰鬥"
+}

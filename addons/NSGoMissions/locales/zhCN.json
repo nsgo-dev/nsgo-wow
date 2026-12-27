@@ -1,0 +1,9 @@
+{
+  "active": "进行中",
+  "ready": "已完成",
+  "offers": "可派遣",
+  "empty": "当前角色没有相关任务",
+  "listTitle": "随从任务",
+  "description": "查看要塞、船坞、职业大厅、阵营与盟约任务。仅供查看。",
+  "category": "日常"
+}

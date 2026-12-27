@@ -1,0 +1,12 @@
+{
+  "inbox": "收件箱",
+  "urgent": "两天内",
+  "items": "有附件",
+  "cod": "付款取件",
+  "empty": "请打开邮箱或切换筛选",
+  "days": "%.1f 天",
+  "money": "随信金币",
+  "listTitle": "邮件管理",
+  "description": "查看即将到期邮件、附件及付款取件金额",
+  "category": "日常"
+}

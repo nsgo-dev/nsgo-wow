@@ -1,0 +1,9 @@
+{
+  "check": "Spell",
+  "party": "Party",
+  "empty": "Use /nsrange followed by a spell ID.",
+  "yes": "In range",
+  "no": "Too far",
+  "unknown": "Unknown",
+  "listTitle": "Spell range"
+}

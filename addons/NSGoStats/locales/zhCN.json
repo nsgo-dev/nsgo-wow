@@ -1,0 +1,14 @@
+{
+  "level": "装等",
+  "wear": "耐久",
+  "stats": "属性",
+  "avg": "已装备装等",
+  "crit": "暴击",
+  "haste": "急速",
+  "mastery": "精通",
+  "armor": "护甲",
+  "empty": "暂无数据",
+  "listTitle": "装备属性",
+  "description": "逐件查看装等、耐久、副属性和基础属性",
+  "category": "界面"
+}

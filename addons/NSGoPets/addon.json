@@ -1,0 +1,14 @@
+{
+  "title": "NSGo Pets",
+  "category": "Daily",
+  "command": "nspets",
+  "version": "0.1.0",
+  "description": "Use /nspets name. Filter by favorites, training level or tradability.",
+  "icon": "INV_Pet_Cat_OrangeTabby",
+  "modes": [
+    "all",
+    "star",
+    "train",
+    "trade"
+  ]
+}

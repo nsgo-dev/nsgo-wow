@@ -1,0 +1,11 @@
+{
+  "raid": "團隊副本",
+  "dungeon": "地城",
+  "boss": "首領詳情",
+  "killed": "已擊敗",
+  "alive": "未擊敗",
+  "empty": "暫無鎖定，正在同步副本資訊",
+  "listTitle": "副本進度",
+  "description": "副本鎖定、已擊敗首領及重置倒數",
+  "category": "團隊"
+}

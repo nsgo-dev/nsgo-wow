@@ -1,0 +1,8 @@
+{
+  "units": "Units",
+  "boss": "Boss",
+  "empty": "No casts in progress",
+  "cast": "Cast",
+  "channel": "Channel",
+  "listTitle": "Cast monitor"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "NSGo Range",
+  "category": "Combat",
+  "command": "nsrange",
+  "version": "0.1.0",
+  "description": "Enter /nsrange spellID to test your chosen spell on target and focus",
+  "icon": "Ability_Hunter_SniperShot",
+  "modes": [
+    "check",
+    "party"
+  ]
+}

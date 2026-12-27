@@ -1,0 +1,12 @@
+{
+  "live": "Current",
+  "history": "History",
+  "on": "Show HUD",
+  "off": "Hide HUD",
+  "fighting": "In combat",
+  "idle": "Out of combat",
+  "hud": "Combat HUD",
+  "last": "Last combat",
+  "empty": "No data yet",
+  "listTitle": "Combat status"
+}

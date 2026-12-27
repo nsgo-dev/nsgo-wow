@@ -1,0 +1,12 @@
+{
+  "diff": "變動",
+  "layout": "全部欄位",
+  "save": "快照",
+  "snapshot": "儲存目前配置",
+  "slot": "快捷列 %d · %d",
+  "empty": "沒有變動或尚未儲存快照",
+  "blocked": "戰鬥中無法使用",
+  "listTitle": "快捷列檢查",
+  "description": "儲存 120 格快照並比對變動，不覆寫快捷列",
+  "category": "介面"
+}

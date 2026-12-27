@@ -1,0 +1,10 @@
+{
+  "owned": "我的拍卖",
+  "unit": "单价",
+  "bids": "有出价",
+  "expires": "到期",
+  "empty": "请在拍卖行打开我的拍卖。",
+  "listTitle": "拍卖追踪",
+  "description": "查看自己的拍卖、单价、出价与到期时间",
+  "category": "日常"
+}

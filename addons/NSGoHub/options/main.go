@@ -29,7 +29,7 @@ var page = 0
 var pages = 1.0
 
 func tab(index float64, title, key string) {
-	b := button(19+(index-1)*182, 75, 181, 39, title, 126, 40, Wrap(func() {
+	b := button(19+(index-1)*121.5, 75, 120.5, 39, title, 126, 40, Wrap(func() {
 		group = key
 		page = 0
 		selected = ""
@@ -54,30 +54,37 @@ func add(id, name, command, icon, section string) {
 func populate() {
 	items = Table()
 	add("home", L("general"), "/nswow", "INV_Misc_Gear_01", "UI")
+	appendCategory(false)
+	add("memory", L("memory"), "/nswow mem", "INV_Misc_Book_09", "UI")
+	appendCategory(true)
+}
+func appendCategory(board bool) {
 	i := 1.0
 	for i <= Number(catalog.Get("count")) {
 		id := Text(catalog.Get(Text(i)))
-		caption := Private.Get("messages").Get(id)
-		if !caption.Has() {
-			caption = Wrap(Text(Call("string.sub", id, 5)))
+		if cfg.Get(Cat(id, "Board")).Has() == board {
+			caption := Private.Get("messages").Get(id)
+			if !caption.Has() {
+				caption = Wrap(Text(Call("string.sub", id, 5)))
+			}
+			icon := cfg.Get(Cat(id, "Icon"))
+			if !icon.Has() || Text(icon) == "" {
+				icon = Wrap("INV_Misc_EngGizmos_19")
+			}
+			section := cfg.Get(Cat(id, "Group"))
+			if Text(section) != "Daily" && Text(section) != "Group" && Text(section) != "Map" && Text(section) != "Combat" {
+				section = Wrap("UI")
+			}
+			cmd := L("unloaded")
+			meta := registry.Get(id)
+			if meta.Has() {
+				cmd = Cat("/", meta.Get("command"))
+			}
+			add(id, Text(caption), cmd, Text(icon), Text(section))
+
 		}
-		icon := cfg.Get(Cat(id, "Icon"))
-		if !icon.Has() || Text(icon) == "" {
-			icon = Wrap("INV_Misc_EngGizmos_19")
-		}
-		section := cfg.Get(Cat(id, "Group"))
-		if Text(section) != "Daily" && Text(section) != "Group" {
-			section = Wrap("UI")
-		}
-		cmd := L("unloaded")
-		meta := registry.Get(id)
-		if meta.Has() {
-			cmd = Cat("/", meta.Get("command"))
-		}
-		add(id, Text(caption), cmd, Text(icon), Text(section))
 		i++
 	}
-	add("memory", L("memory"), "/nswow mem", "INV_Misc_Book_09", "UI")
 }
 func choose(b V) { selectItem(Text(b.Get("id"))) }
 func selectItem(id string) {
@@ -136,7 +143,7 @@ func draw() {
 		i++
 	}
 	i = 1
-	for i <= 4 {
+	for i <= 6 {
 		b := tabs.Get(i)
 		if Text(b.Get("section")) == group {
 			skin(b.Get("bg"), 170, 40)

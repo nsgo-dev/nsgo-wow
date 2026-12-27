@@ -1,0 +1,11 @@
+{
+  "zone": "Zone",
+  "all": "All",
+  "save": "Add",
+  "remove": "Remove",
+  "here": "Save current location",
+  "herb": "Herb node",
+  "ore": "Ore node",
+  "empty": "No pins. Select Add to save a location.",
+  "listTitle": "Map notes"
+}

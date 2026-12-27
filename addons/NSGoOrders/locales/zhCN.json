@@ -1,0 +1,10 @@
+{
+  "tips": "佣金",
+  "npc": "NPC",
+  "ready": "可制作",
+  "expires": "到期",
+  "empty": "请在制造台刷新订单",
+  "listTitle": "制造订单",
+  "description": "查看已加载订单的佣金和剩余时间，筛选 NPC 订单。仅供查看。",
+  "category": "日常"
+}

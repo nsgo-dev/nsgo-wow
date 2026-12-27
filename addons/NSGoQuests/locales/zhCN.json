@@ -1,0 +1,13 @@
+{
+  "all": "全部",
+  "watch": "已追踪",
+  "done": "已完成",
+  "route": "导航",
+  "doneLabel": "可交付",
+  "track": "追踪",
+  "stop": "取消追踪",
+  "empty": "暂无数据",
+  "listTitle": "任务日志",
+  "description": "点击切换任务追踪，在导航页点击任务设置路线",
+  "category": "地图"
+}

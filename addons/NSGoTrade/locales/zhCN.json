@@ -1,0 +1,9 @@
+{
+  "both": "双方",
+  "mine": "付出",
+  "theirs": "收到",
+  "empty": "请先打开交易窗口",
+  "listTitle": "交易核对",
+  "description": "核对交易双方的金币、物品和数量",
+  "category": "日常"
+}

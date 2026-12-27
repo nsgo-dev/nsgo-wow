@@ -1,0 +1,10 @@
+{
+  "tips": "佣金",
+  "npc": "NPC",
+  "ready": "可製作",
+  "expires": "到期",
+  "empty": "請在製造台重新整理訂單",
+  "listTitle": "製造訂單",
+  "description": "查看已載入訂單的佣金和剩餘時間，篩選 NPC 訂單。僅供查看。",
+  "category": "日常"
+}

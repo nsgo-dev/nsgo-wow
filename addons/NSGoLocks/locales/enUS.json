@@ -1,0 +1,9 @@
+{
+  "raid": "Raids",
+  "dungeon": "Dungeons",
+  "boss": "Bosses",
+  "killed": "Defeated",
+  "alive": "Alive",
+  "empty": "No lockouts. Refreshing raid info…",
+  "listTitle": "Lockouts"
+}

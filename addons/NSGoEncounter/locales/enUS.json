@@ -1,0 +1,8 @@
+{
+  "timeline": "Timeline",
+  "boss": "Boss HP",
+  "attempts": "Attempts",
+  "empty": "Waiting for an encounter",
+  "attempt": "Attempt %d",
+  "listTitle": "Boss timers"
+}

@@ -1,0 +1,10 @@
+{
+  "inbox": "Inbox",
+  "on": "Start",
+  "off": "Stop/clear",
+  "state": "Recording",
+  "yes": "On",
+  "no": "Off",
+  "empty": "No data yet",
+  "listTitle": "Whisper inbox"
+}

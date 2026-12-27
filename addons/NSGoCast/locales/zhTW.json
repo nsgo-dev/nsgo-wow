@@ -1,0 +1,10 @@
+{
+  "units": "目前施法",
+  "boss": "首領施法",
+  "empty": "目前沒有施法",
+  "cast": "施法",
+  "channel": "引導",
+  "listTitle": "施法監視",
+  "description": "檢視玩家、目標、專注目標及首領的施法與引導",
+  "category": "戰鬥"
+}

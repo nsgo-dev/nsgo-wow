@@ -46,9 +46,6 @@
   "normal": "Normal",
   "large": "Large",
   "preview": "Preview %d",
-  "newMenu": "Open NSGo from the Esc menu",
-  "newSearch": "Filter by name or slash command",
-  "newManager": "Open the game's AddOns list",
   "back": "Back",
   "saved": "Saved location",
   "location": "Coordinates",
@@ -66,5 +63,12 @@
   "bagsAlert": "Fewer than 5 free slots",
   "gearAlert": "An item is below 20% durability",
   "simplified": "Simplified (CN)",
-  "traditional": "Traditional (TW)"
+  "traditional": "Traditional (TW)",
+  "combatTab": "Combat",
+  "mapTab": "Map & quests",
+  "launch": "Command",
+  "hideWindow": "Close tool",
+  "newCombat": "Meters, boss timers and Mythic+",
+  "newDaily": "Inventory, auctions and orders",
+  "newMap": "Quest tracking, waypoints and rares"
 }

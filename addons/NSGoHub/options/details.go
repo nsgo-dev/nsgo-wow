@@ -77,6 +77,9 @@ func runControl(b V) {
 	if !meta.Has() {
 		return
 	}
+	if meta.Get("mode1").Has() {
+		root.Do("Hide")
+	}
 	if selected == "NSGoCell" && (arg == "5" || arg == "20" || arg == "40") {
 		root.Do("Hide")
 	}
@@ -187,9 +190,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("suite"), L("newMenu"))
-		field(2, L("search"), L("newSearch"))
-		field(3, L("manage"), L("newManager"))
+		field(1, L("combatTab"), L("newCombat"))
+		field(2, L("daily"), L("newDaily"))
+		field(3, L("mapTab"), L("newMap"))
 		control(9, L("back"), "@back", false)
 		return
 	}
@@ -204,6 +207,23 @@ func details() {
 	}
 	hint.Do("SetText", Format("%s     /%s      v%s", meta.Get("category"), meta.Get("command"), meta.Get("version")))
 	status.Do("SetText", meta.Get("title"))
+	if meta.Get("mode1").Has() {
+		about := Private.Get("messages").Get(Cat(selected, "About"))
+		if about.Has() {
+			hint.Do("SetText", about)
+		}
+		field(1, L("launch"), Cat("/", meta.Get("command"), "   ·   v", meta.Get("version")))
+		i = 1
+		for i <= 4 {
+			mode := meta.Get(Cat("mode", i))
+			if mode.Has() {
+				control(i+4, Text(meta.Get("messages").Get(mode)), Text(mode), i == 1)
+			}
+			i++
+		}
+		control(9, L("hideWindow"), "hide", false)
+		return
+	}
 	if selected == "NSGoCell" {
 		cell()
 		return

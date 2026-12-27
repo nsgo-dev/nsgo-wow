@@ -1,0 +1,11 @@
+{
+  "active": "Run",
+  "key": "My key",
+  "week": "This week",
+  "limit": "Time limit",
+  "deaths": "Deaths",
+  "lost": "Time lost",
+  "elapsed": "Elapsed",
+  "empty": "No active run or keystone",
+  "listTitle": "Mythic+"
+}

@@ -1,0 +1,10 @@
+{
+  "owned": "我的拍賣",
+  "unit": "單價",
+  "bids": "有出價",
+  "expires": "到期",
+  "empty": "請在拍賣場開啟我的拍賣。",
+  "listTitle": "拍賣追蹤",
+  "description": "檢視自己的拍賣、單價、出價及到期時間",
+  "category": "日常"
+}

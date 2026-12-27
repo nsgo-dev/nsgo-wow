@@ -2,7 +2,7 @@
   "title": "NSGo Hub",
   "category": "UI",
   "command": "nswow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Add-on controls and memory usage",
   "action": "",
   "catalog": true,

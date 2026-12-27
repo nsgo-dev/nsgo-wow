@@ -1,0 +1,12 @@
+{
+  "inbox": "收件匣",
+  "urgent": "兩天內",
+  "items": "有附件",
+  "cod": "付款取件",
+  "empty": "請打開信箱或切換篩選",
+  "days": "%.1f 天",
+  "money": "附加金幣",
+  "listTitle": "郵件管理",
+  "description": "檢視即將到期郵件、附件與付款取件金額",
+  "category": "日常"
+}

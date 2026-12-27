@@ -1,0 +1,11 @@
+{
+  "raid": "团队副本",
+  "dungeon": "地下城",
+  "boss": "首领详情",
+  "killed": "已击败",
+  "alive": "未击败",
+  "empty": "暂无锁定，正在同步副本信息",
+  "listTitle": "副本进度",
+  "description": "副本锁定、已击败首领和重置倒计时",
+  "category": "团队"
+}

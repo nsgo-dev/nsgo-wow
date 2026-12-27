@@ -1,0 +1,11 @@
+{
+  "all": "All",
+  "watch": "Tracked",
+  "done": "Complete",
+  "route": "Route",
+  "doneLabel": "Complete",
+  "track": "Track",
+  "stop": "Untrack",
+  "empty": "No data yet",
+  "listTitle": "Quest journal"
+}

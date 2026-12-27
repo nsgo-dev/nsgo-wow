@@ -1,0 +1,12 @@
+{
+  "review": "待售物品",
+  "service": "商人服务",
+  "empty": "请先打开商人窗口",
+  "repair": "个人修理",
+  "sell": "出售灰色物品",
+  "confirm": "再次点击确认",
+  "total": "预计售价",
+  "listTitle": "商人助手",
+  "description": "查看灰色物品和修理费，在商人处点击操作并确认",
+  "category": "日常"
+}

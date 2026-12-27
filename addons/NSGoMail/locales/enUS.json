@@ -1,0 +1,10 @@
+{
+  "inbox": "Inbox",
+  "urgent": "Expiring",
+  "items": "Attached",
+  "cod": "COD",
+  "empty": "Open a mailbox or change filter",
+  "days": "%.1f days",
+  "money": "Attached gold",
+  "listTitle": "Mail manager"
+}

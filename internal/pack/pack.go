@@ -24,6 +24,7 @@ const Runtime = "NSGoRuntime"
 const apiPath = "github.com/nsgo-dev/nsgo-wow/packages/api"
 
 type Addon struct {
+	Modes       []string `json:"modes,omitempty"`
 	ID          string   `json:"-"`
 	Icon        string   `json:"icon,omitempty"`
 	Title       string   `json:"title"`
@@ -177,7 +178,11 @@ func (s *Suite) Builder() (*Builder, error) {
 	if err != nil {
 		return nil, err
 	}
-	runtime, err := compiler.Compile(filepath.Join(s.Root, "packages/runtime"), lower.Inputs{VM: []byte(luavm.Runtime())})
+	list, err := grid.List()
+	if err != nil {
+		return nil, err
+	}
+	runtime, err := compiler.Compile(filepath.Join(s.Root, "packages/runtime"), lower.Inputs{VM: []byte(luavm.Runtime()), Config: list})
 	if err != nil {
 		return nil, err
 	}
@@ -226,6 +231,24 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 	if err != nil {
 		return nil, err
 	}
+	if len(a.Modes) > 0 {
+		if len(a.Modes) > 4 || locales["enUS"]["empty"] == "" {
+			return nil, fmt.Errorf("%s: panels need an empty label and up to four modes", id)
+		}
+		for lang, dict := range locales {
+			dict["caption"] = listing[lang].title
+		}
+	}
+	seen := map[string]bool{"hide": true}
+
+	for i, mode := range a.Modes {
+		if seen[mode] || !validProfile.MatchString(mode) || locales["enUS"][mode] == "" {
+			return nil, fmt.Errorf("invalid panel mode %q", mode)
+		}
+		seen[mode] = true
+		meta[fmt.Sprintf("mode%d", i+1)] = mode
+	}
+
 	view, err := b.compiler.Compile(filepath.Join(dir, "view"), lower.Inputs{Config: cfg, Locales: locales})
 	if err != nil {
 		return nil, err
@@ -253,6 +276,21 @@ func (b *Builder) build(id string, ids []string) (Files, error) {
 			cfg["version"] = b.Version
 			for _, other := range b.IDs {
 				module := b.Addons[other]
+				if len(module.Modes) > 0 {
+					cfg[other+"Board"] = "1"
+					_, labels, err := loadLocales(filepath.Join(b.Root, "addons", other), module)
+					if err != nil {
+						return nil, err
+					}
+					for code, dict := range panelLocales {
+						label, ok := labels[code]
+						if !ok {
+							label = labels["enUS"]
+						}
+						dict[other] = label.title
+						dict[other+"About"] = label.notes
+					}
+				}
 				cfg[other+"Icon"] = module.Icon
 				cfg[other+"Group"] = module.Category
 			}

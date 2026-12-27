@@ -1,0 +1,56 @@
+package main
+
+import . "github.com/nsgo-dev/nsgo-wow/packages/native"
+
+var suite = World.Get("NSGoWoW")
+
+func percent(b V, key string, value V) {
+	if suite.Get("safe").Invoke(value).Has() && value.Has() {
+		b.Get("row").Invoke(key, Format("%.2f%%", value))
+	} else {
+		b.Get("row").Invoke(key, "—")
+	}
+}
+func render(b V, mode string) {
+	if !World.Get("GetInventoryItemLink").Has() {
+		return
+	}
+	row := b.Get("row")
+	if mode == "stats" {
+		percent(b, L("crit"), Call("GetCritChance"))
+		percent(b, L("haste"), Call("GetHaste"))
+		percent(b, L("mastery"), Call("GetMasteryEffect"))
+		row.Invoke(L("armor"), Nth(2, Call("UnitArmor", "player")))
+		j := 1
+		for j <= 4 {
+			row.Invoke(World.Get(Cat("SPELL_STAT", j, "_NAME")), Nth(2, Call("UnitStat", "player", j)))
+			j++
+		}
+		return
+	}
+	if mode == "level" {
+		row.Invoke(L("avg"), Format("%.1f", Nth(2, Call("GetAverageItemLevel"))))
+	}
+	i := 1
+	for i <= 18 {
+		link := Call("GetInventoryItemLink", "player", i)
+		if link.Has() {
+			if mode == "level" {
+				row.Invoke(link, Call("C_Item.GetDetailedItemLevelInfo", link), link)
+			} else {
+				value := Call("GetInventoryItemDurability", i)
+				if value.Has() {
+					row.Invoke(link, Cat(value, " / ", Nth(2, Call("GetInventoryItemDurability", i))), link)
+				}
+			}
+		}
+		i++
+	}
+}
+func pick(link V, mode string) {
+	Call("SetItemRef", Call("string.match", link, "|H(.-)|h"), link, "LeftButton")
+}
+func main() {
+	Private.Set("Render", render)
+	Private.Set("Pick", pick)
+}

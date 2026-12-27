@@ -1,0 +1,13 @@
+{
+  "all": "全部",
+  "watch": "已追蹤",
+  "done": "已完成",
+  "route": "導航",
+  "doneLabel": "可交付",
+  "track": "追蹤",
+  "stop": "取消追蹤",
+  "empty": "暫無資料",
+  "listTitle": "任務日誌",
+  "description": "點選切換任務追蹤，在導航頁點選任務設定路線",
+  "category": "地圖"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "NSGo Marks",
+  "category": "Group",
+  "command": "nsmark",
+  "version": "0.1.0",
+  "description": "Click a row to mark your target or start a group countdown",
+  "icon": "Ability_Hunter_SniperShot",
+  "modes": [
+    "target",
+    "pull"
+  ]
+}

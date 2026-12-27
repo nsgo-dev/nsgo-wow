@@ -1,0 +1,13 @@
+{
+  "active": "进行中",
+  "key": "我的钥石",
+  "week": "本周记录",
+  "limit": "限时",
+  "deaths": "死亡次数",
+  "lost": "累计罚时",
+  "elapsed": "用时",
+  "empty": "没有进行中的挑战或钥石",
+  "listTitle": "大秘境",
+  "description": "计时、死亡罚时、钥石及本周通关",
+  "category": "团队"
+}

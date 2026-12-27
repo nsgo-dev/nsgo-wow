@@ -1,0 +1,11 @@
+{
+  "target": "目标标记",
+  "pull": "开怪倒数",
+  "clear": "清除标记",
+  "start": "发起倒计时",
+  "stop": "取消倒计时",
+  "empty": "暂无数据",
+  "listTitle": "团队标记",
+  "description": "点击一行标记当前目标或发起团队倒数",
+  "category": "团队"
+}

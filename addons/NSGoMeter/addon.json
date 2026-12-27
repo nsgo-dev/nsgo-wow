@@ -1,0 +1,14 @@
+{
+  "title": "NSGo Meter",
+  "category": "Combat",
+  "command": "nsmeter",
+  "version": "0.1.0",
+  "description": "Damage, healing, interrupts and overall damage",
+  "icon": "Ability_Warrior_BattleShout",
+  "modes": [
+    "damage",
+    "heal",
+    "interrupt",
+    "overall"
+  ]
+}

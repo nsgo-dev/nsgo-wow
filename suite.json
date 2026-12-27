@@ -1,9 +1,62 @@
 {
   "name": "NSGoWoW",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "interface": 120107,
   "profiles": {
-    "raid": ["NSGoHub", "NSGoCell", "NSGoReady", "NSGoGear", "NSGoPulse"],
-    "daily": ["NSGoHub", "NSGoBags", "NSGoGear", "NSGoMap", "NSGoPulse"]
+    "raid": [
+      "NSGoHub",
+      "NSGoCell",
+      "NSGoReady",
+      "NSGoGear",
+      "NSGoPulse",
+      "NSGoMeter",
+      "NSGoEncounter",
+      "NSGoKeys",
+      "NSGoLocks",
+      "NSGoMarks",
+      "NSGoCombat",
+      "NSGoFinder",
+      "NSGoRange",
+      "NSGoAuras",
+      "NSGoCast",
+      "NSGoPlates"
+    ],
+    "daily": [
+      "NSGoHub",
+      "NSGoBags",
+      "NSGoGear",
+      "NSGoMap",
+      "NSGoPulse",
+      "NSGoInventory",
+      "NSGoMail",
+      "NSGoLedger",
+      "NSGoMarket",
+      "NSGoVendor",
+      "NSGoStats",
+      "NSGoTrade",
+      "NSGoCurrency",
+      "NSGoPets",
+      "NSGoOrders",
+      "NSGoMissions",
+      "NSGoCompare"
+    ],
+    "map": [
+      "NSGoHub",
+      "NSGoMap",
+      "NSGoPins",
+      "NSGoQuests",
+      "NSGoWorld",
+      "NSGoRare",
+      "NSGoDialogue"
+    ],
+    "ui": [
+      "NSGoHub",
+      "NSGoPulse",
+      "NSGoSlots",
+      "NSGoPlates",
+      "NSGoTooltip",
+      "NSGoWhisper",
+      "NSGoStats"
+    ]
   }
 }

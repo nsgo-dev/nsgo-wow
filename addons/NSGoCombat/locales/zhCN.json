@@ -1,0 +1,14 @@
+{
+  "live": "本次战斗",
+  "history": "历史",
+  "on": "开启提示",
+  "off": "关闭提示",
+  "fighting": "战斗中",
+  "idle": "非战斗",
+  "hud": "战斗提示",
+  "last": "上次战斗",
+  "empty": "暂无数据",
+  "listTitle": "战斗状态",
+  "description": "战斗计时、屏幕提示与近期战斗时长",
+  "category": "战斗"
+}

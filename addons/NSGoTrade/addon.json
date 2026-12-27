@@ -1,0 +1,13 @@
+{
+  "title": "NSGo Trade",
+  "category": "Daily",
+  "command": "nstrade",
+  "version": "0.1.0",
+  "description": "Compare both sides of an open trade including gold and item quantities",
+  "icon": "INV_Misc_Coin_17",
+  "modes": [
+    "both",
+    "mine",
+    "theirs"
+  ]
+}

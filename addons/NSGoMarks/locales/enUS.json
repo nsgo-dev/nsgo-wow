@@ -1,0 +1,9 @@
+{
+  "target": "Target",
+  "pull": "Countdown",
+  "clear": "Clear marker",
+  "start": "Start countdown",
+  "stop": "Cancel countdown",
+  "empty": "No data yet",
+  "listTitle": "Raid markers"
+}

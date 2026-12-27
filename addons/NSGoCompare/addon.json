@@ -1,0 +1,13 @@
+{
+  "title": "NSGo Compare",
+  "category": "Daily",
+  "command": "nscompare",
+  "version": "0.1.0",
+  "description": "Compare bag item levels with equipped slots. Click an item to inspect.",
+  "icon": "INV_Chest_Plate04",
+  "modes": [
+    "higher",
+    "all",
+    "lower"
+  ]
+}

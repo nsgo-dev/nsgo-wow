@@ -1,0 +1,10 @@
+{
+  "damage": "傷害",
+  "heal": "治療",
+  "interrupt": "斷法",
+  "overall": "全程傷害",
+  "empty": "暫無紀錄，請檢查系統傷害統計開關。",
+  "listTitle": "戰鬥統計",
+  "description": "目前傷害、治療、斷法與全程傷害排名",
+  "category": "戰鬥"
+}

@@ -1,0 +1,10 @@
+{
+  "all": "已擁有",
+  "star": "收藏",
+  "train": "待練級",
+  "trade": "可交易",
+  "empty": "暫無資料",
+  "listTitle": "寵物收藏",
+  "description": "用 /nspets 名稱 搜尋寵物。按收藏、待練級或可交易篩選。",
+  "category": "日常"
+}

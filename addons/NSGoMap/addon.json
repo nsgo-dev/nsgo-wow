@@ -1,6 +1,6 @@
 {
   "title": "NSGo Map",
-  "category": "Daily",
+  "category": "Map",
   "command": "nsmap",
   "version": "0.1.0",
   "description": "Coordinates and one saved location per character",

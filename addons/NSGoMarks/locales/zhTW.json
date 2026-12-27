@@ -1,0 +1,11 @@
+{
+  "target": "目標標記",
+  "pull": "開怪倒數",
+  "clear": "清除標記",
+  "start": "發起倒數",
+  "stop": "取消倒數",
+  "empty": "暫無資料",
+  "listTitle": "團隊標記",
+  "description": "點選一列標記目前目標或發起團隊倒數",
+  "category": "團隊"
+}

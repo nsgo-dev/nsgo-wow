@@ -1,0 +1,12 @@
+{
+  "active": "进行中",
+  "offers": "可接任务",
+  "options": "对话选项",
+  "done": "可交任务",
+  "watch": "追踪",
+  "stop": "取消追踪",
+  "empty": "请先与任务 NPC 对话",
+  "listTitle": "NPC 对话",
+  "description": "查看当前 NPC 的选项和任务进度，点击已接任务切换追踪。",
+  "category": "地图"
+}

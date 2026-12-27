@@ -1,0 +1,10 @@
+{
+  "all": "全部",
+  "week": "每周",
+  "near": "即将满额",
+  "bag": "背包追踪",
+  "empty": "暂无数据",
+  "listTitle": "货币上限",
+  "description": "输入 /nscurrency 名称 搜索已展开的货币，可查看周上限和背包追踪。",
+  "category": "日常"
+}

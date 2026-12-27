@@ -46,9 +46,6 @@
   "normal": "标准框架",
   "large": "大型框架",
   "preview": "预览 %d 人",
-  "newMenu": "从 ESC 主菜单直接打开整合包",
-  "newSearch": "按名称或命令搜索功能",
-  "newManager": "直达游戏插件列表",
   "back": "返回",
   "saved": "已保存的位置",
   "location": "当前位置",
@@ -66,5 +63,12 @@
   "bagsAlert": "普通背包剩余空间不足 5 格",
   "gearAlert": "任一装备耐久度低于 20%",
   "simplified": "简体中文",
-  "traditional": "繁体中文"
+  "traditional": "繁体中文",
+  "combatTab": "战斗增强",
+  "mapTab": "地图任务",
+  "launch": "快捷命令",
+  "hideWindow": "关闭工具",
+  "newCombat": "战斗统计、首领时间轴、大秘境计时",
+  "newDaily": "背包检索、拍卖追踪和制造订单",
+  "newMap": "任务追踪、自定义导航点和稀有目标"
 }

@@ -1,0 +1,11 @@
+{
+  "check": "指定法術",
+  "party": "隊伍",
+  "empty": "輸入 /nsrange 加法術 ID。",
+  "yes": "範圍內",
+  "no": "超出範圍",
+  "unknown": "無法判斷",
+  "listTitle": "技能距離",
+  "description": "輸入 /nsrange 法術ID 檢查目標和專注目標的技能距離",
+  "category": "戰鬥"
+}

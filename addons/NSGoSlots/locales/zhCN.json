@@ -1,0 +1,12 @@
+{
+  "diff": "变动",
+  "layout": "全部栏位",
+  "save": "快照",
+  "snapshot": "保存当前布局",
+  "slot": "动作条 %d · %d",
+  "empty": "没有变动或还未保存快照",
+  "blocked": "战斗中不可用",
+  "listTitle": "动作条审计",
+  "description": "保存 120 格快照并比对变动，不覆盖动作条",
+  "category": "界面"
+}

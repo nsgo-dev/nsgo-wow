@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Seven World of Warcraft Retail add-ons written in Go. Install the whole suite, choose a profile, or use a single add-on. All of them share one [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) interpreter. The repository contains Go source, translations, and build configuration. The packager generates the Lua files and TOC manifests inside the release ZIPs.
+38 World of Warcraft Retail add-ons written in Go. Install the whole suite, choose a profile, or use a single add-on. All of them share one [nsgo-luavm](https://github.com/nsgo-dev/nsgo-luavm) interpreter. The repository contains Go source, translations, and build configuration. The packager generates the Lua files and TOC manifests inside the release ZIPs.
 
 ## Install
 
@@ -10,9 +10,11 @@ Build a ZIP or download the NSGoWoW artifact from a successful [Actions run](htt
 
 | ZIP | Contents |
 | --- | --- |
-| NSGoWoW.zip | All seven add-ons |
-| NSGoWoW-raid.zip | Hub, Cell, Ready, Gear, Pulse |
-| NSGoWoW-daily.zip | Hub, Bags, Gear, Map, Pulse |
+| NSGoWoW.zip | All 38 add-ons |
+| NSGoWoW-raid.zip | Raid frames, combat tools, boss timers, Mythic+, group finder and nameplates |
+| NSGoWoW-daily.zip | Inventory, vendor, ledger, auctions, orders, pets and missions |
+| NSGoWoW-map.zip | Coordinates, pins, quests, NPC dialogue and rare sightings |
+| NSGoWoW-ui.zip | Performance, action slots, nameplates, gear, tooltips and whispers |
 | NSGoCell.zip and other single add-ons | One add-on and its dependencies |
 
 Exit the game. Extract the folders in the selected ZIP directly into `_retail_/Interface/AddOns/`. Keep the shared `NSGoRuntime` folder and any `_Options` folders. Single add-ons from the same build can share this directory. Back up older versions before replacing them. The current target is Interface 120107.
@@ -56,6 +58,74 @@ Cell works independently of third-party raid frames. Left-click to target and ri
 - `/nscell lock` locks the position. Use `reset` to restore the layout, or `small`, `normal` and `large` to change scale.
 - `/nscell bind shift1 2061` binds a spell to Shift and left-click. Combine shift, ctrl or alt with 1 or 2. Use spell ID 0 to clear a binding. `/nscell bind` lists bindings.
 
+## Tool panels
+
+Use a Hub category or the commands below. Try `/nsmeter heal`, search bags with `/nsbag ore`, or save a point on the current map with `/nspin 45 32 Meet here`. Drag windows to compare tools side by side. Press Esc or append `hide` to the command to close a tool.
+
+### Coverage
+
+The independent modules use game data. The timeline shows up to nine upcoming client events. The meter uses the built-in session. Map tools use current sightings and saved pins. Load auctions, orders, group results and mail in the game first. Per-boss strategy scripts, historical market prices, full gathering databases and expansion quest chains remain outside this version.
+
+### Actions and privacy
+
+To spend personal gold on repairs or sell all junk, click the same merchant action twice within five seconds. Inventory changes, switching modes and closing the tool cancel confirmation. Trades, mission tables and orders are read-only. Gear comparison uses the lowest equipped level for the same equipment type, without checking class suitability. Action snapshots only show differences. Whisper recording starts off. When enabled, it keeps the last 30 regular whispers in memory for this session. Closing the window leaves recording on. Use `/nswhisper off` to stop and clear.
+
+### Combat
+
+| Tool | Command | Modes | Use |
+| --- | --- | --- | --- |
+| Aura monitor | `/nsaura` | `buffs` `debuffs` `target` | Player buffs, debuffs and target debuffs with remaining durations when available |
+| Cast monitor | `/nscast` | `units` `boss` | Player, target, focus and boss cast names and channel status |
+| Combat status | `/nscombat` | `live` `history` `on` `off` | Combat stopwatch, on-screen indicator and recent durations |
+| Boss timers | `/nsboss` | `timeline` `boss` `attempts` | Game timeline, boss health and encounter attempts |
+| Combat meter | `/nsmeter` | `damage` `heal` `interrupt` `overall` | Damage, healing, interrupts and overall damage |
+| Nameplates | `/nsplates` | `status` `on` `off` | Add health percentages above visible nameplates. Activate under Enable. |
+| Spell range | `/nsrange` | `check` `party` | Enter /nsrange spellID to test your chosen spell on target and focus |
+
+### Group and raid
+
+| Tool | Command | Modes | Use |
+| --- | --- | --- | --- |
+| Group finder | `/nsfind` | `all` `friends` `recent` `score` | Filter existing group finder results by friends, age or score |
+| Mythic+ | `/nskeys` | `active` `key` `week` | Active dungeon timer, deaths, keystone and weekly runs |
+| Lockouts | `/nslocks` | `raid` `dungeon` `boss` | Saved raids and dungeons, boss progress and reset time |
+| Raid markers | `/nsmark` | `target` `pull` | Click a row to mark your target or start a group countdown |
+
+### Daily tools
+
+| Tool | Command | Modes | Use |
+| --- | --- | --- | --- |
+| Gear comparison | `/nscompare` | `higher` `all` `lower` | Compare bag item levels with equipped slots. Click an item to inspect. |
+| Currency caps | `/nscurrency` | `all` `week` `near` `bag` | Filter visible currencies by name, weekly cap or backpack tracking. |
+| Bag browser | `/nsbag` | `all` `gear` `junk` `reagent` | Search by name, filter gear and junk, click a row for its tooltip |
+| Gold ledger | `/nsgold` | `balance` `history` | Character balance, income, spending and the last 40 changes |
+| Mail manager | `/nsmail` | `inbox` `urgent` `items` `cod` | Review expiring letters, attachments and COD before collecting mail |
+| Auction tracker | `/nsah` | `owned` `unit` `bids` `expires` | Check owned auctions, per-item prices, bids and expiry |
+| Mission tables | `/nsmissions` | `active` `ready` `offers` | Check garrison, class hall, BfA and covenant missions. Read only. |
+| Crafting orders | `/nsorders` | `tips` `npc` `ready` `expires` | See loaded crafting orders, tips and time remaining. No automatic claims. |
+| Pet collection | `/nspets` | `all` `star` `train` `trade` | Use /nspets name. Filter by favorites, training level or tradability. |
+| Trade review | `/nstrade` | `both` `mine` `theirs` | Compare both sides of an open trade including gold and item quantities |
+| Vendor helper | `/nsvendor` | `review` `service` | Review junk and repair costs. Click an action at a merchant to confirm it. |
+
+### Maps and quests
+
+| Tool | Command | Modes | Use |
+| --- | --- | --- | --- |
+| NPC dialogue | `/nsdialog` | `active` `offers` `options` | Read current NPC options and quest states. Click a quest to track it after accepting. |
+| Map notes | `/nspin` | `zone` `all` `save` `remove` | Click a saved point to navigate. Use /nspin 45 32 label for custom coordinates. |
+| Quest journal | `/nsquest` | `all` `watch` `done` `route` | Click to toggle tracking, or select Route and click a quest to navigate |
+| Rare radar | `/nsrare` | `near` `zone` `alive` | Live treasures, rares and map events provided by the client. Click to navigate. |
+| World quests | `/nsworld` | `zone` `soon` `watched` | Current zone tasks, time remaining and click-to-route map pins |
+
+### Interface
+
+| Tool | Command | Modes | Use |
+| --- | --- | --- | --- |
+| Action bars | `/nsslots` | `diff` `layout` `save` | Save a 120-slot snapshot and compare changes without modifying buttons |
+| Equipment stats | `/nsstats` | `level` `wear` `stats` | Item levels, durability, secondary stats and attributes |
+| Item tooltip | `/nstip` | `status` `on` `off` | Opt in to item ID, level and owned count on item tooltips |
+| Whisper inbox | `/nswhisper` | `inbox` `on` `off` | Opt in for this session. Off clears all messages. Click a row to read locally. |
+
 ## Build and test
 
 Use the Go toolchain specified in go.mod. Run these commands from the repository root. Output goes to dist.
@@ -93,6 +163,8 @@ The full suite discovers new add-ons automatically. Edit the profiles in suite.j
 For the native AddOns list, set `icon` in addon.json to a built-in icon name such as `INV_Misc_Bag_08` and translate `listTitle` in each locale. The packager supplies the shared category and group.
 
 Use `L("key")` in views and `api.Notify("key")` for VM notifications. Preserve format placeholders in translations. Missing keys fall back to English. Each add-on constructs only the selected dictionary. Cell shares it with its options component. Hub loads its larger panel dictionary from options/locales on demand.
+
+For a tool panel, declare one to four `modes` in addon.json and translate each mode plus `empty`. Register with `api.Panel()` and use `api.RefreshOn` for events to receive while visible. See NSGoInventory. The runtime reuses closed windows and renders nine rows per window. Registration-only modules can release their VM state when the entry point returns.
 
 ## Architecture
 

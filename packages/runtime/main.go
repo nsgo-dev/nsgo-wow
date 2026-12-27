@@ -29,7 +29,10 @@ func deliver(self V, event string) {
 	}
 }
 func panel(width, height float64) V {
-	root := Call("CreateFrame", "Frame", nil, World.Get("UIParent"))
+	return makePanel(width, height, Wrap(nil))
+}
+func makePanel(width, height float64, name V) V {
+	root := Call("CreateFrame", "Frame", name, World.Get("UIParent"))
 	root.Do("SetSize", width, height)
 	root.Do("SetClampedToScreen", true)
 	root.Do("SetMovable", true)
@@ -48,36 +51,77 @@ func panel(width, height float64) V {
 	return root
 }
 
+func command(meta, callback V) {
+	key := Cat("NSGOWOW_", Call("string.upper", meta.Get("id")))
+	World.Set(Cat("SLASH_", key, "1"), Cat("/", meta.Get("command")))
+	World.Get("SlashCmdList").Set(key, callback)
+	meta.Set("execute", callback)
+}
+
 func start(meta V, implementation V, program V) {
 	id := Text(meta.Get("id"))
-	slash := Text(meta.Get("command"))
 	meta.Set("messages", implementation.Get("messages"))
 	meta.Set("category", implementation.Get("messages").Get("category"))
 	registry.Set(id, meta)
 	Call("table.insert", order, id)
 
+	// Keep dispatch references in the VM host, separate from the view. A
+	// registration-only program can be collected as soon as main returns.
 	run.Invoke(program, func(dispatch V) V {
-		implementation.Set("On", func(event string, fn int) {
-			subscribe(event, dispatch, fn)
+		host := Table()
+		host.Set("Count", implementation.Get("Count"))
+		host.Set("Signal", implementation.Get("Signal"))
+		if meta.Get("mode1").Has() {
+			host.Set("Panel", func() {
+				command(meta, Wrap(func(arg string) {
+					openBoard(meta, implementation, Text(Call("string.match", arg, "^%s*(.-)%s*$")))
+				}))
+			})
+			host.Set("RefreshOn", func(event string) {
+				if !implementation.Get("events").Has() {
+					implementation.Set("events", Table())
+				}
+				Call("table.insert", implementation.Get("events"), event)
+			})
+			host.Set("Action", func(kind, arg string) {
+				if kind == "open" {
+					openBoard(meta, implementation, arg)
+				} else if kind == "update" {
+					updateBoard(id)
+				}
+			})
+		} else {
+			host.Set("Action", implementation.Get("Action"))
+		}
+		host.Set("On", func(event string, fn int) { subscribe(event, dispatch, fn) })
+		host.Set("Slash", func(fn int) {
+			command(meta, Wrap(func(arg string) { dispatch.Invoke(fn, Call("string.match", arg, "^%s*(.-)%s*$")) }))
 		})
-		implementation.Set("Slash", func(fn int) {
-			key := Cat("NSGOWOW_", Call("string.upper", id))
-			callback := func(arg string) { dispatch.Invoke(fn, Call("string.match", arg, "^%s*(.-)%s*$")) }
-			World.Set(Cat("SLASH_", key, "1"), Cat("/", slash))
-			World.Get("SlashCmdList").Set(key, callback)
-			meta.Set("execute", callback)
-		})
-		implementation.Set("Print", World.Get("print"))
-		implementation.Set("Notify", func(key string) { Call("print", implementation.Get("messages").Get(key)) })
-		implementation.Set("Itoa", World.Get("tostring"))
-		implementation.Set("Combat", func() bool { return Call("InCombatLockdown").Has() })
-		return implementation
+		host.Set("Print", World.Get("print"))
+		host.Set("Notify", func(key string) { Call("print", implementation.Get("messages").Get(key)) })
+		host.Set("Itoa", World.Get("tostring"))
+		host.Set("Combat", func() bool { return Call("InCombatLockdown").Has() })
+		return host
 	})
 }
 func main() {
 	frame = Call("CreateFrame", "Frame")
 	frame.Do("SetScript", "OnEvent", deliver)
 	suite.Set("locale", locale)
+	suite.Set("safe", safe)
+	suite.Set("update", updateBoard)
+	suite.Set("coin", func(amount V) V {
+		if World.Get("C_CurrencyInfo").Has() && World.Get("C_CurrencyInfo").Get("GetCoinTextureString").Has() {
+			return Call("C_CurrencyInfo.GetCoinTextureString", amount)
+		}
+		return Call("GetCoinTextureString", amount)
+	})
+	suite.Set("matches", func(name, query V) bool {
+		return Text(query) == "" || Call("string.find", Call("string.lower", Text(name)), Call("string.lower", query), 1, true).Has()
+	})
+	suite.Set("waypoint", waypoint)
+	suite.Set("time", clock)
+	suite.Set("db", settings)
 	suite.Set("panel", panel)
 	suite.Set("start", start)
 	suite.Set("registry", registry)

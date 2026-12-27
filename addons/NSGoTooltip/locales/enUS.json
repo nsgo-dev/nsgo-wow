@@ -1,0 +1,10 @@
+{
+  "status": "Status",
+  "on": "Enable",
+  "off": "Disable",
+  "summary": "Item details",
+  "level": "Item level",
+  "owned": "Owned",
+  "empty": "No data yet",
+  "listTitle": "Item tooltip"
+}

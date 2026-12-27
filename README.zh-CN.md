@@ -14,9 +14,11 @@
 
 | 发行包 | 包含的插件 |
 | --- | --- |
-| NSGoWoW.zip | 全部七个 |
-| NSGoWoW-raid.zip | Hub、Cell、Ready、Gear、Pulse |
-| NSGoWoW-daily.zip | Hub、Bags、Gear、Map、Pulse |
+| NSGoWoW.zip | 全部 38 个插件 |
+| NSGoWoW-raid.zip | 团队框架、战斗统计、首领计时、大秘境、组队和姓名板 |
+| NSGoWoW-daily.zip | 背包、商人、账本、拍卖、订单、宠物和随从任务 |
+| NSGoWoW-map.zip | 坐标、地图笔记、任务、NPC 对话和稀有目标 |
+| NSGoWoW-ui.zip | 性能、动作条、姓名板、装备、提示和密语 |
 | NSGoCell.zip 等单包 | 指定插件及其依赖 |
 
 完全退出并重新启动游戏，在系统插件列表中展开 **NSGo 整合包**。保持 **[NSGo] 基础库**（NSGoRuntime）启用，下面的功能插件可按角色单独勾选。关闭整合中心（Hub）不会停用其他功能。标有“选项”的组件依赖对应主插件，使用时才会加载。
@@ -42,6 +44,70 @@ Cell 可以独立于第三方团队框架使用。左键选中，右键菜单。
 - `/nscell sort` 切换组内职责排序，`power` 和 `percent` 控制资源条和血量百分比。
 - `/nscell lock` 锁定位置，`reset` 重置位置和缩放，`small`、`normal`、`large` 切换大小。
 - `/nscell bind shift1 2061` 设置 Shift 加左键施法。支持 shift、ctrl、alt 搭配 1 或 2。法术 ID 写 0 可清除，`/nscell bind` 列出绑定。
+
+## 工具面板
+
+在整合中心切换分类，或使用下表中的命令。输入 `/nsmeter heal` 直接查看治疗，输入 `/nsbag 矿石` 搜索背包，输入 `/nspin 45 32 集合点` 保存当前位置所在地图的坐标。每个窗口可以拖动，同时打开多个工具时可分别查看。按 Esc 或在对应命令后加 `hide` 关闭窗口。
+
+**使用范围**　各模块独立实现常用功能。首领时间轴最多列出接下来的 9 个客户端事件。战斗统计取自游戏的统计面板。地图按当前区域和已知标记工作。拍卖、制造订单、队伍和邮件需要先在游戏内打开相应界面并加载数据。整包没有逐首领战术脚本、跨服历史物价、完整采集点或任务链数据库。
+
+**操作和隐私**　商人服务要在 5 秒内再次点击同一行，使用个人金币修理或出售全部灰色物品。背包变动、切换模式或关闭窗口会取消确认。交易、任务派遣和订单均只读。装备对比按相同装备类型的最低已穿戴装等计算，未判断职业适用性。动作条快照只供对比。密语记录默认关闭，开启后仅在内存保留最近 30 条普通密语。关闭窗口不会停止记录，使用 `/nswhisper off` 停止并清空。
+
+### 战斗增强
+
+| 功能 | 命令 | 参数 | 用途 |
+| --- | --- | --- | --- |
+| 光环监控 | `/nsaura` | `buffs` `debuffs` `target` | 查看自身增益、减益和目标减益，显示可读取的剩余时间 |
+| 施法监视 | `/nscast` | `units` `boss` | 查看玩家、目标、焦点及首领的读条和引导 |
+| 战斗状态 | `/nscombat` | `live` `history` `on` `off` | 战斗计时、屏幕提示与近期战斗时长 |
+| 首领计时 | `/nsboss` | `timeline` `boss` `attempts` | 首领时间轴、生命值与战斗计时 |
+| 战斗统计 | `/nsmeter` | `damage` `heal` `interrupt` `overall` | 当前伤害、治疗、打断和全程伤害排名 |
+| 姓名板增强 | `/nsplates` | `status` `on` `off` | 为姓名板附加血量百分比，点击启用后生效 |
+| 技能距离 | `/nsrange` | `check` `party` | 输入 /nsrange 法术ID 检查目标及焦点的技能距离 |
+
+### 组队团队
+
+| 功能 | 命令 | 参数 | 用途 |
+| --- | --- | --- | --- |
+| 队伍筛选 | `/nsfind` | `all` `friends` `recent` `score` | 按好友、发布时间或评分过滤系统预创建队伍 |
+| 大秘境 | `/nskeys` | `active` `key` `week` | 计时、死亡罚时、钥石及本周通关 |
+| 副本进度 | `/nslocks` | `raid` `dungeon` `boss` | 副本锁定、已击败首领和重置倒计时 |
+| 团队标记 | `/nsmark` | `target` `pull` | 点击一行标记当前目标或发起团队倒数 |
+
+### 日常工具
+
+| 功能 | 命令 | 参数 | 用途 |
+| --- | --- | --- | --- |
+| 装备对比 | `/nscompare` | `higher` `all` `lower` | 按部位对比背包与身上装备的装等。点击查看物品。 |
+| 货币上限 | `/nscurrency` | `all` `week` `near` `bag` | 输入 /nscurrency 名称 搜索已展开的货币，可查看周上限和背包追踪。 |
+| 背包浏览 | `/nsbag` | `all` `gear` `junk` `reagent` | 按物品名搜索，筛选装备和灰色物品，点击查看详情 |
+| 金币账本 | `/nsgold` | `balance` `history` | 角色余额、收入、支出与最近 40 笔变动 |
+| 邮件管理 | `/nsmail` | `inbox` `urgent` `items` `cod` | 查看即将到期邮件、附件及付款取件金额 |
+| 拍卖追踪 | `/nsah` | `owned` `unit` `bids` `expires` | 查看自己的拍卖、单价、出价与到期时间 |
+| 随从任务 | `/nsmissions` | `active` `ready` `offers` | 查看要塞、船坞、职业大厅、阵营与盟约任务。仅供查看。 |
+| 制造订单 | `/nsorders` | `tips` `npc` `ready` `expires` | 查看已加载订单的佣金和剩余时间，筛选 NPC 订单。仅供查看。 |
+| 宠物收藏 | `/nspets` | `all` `star` `train` `trade` | 用 /nspets 名称 搜索宠物。按收藏、待练级或可交易筛选。 |
+| 交易核对 | `/nstrade` | `both` `mine` `theirs` | 核对交易双方的金币、物品和数量 |
+| 商人助手 | `/nsvendor` | `review` `service` | 查看灰色物品和修理费，在商人处点击操作并确认 |
+
+### 地图任务
+
+| 功能 | 命令 | 参数 | 用途 |
+| --- | --- | --- | --- |
+| NPC 对话 | `/nsdialog` | `active` `offers` `options` | 查看当前 NPC 的选项和任务进度，点击已接任务切换追踪。 |
+| 地图笔记 | `/nspin` | `zone` `all` `save` `remove` | 点击记录导航。输入 /nspin 45 32 名称 添加坐标。 |
+| 任务日志 | `/nsquest` | `all` `watch` `done` `route` | 点击切换任务追踪，在导航页点击任务设置路线 |
+| 稀有雷达 | `/nsrare` | `near` `zone` `alive` | 显示客户端可见的稀有、宝箱和地图事件，点击导航 |
+| 世界任务 | `/nsworld` | `zone` `soon` `watched` | 当前区域世界任务、剩余时间与点击导航 |
+
+### 界面增强
+
+| 功能 | 命令 | 参数 | 用途 |
+| --- | --- | --- | --- |
+| 动作条审计 | `/nsslots` | `diff` `layout` `save` | 保存 120 格快照并比对变动，不覆盖动作条 |
+| 装备属性 | `/nsstats` | `level` `wear` `stats` | 逐件查看装等、耐久、副属性和基础属性 |
+| 物品提示 | `/nstip` | `status` `on` `off` | 可选在物品提示框显示编号、装等和持有数量 |
+| 密语收件箱 | `/nswhisper` | `inbox` `on` `off` | 手动开启，仅在本次登录保留 30 条密语。点击查看，关闭记录即清除。 |
 
 ## 构建
 
@@ -79,6 +145,8 @@ make addon ID=NSGoHello
 可选的 `locales/enUS.json` 定义英文词条。`zhCN.json` 和 `zhTW.json` 提供翻译，分类和说明的英文原文取自 addon.json。界面用 `L("key")`，VM 通知用 `api.Notify("key")`。缺少翻译时回退到英文。
 
 可选的 `options/main.go` 生成按需加载的独立组件。父插件负责在需要时请求加载。插件目录名以 NSGo 加大写字母开头，只用英文字母和数字。命令以 ns 开头，只用小写字母和数字。构建器拒绝命令冲突、缺失依赖和依赖环。
+
+使用通用工具面板时，在 addon.json 声明一至四个 `modes`，为每个模式和 `empty` 提供翻译。在 VM 入口调用 `api.Panel()`，用 `api.RefreshOn` 声明窗口可见时需要的事件。参见 NSGoInventory。共享运行库复用关闭的面板，每个窗口只创建九行。只注册面板的模块在入口返回后可释放 VM 执行状态。
 
 ## 运行机制
 

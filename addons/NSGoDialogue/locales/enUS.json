@@ -1,0 +1,10 @@
+{
+  "active": "Active",
+  "offers": "Available",
+  "options": "Dialogue",
+  "done": "Complete",
+  "watch": "Track",
+  "stop": "Untrack",
+  "empty": "Talk to a quest giver first",
+  "listTitle": "NPC dialogue"
+}

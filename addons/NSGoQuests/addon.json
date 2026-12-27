@@ -1,0 +1,14 @@
+{
+  "title": "NSGo Quests",
+  "category": "Map",
+  "command": "nsquest",
+  "version": "0.1.0",
+  "description": "Click to toggle tracking, or select Route and click a quest to navigate",
+  "icon": "INV_Misc_Note_01",
+  "modes": [
+    "all",
+    "watch",
+    "done",
+    "route"
+  ]
+}

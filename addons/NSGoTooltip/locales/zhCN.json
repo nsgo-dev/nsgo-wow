@@ -1,0 +1,12 @@
+{
+  "status": "状态",
+  "on": "启用",
+  "off": "停用",
+  "summary": "物品详情",
+  "level": "物品等级",
+  "owned": "持有数量",
+  "empty": "暂无数据",
+  "listTitle": "物品提示",
+  "description": "可选在物品提示框显示编号、装等和持有数量",
+  "category": "界面"
+}
