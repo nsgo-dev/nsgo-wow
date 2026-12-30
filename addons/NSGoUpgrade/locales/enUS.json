@@ -9,5 +9,13 @@
   "option2": "Level cap",
   "option3": "Levels left",
   "results": "Rows · %d",
-  "best": "Character %d · Warband %d"
+  "best": "Character %d · Warband %d",
+  "records": "Records",
+  "char": "Character",
+  "warband": "Warband",
+  "below": "Below best",
+  "recordNote": "Equipped vs best recorded. Track limits still apply.",
+  "unrecorded": "No record",
+  "noRecords": "No matching gear.",
+  "versus": "Now %d · Best %d"
 }

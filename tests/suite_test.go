@@ -155,6 +155,11 @@ func TestInventoryGridAndBank(t *testing.T) {
 	if b.RawGetString("n") != lua.LNumber(20) {
 		t.Fatal("bank scan")
 	}
+	c.extra("Inventory", 3)
+	if b.RawGetString("archive") != lua.LTrue {
+		t.Fatal("not saved")
+	}
+	c.extra("Inventory", 3)
 	edit := b.RawGetString("edit")
 	c.SetField(edit, "text", lua.LString("no hit"))
 	c.call(c.GetField(edit, "OnTextChanged"), edit)
@@ -167,6 +172,14 @@ func TestInventoryGridAndBank(t *testing.T) {
 	if b.RawGetString("n") != lua.LNumber(0) {
 		t.Fatal("stale bank")
 	}
+	c.SetField(bag, "GetContainerItemInfo", c.fn(func(l *lua.LState) int { t.Fatal("read live bank"); return 0 }))
+	c.cmd("Inventory", "archive")
+	c.checkCount("Inventory", 20)
+	c.extra("Inventory", 1)
+	c.checkText("Inventory", 1, "left", "Bank item")
+	c.SetField(edit, "text", lua.LString(">=89"))
+	c.call(c.GetField(edit, "OnTextChanged"), edit)
+	c.checkCount("Inventory", 0)
 	c.cmd("Inventory", "hide")
 	c.cmd("Gear", "")
 	c.cmd("Marks", "")

@@ -3,5 +3,6 @@
   "description": "可拖动的帧率、延迟与时间条",
   "listTitle": "性能条",
   "stats": "最低 %.0f FPS · 世界最高延迟 %d ms · %d 次采样",
-  "noData": "请先开启性能条。"
+  "noData": "请先开启性能条。",
+  "cleared": "已清空性能采样。"
 }

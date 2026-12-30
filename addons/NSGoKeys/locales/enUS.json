@@ -10,5 +10,11 @@
   "listTitle": "Mythic+",
   "best": "Best runs",
   "remain": "Time remaining",
-  "over": "Overtime"
+  "over": "Overtime",
+  "pool": "Dungeon limits",
+  "noWeek": "No completed runs this week.",
+  "noBest": "No best run recorded this week.",
+  "timed": "In time",
+  "unfinished": "Incomplete",
+  "result": "Run detail"
 }

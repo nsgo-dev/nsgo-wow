@@ -8,5 +8,7 @@
   "apply": "語言偏好已儲存。請用 /reload 套用。",
   "listTitle": "整合中心",
   "suite": "NSGo 整合包",
-  "combat": "請在戰鬥結束後開啟整合包。"
+  "combat": "請在戰鬥結束後開啟整合包。",
+  "checkResult": "NSGo  已註冊 %d/%d · 已試開面板 %d · 略過 %d · 失敗 %d",
+  "auditResult": "NSGo · 顯示 %d 個檢視，其中 %d 個空檢視，略過 %d，錯誤 %d"
 }

@@ -12,5 +12,13 @@
   "option3": "Channels",
   "results": "Rows · %d",
   "can": "Kick",
-  "cannot": "Locked"
+  "cannot": "Locked",
+  "history": "History",
+  "success": "Cast",
+  "stopped": "Interrupted",
+  "failed": "Failed",
+  "listening": "Listening while open",
+  "playerUnit": "player",
+  "targetUnit": "target",
+  "focusUnit": "focus"
 }

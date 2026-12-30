@@ -11,5 +11,13 @@
   "option2": "等級上限",
   "option3": "剩餘等級",
   "results": "共 %d 列",
-  "best": "角色最高 %d · 戰隊最高 %d"
+  "best": "角色最高 %d · 戰隊最高 %d",
+  "records": "部位記錄",
+  "char": "角色最高",
+  "warband": "戰隊最高",
+  "below": "低於戰隊",
+  "recordNote": "比較目前裝等和歷史紀錄，實際升級以軌道為準。",
+  "unrecorded": "無紀錄",
+  "noRecords": "無符合條件的裝備。",
+  "versus": "目前 %d · 最高 %d"
 }

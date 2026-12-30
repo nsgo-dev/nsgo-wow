@@ -10,5 +10,13 @@
   "confirm": "Click again (5s)",
   "failed": "Could not equip. Check missing or locked items.",
   "bagged": "Equipped %d · In bags %d · Missing %d",
-  "slot": "Slot %d"
+  "slot": "Slot %d",
+  "save": "New set",
+  "create": "Save equipped gear",
+  "again": "Click to create",
+  "slotHint": "Available name",
+  "check": "Check saved sets",
+  "description": "Save a new set from worn items, inspect missing gear and switch sets.",
+  "full": "No free NSGo name",
+  "unsupported": "Unavailable on this character"
 }

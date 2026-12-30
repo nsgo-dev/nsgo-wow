@@ -10,5 +10,8 @@
   "scale": "Font size",
   "place": "Position",
   "above": "Above",
-  "below": "Below"
+  "below": "Below",
+  "target": "Gold target brackets",
+  "classTint": "Player class colors",
+  "description": "Show health percentages, class colors and a target highlight on nameplates."
 }

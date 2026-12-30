@@ -11,5 +11,13 @@
   "option2": "装等上限",
   "option3": "剩余等级",
   "results": "共 %d 行",
-  "best": "角色最高 %d · 战团最高 %d"
+  "best": "角色最高 %d · 战团最高 %d",
+  "records": "部位记录",
+  "char": "角色最高",
+  "warband": "战团最高",
+  "below": "低于战团",
+  "recordNote": "对照当前装等与历史记录，实际升级以轨道为准。",
+  "unrecorded": "暂无记录",
+  "noRecords": "暂无符合条件的装备。",
+  "versus": "当前 %d · 最高 %d"
 }

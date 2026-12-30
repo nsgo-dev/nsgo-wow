@@ -17,5 +17,19 @@
   "restricted": "戰鬥中無法查看明細",
   "abilities": "技能明細",
   "unavailable": "暫無可讀取的資料",
-  "personal": "個人資料"
+  "personal": "個人資料",
+  "defense": "承傷",
+  "taken": "所有承傷",
+  "avoidable": "可避免",
+  "dispel": "驅散",
+  "noFight": "等待遊戲記錄戰鬥。",
+  "ended": "這場戰鬥已不在遊戲紀錄中。",
+  "abilityHint": "點技能查看目標",
+  "backSpells": "返回技能",
+  "targets": "目標總計",
+  "noTargets": "沒有可讀取的目標資料。",
+  "attack": "普通攻擊",
+  "noHistory": "本次登入沒有可回看的戰鬥。",
+  "emptyHistoryHint": "點即時排名，下一次戰鬥時查看統計。",
+  "latest": "最近一場"
 }

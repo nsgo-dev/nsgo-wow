@@ -26,12 +26,16 @@ func appendInfo(tip, data V) {
 	if !db.Get("hideOwned").Has() {
 		tip.Do("AddDoubleLine", L("owned"), Text(Call("C_Item.GetItemCount", id, true)))
 	}
+	if db.Get("snapshots").Has() {
+		showStock(tip, id)
+	}
 	if db.Get("bag").Has() {
 		tip.Do("AddDoubleLine", L("bag"), Text(Call("C_Item.GetItemCount", id, false)))
 	}
 	if World.Get("C_Item").Get("GetItemInfo").Has() {
-		if db.Get("price").Has() {
-			price := Nth(11, Call("C_Item.GetItemInfo", id))
+		// A base ID loses upgrade and scaling data and can quote the wrong price.
+		if db.Get("price").Has() && suite.Get("safe").Invoke(link).Has() && link.Has() {
+			price := Nth(11, Call("C_Item.GetItemInfo", link))
 			if price.Has() && Number(price) > 0 {
 				tip.Do("AddDoubleLine", L("price"), suite.Get("coin").Invoke(price))
 			}
@@ -75,6 +79,7 @@ func render(b V, mode string) {
 		option(b, db, "bag", L("bag"), false)
 		option(b, db, "price", L("price"), false)
 		option(b, db, "stack", L("stack"), false)
+		option(b, db, "snapshots", L("snapshots"), false)
 	}
 }
 func main() {

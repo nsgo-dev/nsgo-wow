@@ -11,7 +11,7 @@ func command(arg string) {
 		api.Action(arg, "")
 		return
 	}
-	if arg == "mem" || arg == "list" {
+	if arg == "mem" || arg == "list" || arg == "check" || arg == "audit" {
 		api.Action(arg, "")
 		return
 	}
@@ -19,7 +19,7 @@ func command(arg string) {
 		api.Action("toggle", "")
 		return
 	}
-	api.Print("/nswow [setup | classic | dark | list | mem]    /nswow lang [auto | enUS | zhCN | zhTW]")
+	api.Print("/nswow [setup | classic | dark | list | mem | check | audit]    /nswow lang [auto | enUS | zhCN | zhTW]")
 }
 func attach() { api.Action("attach", "") }
 func main() {

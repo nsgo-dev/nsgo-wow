@@ -5,7 +5,7 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 var pending V
 var deadline = 0.0
 
-func cancel() { pending = Wrap(nil) }
+func cancel() { pending = Wrap(nil); gearKey = "" }
 func content(b, id V) {
 	if !World.Get("C_EquipmentSet").Get("GetItemIDs").Has() {
 		return
@@ -23,6 +23,9 @@ func content(b, id V) {
 				}
 			}
 			b.Get("row").Invoke(name, Format(L("slot"), i))
+			if World.Get("C_Item").Has() && World.Get("C_Item").Get("GetItemIconByID").Has() {
+				b.Get("icon").Invoke(Call("C_Item.GetItemIconByID", item))
+			}
 		}
 		i++
 	}
@@ -30,6 +33,10 @@ func content(b, id V) {
 func render(b V, mode string) {
 	api := World.Get("C_EquipmentSet")
 	if !api.Has() || !api.Get("GetEquipmentSetIDs").Has() {
+		return
+	}
+	if mode == "save" {
+		preview(b)
 		return
 	}
 	ids := Call("C_EquipmentSet.GetEquipmentSetIDs")
@@ -51,6 +58,7 @@ func render(b V, mode string) {
 			}
 			b.Get("row").Invoke(name, value, id)
 			b.Get("icon").Invoke(icon)
+			b.Get("progress").Invoke(worn, total)
 			if mode == "items" {
 				content(b, id)
 			}
@@ -59,6 +67,10 @@ func render(b V, mode string) {
 	}
 }
 func pick(id V, mode string) {
+	if mode == "save" {
+		create(id)
+		return
+	}
 	name, _, _, equipped, _, worn, bag, lost, _ := Results9(Call("C_EquipmentSet.GetEquipmentSetInfo", id))
 	if !name.Has() {
 		cancel()
@@ -84,5 +96,5 @@ func pick(id V, mode string) {
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
-	Private.Set("Cancel", cancel)
+	Private.Set("Confirm", cancel)
 }

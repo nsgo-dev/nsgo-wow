@@ -12,5 +12,11 @@
   "details": "详情设置",
   "price": "出售单价",
   "stack": "堆叠上限",
-  "bag": "随身数量"
+  "bag": "随身数量",
+  "snapshots": "跨角色库存快照",
+  "bagSource": "随身",
+  "personal": "银行",
+  "guild": "公会",
+  "shared": "战团银行",
+  "more": "另有 %d 个来源 · /nsbag stock"
 }

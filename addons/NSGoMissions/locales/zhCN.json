@@ -4,8 +4,14 @@
   "offers": "可派遣",
   "empty": "当前角色没有相关任务",
   "listTitle": "随从任务",
-  "description": "查看要塞、船坞、职业大厅、阵营与盟约任务。仅供查看。",
+  "description": "按版本、奖励和进度查看随从任务，悬停查看明细。",
   "category": "日常",
   "summary": "版本汇总",
-  "summaryHint": "执行中 / 已完成 / 可接取"
+  "summaryHint": "执行中 / 已完成 / 可接取",
+  "team": "需要随从 %d 人",
+  "drill": "点击版本查看明细",
+  "lootHint": "悬停看奖励与人数。全部可重置版本。",
+  "reset": "全部版本",
+  "items": "物品奖励",
+  "money": "货币奖励"
 }

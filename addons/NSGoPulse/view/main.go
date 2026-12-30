@@ -35,6 +35,13 @@ func toggle(kind, arg string) {
 			World.Set(Cat(Name, "DB"), db)
 		}
 	}
+	if arg == "clear" {
+		samples = 0
+		low = 0
+		peak = 0
+		Call("print", L("cleared"))
+		return
+	}
 	if arg == "stats" {
 		if samples == 0 {
 			Call("print", L("noData"))
@@ -77,6 +84,7 @@ func toggle(kind, arg string) {
 	bar.Do("ClearAllPoints")
 	if arg == "reset" {
 		db.Set("x", nil)
+		db.Set("y", nil)
 	}
 	if db.Get("x").Has() {
 		bar.Do("SetPoint", "BOTTOMLEFT", World.Get("UIParent"), "BOTTOMLEFT", db.Get("x"), db.Get("y"))
@@ -90,4 +98,15 @@ func toggle(kind, arg string) {
 		ticker = Call("C_Timer.NewTicker", 2, update)
 	}
 }
-func main() { Private.Set("Action", toggle) }
+func main() {
+	Private.Set("Action", toggle)
+	Private.Set("Count", func(key string) float64 {
+		if key == "low" {
+			return low
+		}
+		if key == "peak" {
+			return peak
+		}
+		return Number(samples)
+	})
+}

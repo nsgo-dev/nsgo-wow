@@ -52,6 +52,10 @@ func chain(b, line V, mode string) {
 	}
 }
 func render(b V, mode string) {
+	if mode == "atlas" {
+		atlasList(b)
+		return
+	}
 	api := World.Get("C_QuestLine")
 	if !api.Has() || !api.Get("GetAvailableQuestLines").Has() {
 		return
@@ -76,8 +80,24 @@ func render(b V, mode string) {
 func main() {
 	Private.Set("Filter", true)
 	Private.Set("Render", render)
-	Private.Set("Release", func(b V) { b.Set("storyMap", nil) })
+	Private.Set("Release", func(b V) { clearAtlas(b); b.Set("storyMap", nil) })
+	Private.Set("Switch", func(b V, mode string) {
+		clearAtlas(b)
+		if mode == "atlas" {
+			b.Set("choice", nil)
+			b.Set("action", atlasButton)
+			b.Get("searchHint").Do("SetText", L("atlasSearch"))
+		} else {
+			b.Set("choice", 1)
+			b.Set("action", func(panel V, i int) { panel.Set("choice", i) })
+			b.Get("searchHint").Do("SetText", L("caption"))
+		}
+	})
 	Private.Set("Pick", func(line V, mode string, b V) {
+		if mode == "atlas" {
+			atlasPick(b, line)
+			return
+		}
 		if mode == "route" {
 			id := line.Get("startMapID")
 			if !id.Has() || Number(id) <= 0 {

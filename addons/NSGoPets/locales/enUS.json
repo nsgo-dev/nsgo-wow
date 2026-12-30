@@ -9,5 +9,12 @@
   "option2": "Duplicates",
   "option3": "Wild caught",
   "results": "Rows · %d",
-  "copies": "×%d"
+  "copies": "×%d",
+  "level": "Level",
+  "stats": "HP %d/%d · Power %d · Speed %d",
+  "callPet": "Summon / dismiss",
+  "description": "Inspect pet models, stats and sources. Summon or dismiss available pets.",
+  "summoned": "Active",
+  "summon": "Summon",
+  "dismiss": "Dismiss"
 }

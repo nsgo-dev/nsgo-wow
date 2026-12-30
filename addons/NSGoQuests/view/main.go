@@ -19,11 +19,12 @@ func render(b V, mode string) {
 			done := Call("C_QuestLog.IsComplete", id).Has()
 			if (choice != 2 || !done) && suite.Get("matches").Invoke(info.Get("title"), b.Get("query")).Has() {
 				if mode == "route" {
-					mapID := Call("C_QuestLog.GetNextWaypoint", id)
+					mapID, x, y := Results3(Call("C_QuestLog.GetNextWaypoint", id))
 					if mapID.Has() {
 						mapInfo := Call("C_Map.GetMapInfo", mapID)
 						if mapInfo.Has() {
 							b.Get("row").Invoke(info.Get("title"), mapInfo.Get("name"), id)
+							b.Get("pin").Invoke(mapID, x, y, info.Get("title"))
 						}
 					}
 				} else if mode == "all" || (mode == "watch" && watched) || (mode == "done" && done) {
@@ -49,6 +50,9 @@ func render(b V, mode string) {
 						status = Cat(complete, "/", n-1, "  ", status)
 					}
 					b.Get("row").Invoke(info.Get("title"), status, id)
+					if n > 1 {
+						b.Get("progress").Invoke(complete, n-1)
+					}
 					if choice == 3 && objectives.Has() {
 						j := 1
 						for j < n {

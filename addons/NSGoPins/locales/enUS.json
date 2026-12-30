@@ -16,5 +16,20 @@
   "hint": "/nspin <name> to filter this route",
   "finish": "Route complete",
   "blocked": "Waypoint unavailable",
-  "filterLabel": "Route filter"
+  "filterLabel": "Route filter",
+  "listen": "Record nodes",
+  "stopListen": "Stop recording",
+  "herbs": "Herb route",
+  "ores": "Ore route",
+  "gatherHelp": "Saves recognized mining and herb casts. Stops at 200.",
+  "description": "Navigate routes or record recognized herb and mining casts. /nspin 45 32 label",
+  "badSpot": "No valid location here.",
+  "saved": "Saved %.1f, %.1f   %d/200",
+  "duplicate": "Already saved %.1f, %.1f",
+  "full": "200 pins reached. Remove a pin first.",
+  "undo": "Undo removal",
+  "deleted": "Removed. Undo before the next removal.",
+  "undoNote": "%s  %.1f, %.1f",
+  "restored": "Pin restored.",
+  "already": "Pin already exists."
 }

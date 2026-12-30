@@ -2,7 +2,7 @@
   "title": "NSGo Whisper",
   "category": "UI",
   "command": "nswhisper",
-  "version": "0.2.0",
+  "version": "0.9.0",
   "description": "Opt in for this session. Off clears all messages. Click a row to read locally.",
   "icon": "INV_Letter_15",
   "modes": [

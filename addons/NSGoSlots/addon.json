@@ -2,14 +2,15 @@
   "title": "NSGo Slots",
   "category": "UI",
   "command": "nsslots",
-  "version": "0.2.0",
-  "description": "Save a 120-slot snapshot and compare changes without modifying buttons",
+  "version": "0.12.0",
+  "description": "Drag actions. Preview, share or restore items and spells across 120 slots.",
   "icon": "INV_Misc_Book_07",
   "modes": [
     "diff",
     "layout",
     "save",
-    "gaps"
+    "gaps",
+    "bar"
   ],
   "deferred": true
 }

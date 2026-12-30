@@ -62,6 +62,17 @@ func render(b V, mode string) {
 		i++
 	}
 }
+func callMount(id V) {
+	if Call("InCombatLockdown").Has() || !World.Get("C_MountJournal").Get("SummonByID").Has() {
+		return
+	}
+	_, _, _, active, usable, _, _, _, _, hidden, owned, _ := Results12(Call("C_MountJournal.GetMountInfoByID", id))
+	if owned.Has() && usable.Has() && !active.Has() && !hidden.Has() {
+		Call("C_MountJournal.SummonByID", id)
+	} else {
+		Call("print", L("unavailable"))
+	}
+}
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Filter", true)
@@ -69,6 +80,7 @@ func main() {
 
 	Private.Set("Pick", func(id V, mode string, b V) {
 		if b.Get("choice") == Wrap(2) {
+			suite.Get("hideModel").Invoke(b)
 			db := suite.Get("db").Invoke(Name)
 			if db.Get(id).Has() {
 				db.Set(id, nil)
@@ -77,7 +89,31 @@ func main() {
 			}
 			return
 		}
-		source := Nth(3, Call("C_MountJournal.GetMountInfoExtraByID", id))
+		display, desc, source := Results3(Call("C_MountJournal.GetMountInfoExtraByID", id))
+		rows := mounts()
+		i := 1
+		for rows.Get(i).Has() {
+			e := rows.Get(i)
+			if e.Get("id") == id {
+				note := L("source")
+				if source.Has() && source != Wrap("") {
+					note = Text(source)
+				}
+				if desc.Has() {
+					note = Cat(note, "\n", desc)
+				}
+				var action V
+				if e.Get("owned").Has() && e.Get("usable").Has() && World.Get("C_MountJournal").Get("SummonByID").Has() {
+					action = Wrap(callMount)
+				}
+				suite.Get("showModel").Invoke(b, id, display, e.Get("name"), note, L("ride"), action)
+				break
+			}
+			i++
+		}
+		if b.Get("gallery").Has() && b.Get("gallery").Get("model").Get("SetDisplayInfo").Has() {
+			return
+		}
 		if source.Has() && Text(source) != "" {
 			Call("print", source)
 		} else {

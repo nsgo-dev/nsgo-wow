@@ -5,6 +5,10 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 var suite = World.Get("NSGoWoW")
 
 func render(b V, mode string) {
+	if mode == "atlas" {
+		offline(b)
+		return
+	}
 	filter := Text(b.Get("markerFilter"))
 	caption := L("reset")
 	if filter == "treasure" {
@@ -22,7 +26,7 @@ func render(b V, mode string) {
 	}
 	var origin V
 	if mode == "closest" && World.Get("C_Map").Get("GetPlayerMapPosition").Has() {
-		origin = Call("C_Map.GetPlayerMapPosition", id, "player")
+		origin = World.Get("NSGoWoW").Get("position").Invoke(Call("C_Map.GetPlayerMapPosition", id, "player"))
 	}
 	px := 0.0
 	py := 0.0
@@ -30,8 +34,8 @@ func render(b V, mode string) {
 		if !origin.Has() {
 			return
 		}
-		x := origin.Do("GetX")
-		y := origin.Do("GetY")
+		x := origin.Get("x")
+		y := origin.Get("y")
 		if !suite.Get("safe").Invoke(x).Has() || !suite.Get("safe").Invoke(y).Has() || !x.Has() || !y.Has() {
 			return
 		}
@@ -60,10 +64,10 @@ func render(b V, mode string) {
 			}
 		}
 		if info.Has() && match && suite.Get("safe").Invoke(info.Get("onMinimap")).Has() && suite.Get("safe").Invoke(info.Get("isDead")).Has() && (mode == "closest" || mode == "zone" || (mode == "near" && info.Get("onMinimap").Has()) || (mode == "alive" && !info.Get("isDead").Has())) {
-			p := Call("C_VignetteInfo.GetVignettePosition", guid, id)
+			p := suite.Get("position").Invoke(Call("C_VignetteInfo.GetVignettePosition", guid, id))
 			if p.Has() {
-				x := p.Do("GetX")
-				y := p.Do("GetY")
+				x := p.Get("x")
+				y := p.Get("y")
 				if suite.Get("safe").Invoke(x).Has() && suite.Get("safe").Invoke(y).Has() {
 					dest := Table()
 					dest.Set("map", id)
@@ -75,6 +79,7 @@ func render(b V, mode string) {
 						dy := Number(y) - py
 						dest.Set("dist", dx*dx+dy*dy)
 					}
+					observe(dest)
 					Call("table.insert", rows, dest)
 				}
 			}
@@ -88,17 +93,42 @@ func render(b V, mode string) {
 	for rows.Get(i).Has() {
 		dest := rows.Get(i)
 		b.Get("row").Invoke(dest.Get("name"), Format("%.1f, %.1f", Number(dest.Get("x"))*100, Number(dest.Get("y"))*100), dest)
+		b.Get("pin").Invoke(dest.Get("map"), dest.Get("x"), dest.Get("y"), dest.Get("name"))
 		i++
 	}
 }
-func pick(dest V, mode string) {
-	suite.Get("waypoint").Invoke(dest.Get("map"), dest.Get("x"), dest.Get("y"))
+func pick(dest V, mode string, b V) {
+	if dest.Get("zone").Has() {
+		b.Set("rareMap", dest.Get("zone"))
+		b.Set("page", 0)
+		return
+	}
+	if !suite.Get("waypoint").Invoke(dest.Get("map"), dest.Get("x"), dest.Get("y")).Has() {
+		Call("print", L("blocked"))
+	}
 }
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
-	Private.Set("Release", func(b V) { b.Set("markerFilter", nil) })
+	Private.Set("Release", reset)
+	Private.Set("Switch", func(b V, mode string) {
+		reset(b)
+		if mode == "atlas" && b.Get("query") != Wrap("") {
+			q := b.Get("query")
+			b.Set("query", "")
+			if atlas.Get(Cat("m", q)).Has() {
+				b.Set("rareMap", q)
+			} else {
+				b.Set("find", q)
+				b.Get("edit").Do("SetText", q)
+			}
+		}
+	})
 	Private.Set("ActionButton", func(b V, i int) {
+		if b.Get("mode") == Wrap("atlas") {
+			atlasAction(b, i)
+			return
+		}
 		if i == 1 {
 			b.Set("markerFilter", "rare")
 		} else if i == 2 {

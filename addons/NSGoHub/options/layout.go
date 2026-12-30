@@ -73,7 +73,7 @@ func adjust(parent V, step float64) {
 	}
 }
 func scaleControls(parent V, x, y float64) {
-	flat(parent, x, y, 34, 32, "−", Wrap(func() { adjust(parent, -5) }))
+	flat(parent, x, y, 34, 32, "-", Wrap(func() { adjust(parent, -5) }))
 	parent.Set("scaleText", ink(parent, "GameFontHighlight", x+36, y, 68, 32, "CENTER", ""))
 	parent.Set("increase", flat(parent, x+106, y, 34, 32, "+", Wrap(func() { adjust(parent, 5) })))
 	flat(parent, x+148, y, 106, 32, L("defaultScale"), Wrap(func() { adjust(parent, 0) }))

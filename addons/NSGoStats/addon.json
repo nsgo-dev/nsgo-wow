@@ -2,7 +2,7 @@
   "title": "NSGo Stats",
   "category": "UI",
   "command": "nsstats",
-  "version": "0.2.0",
+  "version": "0.9.0",
   "description": "Item levels, durability, secondary stats and attributes",
   "icon": "INV_Chest_Plate04",
   "modes": [

@@ -58,7 +58,7 @@ func (c *client) event(event string) {
 	}
 	for _, f := range c.frames {
 		if update := f.RawGetString("OnUpdate"); update != lua.LNil {
-			c.call(update, f)
+			c.call(update, f, lua.LNumber(1.0/60))
 		}
 	}
 }
@@ -70,7 +70,7 @@ func (c *client) cmd(id, arg string) {
 func (c *client) mock() {
 	noop := c.result()
 	methods := c.NewTable()
-	for _, key := range strings.Fields("SetThumbTexture SetValueStep SetObeyStepOnDrag SetOrientation SetDrawLayer EnableMouseWheel SetFrameLevel SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
+	for _, key := range strings.Fields("SetTextInsets SetThumbTexture SetValueStep SetObeyStepOnDrag SetOrientation SetDrawLayer EnableMouseWheel SetFrameLevel SetAlpha SetTexCoord SetShadowOffset SetFontObject SetAutoFocus SetMaxLetters ClearFocus SetEnabled SetSize SetTextColor SetColorTexture SetAllPoints SetPoint SetClampedToScreen SetMovable EnableMouse RegisterForDrag SetHeight SetWidth SetFrameStrata ClearAllPoints SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetScale SetFormattedText RegisterForClicks SetWordWrap SetTexture SetFont SetJustifyH") {
 		methods.RawSetString(key, noop)
 	}
 	mt := c.NewTable()
@@ -96,6 +96,7 @@ func (c *client) mock() {
 		return 0
 	}))
 	methods.RawSetString("GetFrameLevel", c.result(lua.LNumber(1)))
+	methods.RawSetString("SetParent", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSetString("parent", l.Get(2)); return 0 }))
 	methods.RawSetString("GetParent", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("parent")); return 1 }))
 	methods.RawSetString("GetText", c.fn(func(l *lua.LState) int { l.Push(l.CheckTable(1).RawGetString("text")); return 1 }))
 	methods.RawSetString("SetText", c.fn(func(l *lua.LState) int { l.CheckTable(1).RawSetString("text", l.Get(2)); return 0 }))

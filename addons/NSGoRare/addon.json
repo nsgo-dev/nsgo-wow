@@ -2,14 +2,15 @@
   "title": "NSGo Rare",
   "category": "Map",
   "command": "nsrare",
-  "version": "0.3.0",
+  "version": "0.10.0",
   "description": "Live treasures, rares and map events provided by the client. Click to navigate.",
   "icon": "Ability_Hunter_MarkedForDeath",
   "modes": [
     "near",
     "zone",
     "alive",
-    "closest"
+    "closest",
+    "atlas"
   ],
   "deferred": true
 }

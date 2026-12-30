@@ -13,7 +13,7 @@ func pair(i int, key, title string, n float64) {
 	position(i, x, 282, 40)
 	position(i+1, x+175, 282, 40)
 	caption(2+(i-7)/2, x+40, 282, 135, Cat(title, "   ", n))
-	entry(i, "−", Cat(key, "-"), false)
+	entry(i, "-", Cat(key, "-"), false)
 	entry(i+1, "+", Cat(key, "+"), false)
 }
 func cellEditor() {

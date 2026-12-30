@@ -2,8 +2,8 @@
   "title": "NSGo Plates",
   "category": "Combat",
   "command": "nsplates",
-  "version": "0.3.0",
-  "description": "Add health percentages above visible nameplates. Activate under Enable.",
+  "version": "0.12.0",
+  "description": "Show health percentages, class colors and a target highlight on nameplates.",
   "icon": "Ability_Hunter_MarkedForDeath",
   "modes": [
     "status",

@@ -2,7 +2,7 @@
   "title": "NSGo Ready",
   "category": "Group",
   "command": "nsready",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Group roles and ready checks",
   "action": "",
   "icon": "Ability_Warrior_RallyingCry"

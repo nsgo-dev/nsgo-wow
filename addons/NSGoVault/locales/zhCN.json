@@ -14,5 +14,7 @@
   "preview": "此档位尚无奖励预览。",
   "claim": "上周奖励",
   "available": "可领取",
-  "summary": "解锁栏位"
+  "summary": "解锁栏位",
+  "pvp": "评级对战",
+  "earnedLabel": "已解锁"
 }

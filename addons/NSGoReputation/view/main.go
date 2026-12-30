@@ -34,7 +34,7 @@ func add(b, rows, f V, mode string) {
 	if total > 0 && total > progress {
 		val = Cat(progress, " / ", total)
 		if mode == "near" || b.Get("choice") == Wrap(2) {
-			val = Cat("−", total-progress)
+			val = Cat(L("minus"), total-progress)
 		}
 	}
 	row := Table()
@@ -42,6 +42,8 @@ func add(b, rows, f V, mode string) {
 	row.Set("id", id)
 	row.Set("left", total-progress)
 	row.Set("value", val)
+	row.Set("progress", progress)
+	row.Set("total", total)
 	Call("table.insert", rows, row)
 }
 func render(b V, mode string) {
@@ -66,6 +68,7 @@ func render(b V, mode string) {
 	for rows.Get(i).Has() {
 		e := rows.Get(i)
 		b.Get("row").Invoke(e.Get("name"), e.Get("value"), e.Get("id"))
+		b.Get("progress").Invoke(e.Get("progress"), e.Get("total"))
 		i++
 	}
 }

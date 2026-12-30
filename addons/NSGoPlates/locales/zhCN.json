@@ -6,11 +6,13 @@
   "count": "可见姓名板",
   "empty": "暂无数据",
   "listTitle": "姓名板增强",
-  "description": "为姓名板附加血量百分比，点击启用后生效",
+  "description": "显示血量百分比，可开启职业色和当前目标高亮。",
   "category": "战斗",
   "style": "显示样式",
   "scale": "字号",
   "place": "位置",
   "above": "上方",
-  "below": "下方"
+  "below": "下方",
+  "target": "当前目标金色高亮",
+  "classTint": "玩家职业色"
 }

@@ -58,6 +58,9 @@ func record(metric string) {
 	return
 }
 func render(b V, mode string) {
+	if goldArchive(b) {
+		return
+	}
 	if !World.Get("GetMoney").Has() {
 		return
 	}
@@ -99,6 +102,41 @@ func render(b V, mode string) {
 	}
 }
 func main() {
+	Private.Set("Operate", archive)
+	Private.Set("Release", suite.Get("clearAccountView"))
+	Private.Set("Switch", suite.Get("clearAccountView"))
 	Private.Set("Render", render)
 	Private.Set("Signal", record)
+}
+func goldArchive(b V) bool {
+	if !suite.Get("accountControls").Invoke(b, L("alts")).Has() {
+		return false
+	}
+	list := suite.Get("db").Invoke("NSGoRuntime").Get(Name)
+	i := 1
+	sum := 0.0
+	for list.Has() && list.Get(i).Has() {
+		r := list.Get(i)
+		if suite.Get("matches").Invoke(r.Get("owner"), b.Get("find")).Has() {
+			b.Get("row").Invoke(r.Get("owner"), suite.Get("coin").Invoke(r.Get("cash")))
+			b.Get("subtitle").Invoke(r.Get("date"))
+			sum = sum + Number(r.Get("cash"))
+		}
+		i++
+	}
+	if Number(b.Get("n")) > 0 && b.Get("find") == Wrap("") {
+		b.Get("row").Invoke(L("sum"), suite.Get("coin").Invoke(sum))
+	}
+	return true
+}
+func archive(b V, k int) {
+	data := Table()
+	if k == 2 {
+		cash := Call("GetMoney")
+		if !suite.Get("safe").Invoke(cash).Has() || !cash.Has() {
+			return
+		}
+		data.Set("cash", cash)
+	}
+	suite.Get("accountAction").Invoke(b, k, data)
 }

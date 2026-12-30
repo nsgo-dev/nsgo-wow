@@ -1,6 +1,6 @@
 {
   "listTitle": "坐騎助手",
-  "description": "搜尋坐騎，點選查看來源或管理角色願望清單。",
+  "description": "查看坐騎模型與來源，管理願望清單或召喚可用坐騎。",
   "category": "日常",
   "empty": "沒有符合的坐騎",
   "owned": "已收集",
@@ -13,5 +13,7 @@
   "results": "共 %d 列",
   "saved": "已加入",
   "add": "加入願望清單",
-  "source": "暫無來源資訊"
+  "source": "暫無來源資訊",
+  "ride": "召喚坐騎",
+  "unavailable": "目前無法召喚該坐騎。"
 }

@@ -12,5 +12,8 @@
   "expired": "Confirmation expired",
   "again": "Confirm within 5 s",
   "stack": "Stacks",
-  "allGood": "No damaged gear"
+  "allGood": "No damaged gear",
+  "idle": "No repair or junk sale available",
+  "repairAgain": "Confirm repair (5s)",
+  "sellAgain": "Confirm sale (5s)"
 }

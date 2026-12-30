@@ -4,18 +4,24 @@ import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 var suite = World.Get("NSGoWoW")
 
-func save(id V, x, y float64, name string) {
+var removed V
+var removedAt = 0
+
+func save(id V, x, y float64, name string) string {
 	if !id.Has() || x < 0 || x > 1 || y < 0 || y > 1 {
-		return
+		return L("badSpot")
 	}
 	db := suite.Get("db").Invoke(Name)
 	n := 1
 	for db.Get(n).Has() {
+		old := db.Get(n)
+		if old.Get("id") == id && old.Get("name") == Wrap(name) && Number(old.Get("x")) == x && Number(old.Get("y")) == y {
+			return Format(L("duplicate"), 100*x, 100*y)
+		}
 		n++
 	}
 	if n > 200 {
-		Call("table.remove", db, 1)
-		n = 200
+		return L("full")
 	}
 	pin := Table()
 	pin.Set("id", id)
@@ -23,32 +29,64 @@ func save(id V, x, y float64, name string) {
 	pin.Set("y", y)
 	pin.Set("name", name)
 	db.Set(n, pin)
+	return Format(L("saved"), 100*x, 100*y, n)
 }
-func current(label string) {
+func current(label string) string {
 	id := Call("C_Map.GetBestMapForUnit", "player")
-	if !id.Has() {
+	if id.Has() {
+		pos := suite.Get("position").Invoke(Call("C_Map.GetPlayerMapPosition", id, "player"))
+		if pos.Has() {
+			x := pos.Get("x")
+			y := pos.Get("y")
+			if suite.Get("safe").Invoke(x).Has() && suite.Get("safe").Invoke(y).Has() && x.Has() && y.Has() {
+				return save(id, Number(x), Number(y), label)
+			}
+		}
+	}
+	return L("badSpot")
+}
+func restorePin(b V) {
+	if !removed.Has() {
 		return
 	}
-	pos := Call("C_Map.GetPlayerMapPosition", id, "player")
-	if !pos.Has() {
+	db := suite.Get("db").Invoke(Name)
+	n := 1
+	for db.Get(n).Has() {
+		item := db.Get(n)
+		if item.Get("id") == removed.Get("id") && item.Get("name") == removed.Get("name") && item.Get("x") == removed.Get("x") && item.Get("y") == removed.Get("y") {
+			removed = Wrap(nil)
+			b.Set("pinFeedback", L("already"))
+			return
+		}
+		n++
+	}
+	if n > 200 {
+		b.Set("pinFeedback", L("full"))
 		return
 	}
-	x := pos.Do("GetX")
-	y := pos.Do("GetY")
-	if suite.Get("safe").Invoke(x).Has() && suite.Get("safe").Invoke(y).Has() {
-		save(id, Number(x), Number(y), label)
-	}
+	Call("table.insert", db, Call("math.min", n, removedAt), removed)
+	removed = Wrap(nil)
+	b.Set("pinFeedback", L("restored"))
 }
 func matchesPin(b, p V) bool {
 	return suite.Get("matches").Invoke(p.Get("name"), b.Get("query")).Has()
 }
 func render(b V, mode string) {
 	id := Call("C_Map.GetBestMapForUnit", "player")
+	if mode == "remove" && removed.Has() {
+		b.Get("controls").Invoke(L("undo"), nil, nil, Format(L("undoNote"), removed.Get("name"), 100*Number(removed.Get("x")), 100*Number(removed.Get("y"))))
+	} else {
+		gatheringButtons(b)
+	}
+
 	note := L("hint")
 	if b.Get("routeNote").Has() && b.Get("zone") == id {
 		note = Text(b.Get("routeNote"))
 	}
 
+	if b.Get("pinFeedback").Has() {
+		note = Text(b.Get("pinFeedback"))
+	}
 	if mode == "save" {
 		b.Get("footer").Invoke(L("route"), L("reset"), L("clearRoute"), note)
 		b.Get("row").Invoke(L("here"), "+", Call("GetZoneText"))
@@ -70,7 +108,11 @@ func render(b V, mode string) {
 				name = Text(Call("GetZoneText"))
 			}
 			name = Text(Call("string.gsub", name, "|", ""))
-			save(id, Number(x)/100, Number(y)/100, name)
+			note = save(id, Number(x)/100, Number(y)/100, name)
+			b.Set("pinFeedback", note)
+		} else if x.Has() && y.Has() {
+			note = L("badSpot")
+			b.Set("pinFeedback", note)
 		}
 		if x.Has() && y.Has() {
 			b.Set("query", "")
@@ -88,18 +130,22 @@ func render(b V, mode string) {
 			label := Text(p.Get("name"))
 			if mode != "zone" {
 				mapInfo := Call("C_Map.GetMapInfo", p.Get("id"))
-				if mapInfo.Has() {
+				if mapInfo.Has() && mapInfo.Get("name") != p.Get("name") {
 					label = Cat(mapInfo.Get("name"), " · ", label)
 				}
 			}
 			b.Get("row").Invoke(label, Format("%.1f, %.1f", 100*Number(p.Get("x")), 100*Number(p.Get("y"))), p)
+			if mode == "zone" {
+				b.Get("pin").Invoke(p.Get("id"), p.Get("x"), p.Get("y"), label)
+			}
 		}
 		i++
 	}
 }
-func pick(key V, mode string) {
+func pick(key V, mode string, b V) {
 	if mode == "save" {
-		current(Text(key))
+		endRoute(b)
+		b.Set("pinFeedback", current(Text(key)))
 		return
 	}
 	if mode == "remove" {
@@ -107,7 +153,11 @@ func pick(key V, mode string) {
 		i := 1
 		for db.Get(i).Has() {
 			if db.Get(i) == key {
+				removed = key
+				removedAt = i
 				Call("table.remove", db, i)
+				endRoute(b)
+				b.Set("pinFeedback", L("deleted"))
 				return
 			}
 			i++
@@ -118,6 +168,8 @@ func pick(key V, mode string) {
 }
 func main() {
 	Private.Set("Render", render)
+	Private.Set("Restore", listen)
+	Private.Set("Operate", gatherAction)
 	Private.Set("Pick", pick)
 	Private.Set("Release", endRoute)
 	Private.Set("Switch", endRoute)

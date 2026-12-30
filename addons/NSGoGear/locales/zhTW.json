@@ -6,5 +6,7 @@
   "listTitle": "裝備耐久度",
   "warning": "NSGo Gear  裝備耐久度低於 %d%%",
   "threshold": "NSGo Gear  耐久提醒臨界值 %d%%（0 關閉）",
-  "piece": "部位 %d   %d / %d   %d%%"
+  "piece": "部位 %d   %d / %d   %d%%",
+  "muted": "NSGo Gear  提醒已關閉",
+  "compact": "最低耐久  %d%%"
 }

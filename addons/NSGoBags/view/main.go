@@ -25,7 +25,52 @@ func slots(metric string) float64 {
 	}
 	return n
 }
+
+var widget V
+
+func display(toggle bool) {
+	suite := World.Get("NSGoWoW")
+	db := World.Get(Cat(Name, "DB"))
+	if toggle {
+		db = suite.Get("db").Invoke(Name)
+		db.Set("widget", !db.Get("widget").Has())
+	}
+	if !db.Has() || !db.Get("widget").Has() {
+		if widget.Has() {
+			widget.Do("Hide")
+		}
+		return
+	}
+	if !widget.Has() {
+		widget = suite.Get("floating").Invoke(Name, 184, -190, -124)
+		widget.Get("button").Invoke(1, 17, 162, "", func() {
+			if !Call("InCombatLockdown").Has() {
+				tool := suite.Get("registry").Get("NSGoInventory")
+				if tool.Has() {
+					tool.Get("execute").Invoke("")
+				} else {
+					report("report", "detail")
+				}
+			}
+		})
+	}
+	n := slots("free")
+	label := Format(L("compact"), n, slots("all"), Call("C_Container.GetContainerNumFreeSlots", 5))
+	text := widget.Get(1).Get("label")
+	text.Do("SetText", label)
+	if n >= 0 && n < threshold() {
+		text.Do("SetTextColor", 1, 0.42, 0.25)
+	} else {
+		text.Do("SetTextColor", 0.4, 0.94, 0.8)
+	}
+	widget.Do("Show")
+}
 func report(kind, arg string) {
+	if kind == "refresh" || kind == "widget" {
+		display(kind == "widget")
+		return
+	}
+
 	if kind == "warning" {
 		Call("print", Format(L("warning"), threshold()))
 		return
@@ -38,7 +83,11 @@ func report(kind, arg string) {
 			value = Number(Call("math.fmod", threshold()+5, 25))
 		}
 		World.Get("NSGoWoW").Get("db").Invoke(Name).Set("threshold", value)
-		Call("print", Format(L("threshold"), value))
+		if value == 0 {
+			Call("print", L("muted"))
+		} else {
+			Call("print", Format(L("threshold"), value))
+		}
 		return
 	}
 	if arg == "detail" {

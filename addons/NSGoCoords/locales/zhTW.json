@@ -17,5 +17,7 @@
   "unavailable": "無法設置導航",
   "hint": "指向地圖後按 Shift",
   "savedHint": "保留最近 20 個座標",
-  "saveOK": "已儲存座標"
+  "saveOK": "已儲存座標",
+  "showBar": "顯示座標條",
+  "hideBar": "隱藏座標條"
 }

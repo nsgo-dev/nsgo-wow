@@ -17,5 +17,19 @@
   "restricted": "战斗中不可查看明细",
   "abilities": "技能明细",
   "unavailable": "暂无可读取的数据",
-  "personal": "个人数据"
+  "personal": "个人数据",
+  "defense": "承伤",
+  "taken": "全部承伤",
+  "avoidable": "可避免",
+  "dispel": "驱散",
+  "noFight": "等待游戏记录战斗。",
+  "ended": "这场战斗已不在游戏记录中。",
+  "abilityHint": "点技能查看目标",
+  "backSpells": "返回技能",
+  "targets": "目标合计",
+  "noTargets": "没有可读取的目标数据。",
+  "attack": "普通攻击",
+  "noHistory": "本次登录没有可回看的战斗。",
+  "emptyHistoryHint": "点实时排名，下一次战斗时查看统计。",
+  "latest": "最近一场"
 }

@@ -12,5 +12,7 @@
   "preview": "No reward preview available yet.",
   "claim": "Last week",
   "available": "Collect at vault",
-  "summary": "Slots unlocked"
+  "summary": "Slots unlocked",
+  "pvp": "Rated PvP",
+  "earnedLabel": "Unlocked"
 }

@@ -10,6 +10,10 @@ func render(b V, mode string) {
 	}
 	row := b.Get("row")
 	if mode == "week" || mode == "best" {
+		b.Set("emptyHint", L("noWeek"))
+		if mode == "best" {
+			b.Set("emptyHint", L("noBest"))
+		}
 		runs := Call("C_MythicPlus.GetRunHistory", false, false)
 		i := 1
 		if !runs.Has() {
@@ -43,15 +47,47 @@ func render(b V, mode string) {
 		}
 		for runs.Get(i).Has() {
 			run := runs.Get(i)
-			row.Invoke(Call("C_ChallengeMode.GetMapUIInfo", run.Get("mapChallengeModeID")), Cat("+", run.Get("level"), "  ", suite.Get("time").Invoke(run.Get("durationSec"))))
+			name, _, seconds := Results3(Call("C_ChallengeMode.GetMapUIInfo", run.Get("mapChallengeModeID")))
+			row.Invoke(name, Cat("+", run.Get("level"), "  ", suite.Get("time").Invoke(run.Get("durationSec"))))
+			if run.Get("completed") == Wrap(false) {
+				b.Get("subtitle").Invoke(L("unfinished"))
+			} else if seconds.Has() && Number(seconds) > 0 {
+				left := Number(seconds) - Number(run.Get("durationSec"))
+				status := L("timed")
+				if left < 0 {
+					status = L("over")
+				}
+				b.Get("subtitle").Invoke(Cat(status, "  ·  ", suite.Get("time").Invoke(Call("math.abs", left))))
+			}
 			i++
 		}
 		return
 	}
 	if mode == "key" || !Call("C_ChallengeMode.IsChallengeModeActive").Has() {
-		key := Call("C_MythicPlus.GetOwnedKeystoneChallengeMapID")
+		var key V
+		if World.Get("C_MythicPlus").Get("GetOwnedKeystoneChallengeMapID").Has() {
+			key = Call("C_MythicPlus.GetOwnedKeystoneChallengeMapID")
+		}
 		if key.Has() && Number(key) > 0 {
 			row.Invoke(Call("C_ChallengeMode.GetMapUIInfo", key), Cat("+", Call("C_MythicPlus.GetOwnedKeystoneLevel")))
+		}
+		if mode == "key" && World.Get("C_ChallengeMode").Get("GetMapTable").Has() {
+			pool := Call("C_ChallengeMode.GetMapTable")
+			i := 1
+			for pool.Has() && pool.Get(i).Has() {
+				name, _, limit, icon := Results4(Call("C_ChallengeMode.GetMapUIInfo", pool.Get(i)))
+				if name.Has() && limit.Has() && Number(limit) > 0 {
+					label := name
+					if pool.Get(i) == key {
+						label = Wrap(Cat("* ", name))
+					}
+					row.Invoke(label, Cat(L("pool"), " · ", suite.Get("time").Invoke(limit)))
+					if icon.Has() {
+						b.Get("icon").Invoke(icon)
+					}
+				}
+				i++
+			}
 		}
 		return
 	}
@@ -96,4 +132,10 @@ func render(b V, mode string) {
 func main() {
 	Private.Set("Render", render)
 	Private.Set("Tick", 1)
+	Private.Set("Switch", func(b V, mode string) {
+		b.Set("tick", nil)
+		if mode == "active" {
+			b.Set("tick", 1)
+		}
+	})
 }

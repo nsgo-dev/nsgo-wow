@@ -137,7 +137,7 @@ func TestPinsAndInventory(t *testing.T) {
 		l.Push(c.fields(lua.LString("itemName"), lua.LString(fmt.Sprintf("Gem [%d]", i)), lua.LString("stackCount"), lua.LNumber(3)))
 		return 1
 	}))
-	c.cmd("Inventory", "")
+	c.cmd("Inventory", "all")
 	c.click(c.board("Inventory").RawGetString("next"))
 	c.checkText("Inventory", 1, "left", "Gem [10]")
 	slots = 1
@@ -265,6 +265,12 @@ func TestWhisperPrivacy(t *testing.T) {
 	c.cmd("Whisper", "senders ally")
 	c.checkCount("Whisper", 2)
 	c.checkText("Whisper", 2, "right", "2  ·  12:30")
+	var draft string
+	c.SetGlobal("ChatFrameUtil", c.fields(lua.LString("OpenChat"), c.fn(func(l *lua.LState) int { draft = l.CheckString(1); return 0 })))
+	c.click(c.row("Whisper", 2))
+	if draft != "/w Ally " {
+		t.Fatalf("reply draft %q", draft)
+	}
 	c.extra("Whisper", 3)
 	c.checkCount("Whisper", 1)
 	c.cmd("Whisper", "off")
@@ -306,6 +312,9 @@ func TestKeystoneAndCompare(t *testing.T) {
 	c.cmd("Keys", "best")
 	c.checkCount("Keys", 1)
 	c.checkText("Keys", 1, "right", "+7  26:40")
+	c.SetField(c.GetGlobal("C_ChallengeMode"), "GetMapTable", c.result(c.list(n(10))))
+	c.cmd("Keys", "key")
+	c.checkText("Keys", 1, "right", "Dungeon limits · 30:00")
 	c.SetGlobal("GetInventoryItemLink", c.fn(func(l *lua.LState) int {
 		switch l.CheckInt(2) {
 		case 11:

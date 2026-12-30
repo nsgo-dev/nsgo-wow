@@ -5,7 +5,7 @@
   "cast": "施法",
   "channel": "引导",
   "listTitle": "施法监视",
-  "description": "查看玩家、目标、焦点及首领的读条和引导",
+  "description": "查看施法和引导，面板打开期间记录最近的施放、失败与打断。",
   "category": "战斗",
   "party": "小队施法",
   "raid": "团队施法",
@@ -14,5 +14,13 @@
   "option3": "仅引导",
   "results": "共 %d 行",
   "can": "可打断",
-  "cannot": "不可打断"
+  "cannot": "不可打断",
+  "history": "最近施法",
+  "success": "施放",
+  "stopped": "被打断",
+  "failed": "失败",
+  "listening": "打开期间记录可读施法",
+  "playerUnit": "自己",
+  "targetUnit": "目标",
+  "focusUnit": "焦点"
 }

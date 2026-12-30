@@ -15,96 +15,73 @@ func (c *client) list(values ...lua.LValue) *lua.LTable {
 	return t
 }
 
-func TestBridgeCommands(t *testing.T) {
-	c, b := moduleClient(t)
-	api := c.GetGlobal("C_AddOns")
-	c.SetField(api, "DoesAddOnExist", c.fn(func(l *lua.LState) int { l.Push(lua.LBool(l.Get(1).String() == "Plater")); return 1 }))
-	c.SetField(api, "IsAddOnLoaded", c.result(lua.LTrue, lua.LTrue))
-	c.SetField(api, "GetAddOnMetadata", c.result(lua.LString("1.2.3")))
-	c.cmd("Bridge", "catalog")
-	c.checkCount("Bridge", len(b.Addons["NSGoBridge"].Links))
-	c.cmd("Bridge", "installed")
-	c.checkCount("Bridge", 1)
-	c.checkText("Bridge", 1, "left", "Plater")
-	c.click(c.row("Bridge", 1))
-	if !strings.Contains(c.messages[len(c.messages)-1], "1.2.3") || !strings.Contains(c.messages[len(c.messages)-1], "1.0 KiB") {
-		t.Fatal(c.messages)
-	}
-	c.cmd("Bridge", "overlap")
-	c.checkText("Bridge", 1, "right", "/nsplates")
-	c.extra("Bridge", 2)
-	calls := 0
-	c.SetField(c.GetGlobal("SlashCmdList"), "PLATER", c.fn(func(l *lua.LState) int {
-		if l.GetTop() != 1 || l.CheckString(1) != "" {
-			t.Fatal("forwarded input")
-		}
-		calls++
-		return 0
-	}))
-	c.SetGlobal("SLASH_PLATER1", lua.LString("/other"))
-	c.click(c.row("Bridge", 1))
+func TestNativeShortcuts(t *testing.T) {
+	c, s := moduleClient(t)
 	c.SetGlobal("SLASH_PLATER1", lua.LString("/plater"))
+	c.SetField(c.GetGlobal("SlashCmdList"), "PLATER", c.fn(func(l *lua.LState) int { t.Fatal("external dispatch"); return 0 }))
+	c.cmd("Bridge", "modules")
+	c.checkCount("Bridge", len(s.IDs)-1)
+	c.cmd("Bridge", "catalog /nsmeter heal")
+	c.checkCount("Bridge", 1)
+	c.extra("Bridge", 2)
+	c.click(c.row("Bridge", 1))
+	suite := c.GetGlobal("NSGoWoW")
+	dock := c.GetField(suite, "quickDock").(*lua.LTable)
+	c.cmd("Bridge", "hide")
 	c.combat = true
-	c.click(c.row("Bridge", 1))
+	c.click(dock.RawGetInt(1))
+	if c.GetField(c.GetField(suite, "windows"), "NSGoMeter") != lua.LNil {
+		t.Fatal("toolbar launched in combat")
+	}
 	c.combat = false
-	if calls != 0 {
-		t.Fatal("unsafe addon launch")
+	c.click(dock.RawGetInt(1))
+	if c.board("Meter").RawGetString("mode").String() != "heal" {
+		t.Fatal("lost selected mode")
 	}
-	c.click(c.row("Bridge", 1))
-	if calls != 1 {
-		t.Fatal("verified command not invoked")
-	}
-	c.SetField(api, "IsAddOnLoaded", c.result(lua.LTrue, lua.LFalse))
-	c.click(c.row("Bridge", 1))
-	if calls != 1 {
-		t.Fatal("loading command invoked")
-	}
-	c.cmd("Bridge", "catalog PLATER")
+	c.cmd("Bridge", "open")
+	c.checkCount("Bridge", 1)
 	c.extra("Bridge", 3)
 	c.click(c.row("Bridge", 1))
-	if c.board("Plates").RawGetString("mode").String() != "status" {
-		t.Fatal("related launch")
+	c.checkCount("Bridge", 0)
+	c.cmd("Bridge", "pinned")
+	c.extra("Bridge", 2)
+	c.click(c.row("Bridge", 1))
+	if c.GetField(dock, "shown") != lua.LFalse {
+		t.Fatal("toolbar stayed open")
 	}
+	c.cmd("Bridge", "hide")
 	for _, layout := range []string{"classic", "dark"} {
 		c.cmd("Hub", layout)
 		panel := "NSGoHubPanel"
 		if layout == "dark" {
 			panel = "NSGoHubDarkPanel"
 		}
-		c.filterHub(panel, "DBM")
-		c.child(panel, "id", "NSGoBridge")
-		c.child(panel, "id", "NSGoEncounter")
+		c.filterHub(panel, "/nsmeter heal")
 		c.click(c.GetField(c.GetGlobal(panel), "hub_bridge"))
 		c.checkCount("Bridge", 1)
-		c.checkText("Bridge", 1, "left", "DBM-Core")
+		c.click(c.row("Bridge", 1))
+		if c.board("Meter").RawGetString("mode").String() != "heal" {
+			t.Fatal("hub dispatch")
+		}
+		c.cmd("Meter", "hide")
 	}
 }
-
-func TestBridgeCatalogDispatch(t *testing.T) {
-	c, b := moduleClient(t)
-	api := c.GetGlobal("C_AddOns")
-	c.SetField(api, "DoesAddOnExist", c.result(lua.LTrue))
-	c.SetField(api, "IsAddOnLoaded", c.result(lua.LTrue, lua.LTrue))
-	count := 0
-	for _, link := range b.Addons["NSGoBridge"].Links {
-		if link.Key == "" {
+func TestNativeCatalogCoverage(t *testing.T) {
+	c, s := moduleClient(t)
+	for _, id := range s.IDs {
+		if id == "NSGoBridge" {
 			continue
 		}
-		count++
-		called := false
-		c.SetGlobal("SLASH_"+link.Key+"1", lua.LString("/"+strings.ToUpper(link.Command)))
-		c.SetField(c.GetGlobal("SlashCmdList"), link.Key, c.fn(func(l *lua.LState) int { called = true; return 0 }))
-		c.cmd("Bridge", "installed "+link.Addon)
-		c.extra("Bridge", 2)
-		c.checkText("Bridge", 1, "left", link.Addon)
-		c.checkText("Bridge", 1, "right", "/"+link.Command)
-		c.click(c.row("Bridge", 1))
-		if !called {
-			t.Fatal("no dispatch", link.Addon)
+		for _, mode := range s.Addons[id].Modes {
+			c.cmd("Bridge", "catalog /"+s.Addons[id].Command+" "+mode)
+			c.checkCount("Bridge", 1)
+			c.click(c.row("Bridge", 1))
+			name := strings.TrimPrefix(id, "NSGo")
+			if c.board(name).RawGetString("mode").String() != mode {
+				t.Fatal(id, mode)
+			}
+			c.cmd(name, "hide")
 		}
-	}
-	if count != 19 {
-		t.Fatal(count)
 	}
 }
 func TestWeeklyVaultAndSets(t *testing.T) {

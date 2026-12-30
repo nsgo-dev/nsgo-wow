@@ -3,11 +3,20 @@
   "week": "Weekly",
   "near": "90%+",
   "bag": "Tracked",
-  "empty": "No data yet",
+  "empty": "Expand a currency group or search by currency ID.",
   "listTitle": "Currency caps",
   "option1": "Balance",
   "option2": "To cap",
   "option3": "Capped",
   "results": "Rows · %d",
-  "left": "Left"
+  "left": "Left",
+  "track": "Click again to track",
+  "untrack": "Click again to untrack",
+  "search": "Name or currency ID",
+  "description": "Browse caps, track currencies or save expanded lists across characters.",
+  "common": "Common",
+  "altNote": "Saves expanded currency rows. Search by name, ID or character.",
+  "each": "All records",
+  "owned": "Owned",
+  "zero": "Zero"
 }

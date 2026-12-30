@@ -2,14 +2,15 @@
   "title": "NSGo Orders",
   "category": "Daily",
   "command": "nsorders",
-  "version": "0.2.0",
-  "description": "See loaded crafting orders, tips and time remaining. No automatic claims.",
+  "version": "0.12.0",
+  "description": "Compare commission after fees, see reagents and filter recrafts.",
   "icon": "Trade_BlackSmithing",
   "modes": [
     "tips",
     "npc",
     "ready",
-    "expires"
+    "expires",
+    "catalog"
   ],
   "deferred": true
 }

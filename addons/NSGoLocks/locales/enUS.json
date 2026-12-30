@@ -4,11 +4,19 @@
   "boss": "Bosses",
   "killed": "Defeated",
   "alive": "Alive",
-  "empty": "No lockouts. Refreshing raid info…",
+  "empty": "No matching lockouts. Check Resets.",
   "listTitle": "Lockouts",
   "remaining": "Remaining",
   "option1": "All progress",
   "option2": "Unfinished",
   "option3": "Reset in 24h",
-  "results": "Rows · %d"
+  "results": "Rows · %d",
+  "reset": "Resets",
+  "timeLeft": "%dh %dm",
+  "daily": "Daily reset",
+  "weekly": "Weekly reset",
+  "both": "All timers",
+  "today": "Next 24h",
+  "worldBoss": "World bosses",
+  "noTimers": "No reset in this filter."
 }

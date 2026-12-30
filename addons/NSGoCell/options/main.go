@@ -17,6 +17,7 @@ func setup(cell, label, tool, execute, db V) V {
 	tool.Invoke(root, L("sort"), 220, func() { execute.Invoke("sort") })
 	tool.Invoke(root, L("power"), 270, func() { execute.Invoke("power") })
 	tool.Invoke(root, L("percent"), 320, func() { execute.Invoke("percent") })
+	tool.Invoke(root, L("wrapGroups"), 370, func() { execute.Invoke("columns") })
 	cells := Table()
 	headers := Table()
 	count := 0.0
@@ -47,10 +48,10 @@ func setup(cell, label, tool, execute, db V) V {
 		}
 		band := 24 + 5*(h+gap)
 		height := 36 + Number(Call("math.ceil", n/5/cols))*band
-		width := Number(Call("math.max", 560, 10+cols*(w+gap)-gap))
+		width := Number(Call("math.max", 620, 10+cols*(w+gap)-gap))
 		root.Do("SetSize", width, height)
 		root.Do("SetScale", Call("math.min", db.Get("scale"), (Number(World.Get("UIParent").Do("GetWidth"))-24)/width, (Number(World.Get("UIParent").Do("GetHeight"))-24)/height))
-		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    ", L("preview"), " ", n))
+		title.Do("SetText", Cat("|cff62dfc0NSGo Cell|r    ", L("preview"), " ", n, "   ·   ", cols, " × ", Call("math.ceil", n/5/cols)))
 		i := 1.0
 		for i <= 40 {
 			col := Number(Call("math.floor", (i-1)/5))

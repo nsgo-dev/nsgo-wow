@@ -2,9 +2,30 @@ package main
 
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
+var previous V
+var changed bool
+
+func remember(key string) {
+	previous = World.Get(key)
+	changed = true
+}
 func location(kind, arg string) {
 	key := Cat(Name, "DB")
+	if arg == "undo" {
+		if changed {
+			World.Set(key, previous)
+			previous = Wrap(nil)
+			changed = false
+			Call("print", L("undo"))
+		} else {
+			Call("print", L("unchanged"))
+		}
+		return
+	}
 	if arg == "clear" {
+		if World.Get(key).Has() {
+			remember(key)
+		}
 		World.Set(key, nil)
 		Call("print", L("cleared"))
 		return
@@ -31,12 +52,12 @@ func location(kind, arg string) {
 		return
 	}
 	id := Call("C_Map.GetBestMapForUnit", "player")
-	if id.Has() {
-		pos := Call("C_Map.GetPlayerMapPosition", id, "player")
+	if World.Get("NSGoWoW").Get("safe").Invoke(id).Has() && id.Has() {
+		pos := World.Get("NSGoWoW").Get("position").Invoke(Call("C_Map.GetPlayerMapPosition", id, "player"))
 		if pos.Has() {
-			x := pos.Do("GetX")
-			y := pos.Do("GetY")
-			if !World.Get("issecretvalue").Has() || (!Call("issecretvalue", x).Has() && !Call("issecretvalue", y).Has()) {
+			x := pos.Get("x")
+			y := pos.Get("y")
+			if World.Get("NSGoWoW").Get("safe").Invoke(x).Has() && World.Get("NSGoWoW").Get("safe").Invoke(y).Has() && x.Has() && y.Has() {
 				spot := Format("%s  %.1f, %.1f  (#%d)", Call("GetZoneText"), 100*Number(x), 100*Number(y), id)
 				if arg == "save" {
 					mark := Table()
@@ -44,6 +65,7 @@ func location(kind, arg string) {
 					mark.Set("id", id)
 					mark.Set("x", x)
 					mark.Set("y", y)
+					remember(key)
 					World.Set(key, mark)
 					spot = Cat(L("saved"), spot)
 				}

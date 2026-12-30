@@ -2,8 +2,8 @@
   "title": "NSGo Ledger",
   "category": "Daily",
   "command": "nsgold",
-  "version": "0.2.0",
-  "description": "Character balance, income, spending and the last 40 changes",
+  "version": "0.12.0",
+  "description": "Track daily and session cash flow and save balances across characters.",
   "icon": "INV_Misc_Coin_02",
   "modes": [
     "balance",

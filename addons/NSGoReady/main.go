@@ -36,6 +36,13 @@ func command(arg string) {
 	api.Notify("usage")
 }
 func main() {
+	api.On("GROUP_ROSTER_UPDATE", func() {
+		if tracking {
+			update()
+		} else {
+			api.Action("invalidate", "")
+		}
+	})
 	api.On("READY_CHECK", begin)
 	api.On("READY_CHECK_CONFIRM", update)
 	api.On("READY_CHECK_FINISHED", finish)

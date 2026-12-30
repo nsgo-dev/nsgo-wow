@@ -9,5 +9,8 @@
   "option3": "By expiry",
   "results": "Rows · %d",
   "watchLabel": "Track",
-  "unwatchLabel": "Untrack"
+  "unwatchLabel": "Untrack",
+  "regions": "Regions",
+  "back": "All areas",
+  "available": "%d active"
 }

@@ -6,11 +6,13 @@
   "count": "可見名條",
   "empty": "暫無資料",
   "listTitle": "名條增強",
-  "description": "替名條加上生命值百分比，點選啟用後生效",
+  "description": "顯示血量百分比，可開啟職業色和目前目標醒目提示。",
   "category": "戰鬥",
   "style": "顯示樣式",
   "scale": "字體大小",
   "place": "位置",
   "above": "上方",
-  "below": "下方"
+  "below": "下方",
+  "target": "目前目標金色醒目提示",
+  "classTint": "玩家職業色"
 }

@@ -115,6 +115,13 @@ func TestQuestAndWorldActions(t *testing.T) {
 	c.SetGlobal("C_TaskQuest", c.fields(lua.LString("GetQuestsOnMap"), c.result(quests),
 		lua.LString("GetQuestInfoByQuestID"), c.fn(func(l *lua.LState) int { l.Push(lua.LString("Quest " + l.Get(1).String())); return 1 }),
 		lua.LString("GetQuestTimeLeftMinutes"), c.fn(func(l *lua.LState) int { l.Push(lua.LNumber(150 - 70*l.CheckInt(1))); return 1 })))
+	c.cmd("World", "regions")
+	c.click(c.row("World", 1))
+	c.checkCount("World", 3)
+	c.click(c.row("World", 1))
+	if c.board("World").RawGetString("worldMap") != lua.LNil {
+		t.Fatal("returned to wrong map")
+	}
 	c.cmd("World", "zone")
 	c.extra("World", 3)
 	c.checkText("World", 1, "left", "Quest 2")
@@ -339,6 +346,13 @@ func TestDailyTotals(t *testing.T) {
 	c.checkText("Market", 3, "right", "240")
 	c.extra("Market", 2)
 	c.checkText("Market", 2, "right", "150")
+	c.SetGlobal("AuctionHouseFrame", lua.LNil)
+	c.SetGlobal("C_AuctionHouse", lua.LNil)
+	c.SetGlobal("GetServerTime", c.result(n(7300)))
+	c.cmd("Market", "expires")
+	c.checkText("Market", 2, "right", "Time elapsed")
+	c.checkText("Market", 3, "right", "00:01")
+	c.SetGlobal("GetServerTime", c.result(n(100)))
 
 	c.SetGlobal("TradeFrame", shown)
 	c.SetGlobal("GetPlayerTradeMoney", c.result(n(100)))
@@ -355,6 +369,20 @@ func TestDailyTotals(t *testing.T) {
 	c.cmd("Trade", "review")
 	c.checkText("Trade", 2, "right", "1 / 3")
 	c.checkText("Trade", 5, "right", "-75")
+	c.extra("Trade", 1)
+	c.SetGlobal("GetTradePlayerItemInfo", c.result(s("Item"), n(1), n(2)))
+	c.SetGlobal("GetTargetTradeMoney", c.result(n(20)))
+	c.event("TRADE_MONEY_CHANGED")
+	c.extra("Trade", 2)
+	c.checkCount("Trade", 6)
+	c.checkText("Trade", 2, "left", "Item × 3")
+	c.checkText("Trade", 3, "left", "Item × 2")
+	c.checkText("Trade", 5, "left", "25")
+	c.checkText("Trade", 6, "left", "20")
+	c.event("TRADE_CLOSED")
+	if c.board("Trade").RawGetString("tradeBase") != lua.LNil {
+		t.Fatal("trade snapshot leaked")
+	}
 	c.SetGlobal("MailFrame", shown)
 	c.SetGlobal("GetInboxNumItems", c.result(n(1)))
 	calls := 0
@@ -372,6 +400,15 @@ func TestDailyTotals(t *testing.T) {
 	c.checkCount("Mail", 3)
 	c.checkText("Mail", 1, "right", "COD  500")
 	c.checkText("Mail", 3, "right", "2")
+	mail := c.board("Mail")
+	if c.GetField(c.row("Mail", 1).RawGetString("sender"), "text") != s("Trader") {
+		t.Fatal("missing sender")
+	}
+	for i := 1; i <= 4; i++ {
+		if mail.RawGetString("mailCounts").(*lua.LTable).RawGetInt(i) != n(1) {
+			t.Fatal("mail folders", i)
+		}
+	}
 	c.extra("Mail", 2)
 	c.checkCount("Mail", 0)
 	c.SetGlobal("C_CurrencyInfo", c.fields(s("GetCurrencyListSize"), c.result(n(1)), s("GetCurrencyListInfo"), c.result(c.fields(s("name"), s("Tokens"), s("quantity"), n(10), s("maxQuantity"), n(100), s("useTotalEarnedForMaxQty"), lua.LTrue, s("totalEarned"), n(100)))))
@@ -425,12 +462,40 @@ func TestCollectionsAndSnapshots(t *testing.T) {
 	c.checkCount("Locks", 2)
 	c.checkText("Locks", 2, "left", "2")
 	c.SetGlobal("GetRaidTargetIndex", c.result(n(4)))
-	var unit string
-	c.SetGlobal("SetRaidTarget", c.fn(func(l *lua.LState) int { unit = l.CheckString(1); return 0 }))
+	c.SetGlobal("SetRaidTarget", c.fn(func(l *lua.LState) int { t.Fatal("protected call from ordinary code"); return 0 }))
 	c.cmd("Marks", "focus")
-	c.click(c.row("Marks", 3))
-	if unit != "focus" {
-		t.Fatal("wrong mark", unit)
+	var mark *lua.LTable
+	for _, button := range c.frames {
+		if button.RawGetString("parent") == c.row("Marks", 3) && button.RawGetString("type1") == s("raidtarget") {
+			mark = button
+		}
+	}
+	if mark == nil || mark.RawGetString("unit") != s("focus") || mark.RawGetString("action") != s("set") || mark.RawGetString("marker") != n(3) {
+		t.Fatal("missing secure focus action")
+	}
+	c.call(mark.RawGetString("PreClick"), mark, s("LeftButton"), lua.LFalse)
+	if c.board("Marks").RawGetString("lastRequest") != n(3) {
+		t.Fatal("no click feedback")
+	}
+	c.cmd("Marks", "pull")
+	if c.board("Marks").RawGetString("lastRequest") != lua.LNil {
+		t.Fatal("stale feedback")
+	}
+	if mark.RawGetString("macrotext1") != s("/countdown 15") || mark.RawGetString("unit") != lua.LNil {
+		t.Fatal("stale marker action")
+	}
+	c.cmd("Marks", "player")
+	c.combat = true
+	board := c.board("Marks")
+	c.call(board.RawGetString("OnEvent"), board, s("RAID_TARGET_UPDATE"))
+	c.combat = false
+	c.call(board.RawGetString("OnEvent"), board, s("PLAYER_REGEN_ENABLED"))
+	if mark.RawGetString("unit") != s("player") || mark.RawGetString("macrotext1") != lua.LNil {
+		t.Fatal("stale countdown")
+	}
+	c.cmd("Marks", "hide")
+	if mark.RawGetString("type1") != lua.LNil || mark.RawGetString("shown") == lua.LTrue {
+		t.Fatal("leaked secure action")
 	}
 	c.SetGlobal("C_UnitAuras", c.fields(s("GetAuraDataByIndex"), c.fn(func(l *lua.LState) int {
 		if l.CheckInt(2) > 2 {

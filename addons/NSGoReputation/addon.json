@@ -2,7 +2,7 @@
   "title": "NSGo Reputation",
   "category": "Daily",
   "command": "nsrep",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "description": "Click a faction to track it. Expand hidden groups in the game reputation panel.",
   "icon": "Achievement_Reputation_01",
   "modes": [

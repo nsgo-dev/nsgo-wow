@@ -2,8 +2,8 @@
   "title": "NSGo Keys",
   "category": "Group",
   "command": "nskeys",
-  "version": "0.2.0",
-  "description": "Active dungeon timer, deaths, keystone and weekly runs",
+  "version": "0.12.0",
+  "description": "Track challenge timing, keystones, dungeon time limits and weekly records.",
   "icon": "INV_Relics_Hourglass",
   "modes": [
     "active",

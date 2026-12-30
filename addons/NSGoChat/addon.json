@@ -2,8 +2,8 @@
   "title": "NSGo Chat",
   "category": "UI",
   "command": "nschat",
-  "version": "0.1.0",
-  "description": "Adjust chat font and fading per window. Reset to the saved original settings.",
+  "version": "0.12.0",
+  "description": "Switch channels, filter public messages and adjust chat fonts and fading.",
   "icon": "INV_Letter_15",
   "modes": [
     "windows",

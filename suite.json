@@ -1,6 +1,6 @@
 {
   "name": "NSGoWoW",
-  "version": "0.7.0",
+  "version": "0.12.0",
   "interface": 120107,
   "profiles": {
     "raid": [

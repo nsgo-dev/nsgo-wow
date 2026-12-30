@@ -8,9 +8,15 @@
   "elapsed": "用時",
   "empty": "沒有進行中的挑戰或鑰石",
   "listTitle": "傳奇鑰石",
-  "description": "計時、死亡罰時、鑰石及本週通關",
+  "description": "查看鑰石、副本限時、挑戰用時和本週紀錄。",
   "category": "團隊",
   "best": "本週最佳",
   "remain": "剩餘時間",
-  "over": "已超時"
+  "over": "已超時",
+  "pool": "副本限時",
+  "noWeek": "本週尚無已完成的傳奇鑰石。",
+  "noBest": "本週尚無最佳成績。",
+  "timed": "限時完成",
+  "unfinished": "未完成",
+  "result": "完成情況"
 }

@@ -1,6 +1,6 @@
 {
   "listTitle": "坐骑助手",
-  "description": "搜索坐骑，点击查看来源或管理角色心愿单。",
+  "description": "查看坐骑模型与来源，管理心愿单或召唤可用坐骑。",
   "category": "日常",
   "empty": "没有匹配的坐骑",
   "owned": "已收集",
@@ -13,5 +13,7 @@
   "results": "共 %d 行",
   "saved": "已加入",
   "add": "加入心愿单",
-  "source": "暂无来源信息"
+  "source": "暂无来源信息",
+  "ride": "召唤坐骑",
+  "unavailable": "当前不能召唤该坐骑。"
 }

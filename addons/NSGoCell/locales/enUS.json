@@ -28,5 +28,6 @@
   "offline": "Offline",
   "dead": "Dead",
   "listTitle": "Cell Raid Frames",
-  "columns": "Groups per row"
+  "columns": "Groups per row",
+  "wrapGroups": "Cols"
 }

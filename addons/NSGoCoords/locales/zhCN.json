@@ -17,5 +17,7 @@
   "unavailable": "无法设置导航",
   "hint": "指向地图后按 Shift",
   "savedHint": "记录最近 20 个坐标",
-  "saveOK": "已保存坐标"
+  "saveOK": "已保存坐标",
+  "showBar": "显示坐标条",
+  "hideBar": "隐藏坐标条"
 }

@@ -12,5 +12,6 @@
   "option3": "戰隊聲望",
   "results": "共 %d 列",
   "rank": "名望 %d",
-  "cap": "已滿"
+  "cap": "已滿",
+  "minus": "-"
 }

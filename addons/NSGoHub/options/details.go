@@ -21,7 +21,10 @@ func control(i int, text, command string, highlight bool) {
 	x := 486 + Number((i-1)%2)*189
 	y := 295 + Number(Call("math.floor", (i-1)/2))*41
 	w := 178.0
-	if i >= 5 && registry.Get(selected).Has() && registry.Get(selected).Get("mode1").Has() {
+	if selected == "NSGoBags" || selected == "NSGoGear" {
+		x = 486 + Number((i-5)%2)*189
+		y = 401 + Number(Call("math.floor", (i-5)/2))*34
+	} else if i >= 5 && registry.Get(selected).Has() && (registry.Get(selected).Get("mode1").Has() || selected == "NSGoMap" || selected == "NSGoReady" || selected == "NSGoPulse") {
 		// The second field ends at 393. Leave a gutter before the mode buttons.
 		y = 405 + Number(Call("math.floor", (i-5)/2))*43
 	} else if i >= 7 && selected == "NSGoCell" {
@@ -50,6 +53,16 @@ func flag(title string, on bool) string {
 }
 func runControl(b V) {
 	arg := Text(b.Get("arg"))
+	if arg == "@wear" && registry.Get("NSGoStats").Has() && !Call("InCombatLockdown").Has() {
+		root.Do("Hide")
+		registry.Get("NSGoStats").Get("execute").Invoke("wear")
+		return
+	}
+	if arg == "@bagGrid" && registry.Get("NSGoInventory").Has() && !Call("InCombatLockdown").Has() {
+		root.Do("Hide")
+		registry.Get("NSGoInventory").Get("execute").Invoke("")
+		return
+	}
 	if arg == "@diagnostics" {
 		openDesk(3)
 		return
@@ -91,6 +104,12 @@ func runControl(b V) {
 		return
 	}
 	remember(selected)
+	if arg == "@scene" && meta.Get("scene").Has() {
+		db := suite.Get("db").Invoke(selected)
+		db.Set("autoOpen", !db.Get("autoOpen").Has())
+		details()
+		return
+	}
 	if meta.Get("mode1").Has() {
 		if arg != "hide" {
 			root.Do("Hide")
@@ -163,6 +182,7 @@ func usage() {
 	control(9, L("refresh"), "@refresh", true)
 	control(10, L("report"), "mem", false)
 	control(11, L("diagnostics"), "@diagnostics", false)
+	control(12, L("checkSuite"), "check", false)
 	status.Do("SetText", Format("NSGo Hub    %.1f KiB", hub))
 }
 func cellToggle(i int, title, command string, enabled bool) {
@@ -248,9 +268,9 @@ func details() {
 	if selected == "changes" {
 		heading.Do("SetText", L("changes"))
 		hint.Do("SetText", Cat("NSGo   v", cfg.Get("version")))
-		field(1, L("manage"), L("newTiles"))
+		field(1, L("search"), L("newTiles"))
 		field(2, L("mapTab"), L("newNav"))
-		field(3, L("daily"), L("newSetup"))
+		field(3, L("diagnostics"), L("newSetup"))
 		control(9, L("back"), "@back", false)
 		return
 	}
@@ -297,7 +317,24 @@ func details() {
 			}
 			i++
 		}
-		if active != "" {
+		if meta.Get("mode5").Has() {
+			fifth := meta.Get("mode5")
+			control(10, Text(meta.Get("messages").Get(fifth)), Text(fifth), Text(fifth) == active)
+		}
+		if selected == "NSGoInventory" && active == "" {
+			control(10, L("bagGrid"), "grid", false)
+		}
+		if selected == "NSGoSlots" && active == "" {
+			control(9, L("barGrid"), "layout grid", false)
+		}
+		if meta.Get("scene").Has() {
+			db := World.Get(Cat(selected, "DB"))
+			enabled := db.Has() && db.Get("autoOpen").Has()
+			control(9, flag(L("autoOpen"), enabled), "@scene", enabled)
+			if active != "" && !meta.Get("mode5").Has() {
+				control(10, L("hideWindow"), "hide", false)
+			}
+		} else if active != "" {
 			control(9, L("hideWindow"), "hide", false)
 		}
 		return
@@ -321,6 +358,7 @@ func details() {
 		control(7, L("recall"), "show", false)
 		control(8, L("clear"), "clear", false)
 		control(9, L("navigate"), "go", false)
+		control(10, L("undoMark"), "undo", false)
 	} else if selected == "NSGoPulse" {
 		db := World.Get("NSGoPulseDB")
 		visible := db.Has() && db.Get("visible").Has()
@@ -330,28 +368,40 @@ func details() {
 		control(7, L("reset"), "reset", false)
 		control(8, L("compact"), "compact", db.Has() && db.Get("compact").Has())
 		control(9, L("peak"), "stats", false)
+		control(10, L("clearStats"), "clear", false)
+		count := meta.Get("count")
+		if count.Has() && Number(count.Invoke("samples")) > 0 {
+			field(2, L("peak"), Format("%.0f FPS   /   %d ms   ·   %d", count.Invoke("low"), count.Invoke("peak"), count.Invoke("samples")))
+		}
 	} else if selected == "NSGoReady" {
 		field(1, L("party"), Text(Call("math.max", 1, Call("GetNumGroupMembers"))))
 		control(5, L("roles"), "", false)
 		control(6, L("start"), "start", true)
 		control(7, L("missing"), "missing", false)
+		control(8, L("refresh"), "@refresh", false)
+		count := meta.Get("count")
+		if count.Has() && Number(count.Invoke("ready")) >= 0 {
+			field(2, L("counts"), Format("%d   /   %d   /   %d", count.Invoke("ready"), count.Invoke("no"), count.Invoke("waiting")))
+		}
 		status.Do("SetText", L("leader"))
 	} else if selected == "NSGoBags" || selected == "NSGoGear" {
 		limit := meta.Get("count").Invoke("threshold")
 		alert := L("off")
 		if selected == "NSGoBags" {
-			free := 0.0
-			bag := 0
-			for bag <= 4 {
-				free = free + Number(Call("C_Container.GetContainerNumFreeSlots", bag))
-				bag++
+			count := meta.Get("count")
+			free := count.Invoke("free")
+			bags := Format("%d / %d", free, count.Invoke("all"))
+			reagents := Format("%d / %d", Call("C_Container.GetContainerNumFreeSlots", 5), Call("C_Container.GetContainerNumSlots", 5))
+			if dark {
+				field(1, L("free"), bags)
+				field(3, L("reagents"), reagents)
+			} else {
+				field(1, L("free"), Cat(bags, "   ·   ", L("reagents"), "   ", reagents))
 			}
-			field(1, L("free"), Text(free))
-			field(2, L("reagents"), Text(Call("C_Container.GetContainerNumFreeSlots", 5)))
 			if Number(limit) > 0 {
 				alert = Format(L("belowSlots"), limit)
 			}
-			field(3, L("alert"), alert)
+			field(2, L("alert"), alert)
 		} else {
 			value := "—"
 			if meta.Get("count").Has() {
@@ -366,6 +416,15 @@ func details() {
 			}
 			field(2, L("alert"), alert)
 		}
+		if selected == "NSGoBags" && registry.Get("NSGoInventory").Has() {
+			control(5, L("bagGrid"), "@bagGrid", true)
+		} else if selected == "NSGoGear" && registry.Get("NSGoStats").Has() {
+			control(5, L("wearView"), "@wear", true)
+		}
+		db := World.Get(Cat(selected, "DB"))
+		control(6, L("widget"), "widget", db.Has() && db.Get("widget").Has())
+		control(7, L("disableLimit"), "off", Number(limit) == 0)
+		control(8, L("defaultLimit"), "default", false)
 		control(9, L("report"), "", true)
 		control(10, L("refresh"), "@refresh", false)
 		control(11, L("limit"), "next", false)

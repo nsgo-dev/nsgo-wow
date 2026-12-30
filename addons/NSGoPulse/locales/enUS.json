@@ -1,5 +1,6 @@
 {
   "listTitle": "Performance Bar",
   "stats": "Lowest %.0f FPS · Peak world %d ms · %d samples",
-  "noData": "Enable the bar to start sampling."
+  "noData": "Enable the bar to start sampling.",
+  "cleared": "Performance samples cleared."
 }

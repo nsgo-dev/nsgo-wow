@@ -8,6 +8,10 @@ var waiting int
 var missing V
 
 func report(kind, arg string) {
+	if kind == "invalidate" {
+		missing = Wrap(nil)
+		return
+	}
 	if kind == "start" {
 		if !Call("IsInGroup").Has() || (!Call("UnitIsGroupLeader", "player").Has() && !Call("UnitIsGroupAssistant", "player").Has()) {
 			Call("print", L("leader"))
@@ -46,9 +50,9 @@ func report(kind, arg string) {
 	if kind == "snapshot" || kind == "missing" {
 		missing = Table()
 	}
-	ready = 0
-	no = 0
-	waiting = 0
+	yesCount := 0
+	noCount := 0
+	waitCount := 0
 	i := 1.0
 	for i <= n {
 		unit := "player"
@@ -84,14 +88,19 @@ func report(kind, arg string) {
 				}
 			}
 			if Text(status) == "ready" {
-				ready++
+				yesCount++
 			} else if Text(status) == "notready" {
-				no++
+				noCount++
 			} else if Text(status) == "waiting" {
-				waiting++
+				waitCount++
 			}
 		}
 		i++
+	}
+	if kind == "snapshot" {
+		ready = yesCount
+		no = noCount
+		waiting = waitCount
 	}
 	if kind == "missing" {
 		report("missing", "")
@@ -99,7 +108,21 @@ func report(kind, arg string) {
 		return
 	}
 	if kind == "report" {
-		Call("print", Format(L("roles"), n, tanks, heals, damage, ready, waiting))
+		Call("print", Format(L("roles"), n, tanks, heals, damage, yesCount, waitCount))
 	}
 }
-func main() { Private.Set("Action", report) }
+func main() {
+	Private.Set("Action", report)
+	Private.Set("Count", func(key string) int {
+		if !missing.Has() {
+			return -1
+		}
+		if key == "ready" {
+			return ready
+		}
+		if key == "no" {
+			return no
+		}
+		return waiting
+	})
+}
