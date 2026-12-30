@@ -9,5 +9,8 @@
   "session": "Session",
   "today": "Today",
   "net": "Net change",
-  "count": "Transactions"
+  "count": "Transactions",
+  "alts": "Save balances on each character. Totals are snapshots.",
+  "sum": "Saved total",
+  "description": "Track daily and session cash flow and save balances across characters."
 }

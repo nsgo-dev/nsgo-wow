@@ -10,5 +10,6 @@
   "option3": "Warband",
   "results": "Rows · %d",
   "rank": "Renown %d",
-  "cap": "Max"
+  "cap": "Max",
+  "minus": "−"
 }

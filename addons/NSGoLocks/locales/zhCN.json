@@ -4,7 +4,7 @@
   "boss": "首领详情",
   "killed": "已击败",
   "alive": "未击败",
-  "empty": "暂无锁定，正在同步副本信息",
+  "empty": "无匹配进度，重置页可查看刷新时间。",
   "listTitle": "副本进度",
   "description": "副本锁定、已击败首领和重置倒计时",
   "category": "团队",
@@ -12,5 +12,13 @@
   "option1": "全部进度",
   "option2": "未打完",
   "option3": "24 小时内重置",
-  "results": "共 %d 行"
+  "results": "共 %d 行",
+  "reset": "重置",
+  "timeLeft": "%d小时%d分",
+  "daily": "日常重置",
+  "weekly": "每周重置",
+  "both": "全部时间",
+  "today": "24 小时内",
+  "worldBoss": "世界首领",
+  "noTimers": "当前条件下没有重置记录。"
 }

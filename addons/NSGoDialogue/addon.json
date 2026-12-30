@@ -2,14 +2,15 @@
   "title": "NSGo Dialogue",
   "category": "Map",
   "command": "nsdialog",
-  "version": "0.2.0",
+  "version": "0.12.0",
   "description": "Read current NPC options and quest states. Click a quest to track it after accepting.",
   "icon": "INV_Misc_Book_11",
   "modes": [
     "active",
     "offers",
     "options",
-    "turnin"
+    "turnin",
+    "return"
   ],
   "deferred": true
 }

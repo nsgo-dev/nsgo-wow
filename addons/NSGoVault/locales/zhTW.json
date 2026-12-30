@@ -14,5 +14,7 @@
   "preview": "此階級尚無獎勵預覽。",
   "claim": "上週獎勵",
   "available": "可領取",
-  "summary": "已解鎖欄位"
+  "summary": "已解鎖欄位",
+  "pvp": "積分對戰",
+  "earnedLabel": "已解鎖"
 }

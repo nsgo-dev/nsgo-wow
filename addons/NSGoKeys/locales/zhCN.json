@@ -8,9 +8,15 @@
   "elapsed": "用时",
   "empty": "没有进行中的挑战或钥石",
   "listTitle": "大秘境",
-  "description": "计时、死亡罚时、钥石及本周通关",
+  "description": "查看钥石、副本限时、挑战用时和本周记录。",
   "category": "团队",
   "best": "本周最佳",
   "remain": "剩余时间",
-  "over": "已超时"
+  "over": "已超时",
+  "pool": "副本限时",
+  "noWeek": "本周暂无已完成的大秘境。",
+  "noBest": "本周暂无最佳成绩。",
+  "timed": "限时完成",
+  "unfinished": "未完成",
+  "result": "完成情况"
 }

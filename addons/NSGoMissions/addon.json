@@ -2,8 +2,8 @@
   "title": "NSGo Missions",
   "category": "Daily",
   "command": "nsmissions",
-  "version": "0.2.0",
-  "description": "Check garrison, class hall, BfA and covenant missions. Read only.",
+  "version": "0.12.0",
+  "description": "Inspect missions by expansion, reward type and status.",
   "icon": "INV_Scroll_03",
   "modes": [
     "active",

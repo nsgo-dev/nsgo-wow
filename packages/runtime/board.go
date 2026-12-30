@@ -61,6 +61,12 @@ func tool(parent V, x, y, width float64, title string, fn V) V {
 	return b
 }
 func addRow(b, label, value, token, maximum V, numeric bool) {
+	// Local find never changes a module's command input (e.g. add or save).
+	b.Set("skipIcon", false)
+	if b.Get("find").Has() && Text(b.Get("find")) != "" && !containsText(label, b.Get("find")) && !containsText(value, b.Get("find")) {
+		b.Set("skipIcon", true)
+		return
+	}
 	n := Number(b.Get("n")) + 1
 	b.Set("n", n)
 	pos := n - 9*Number(b.Get("page"))
@@ -74,6 +80,7 @@ func addRow(b, label, value, token, maximum V, numeric bool) {
 		row.Get("left").Do("SetPoint", "TOPLEFT", 5, 0)
 		row.Get("left").Do("SetWidth", 212)
 	}
+	row.Set("subtitle", nil)
 	row.Set("token", token)
 	row.Get("hover").Do("SetShown", token.Has() && b.Get("pick").Has())
 	row.Get("left").Do("SetText", label)
@@ -101,13 +108,23 @@ func updateBoard(id string) {
 	}
 }
 func refreshBoard(b V) {
+	if b.Get("bindRows").Has() && Call("InCombatLockdown").Has() {
+		return
+	}
+	b.Set("ops", nil)
+	b.Set("emptyHint", nil)
+	b.Set("filterLabels", nil)
+	b.Set("filterHint", nil)
+	clearMap(b)
+	hovered := b.Get("detail")
 	b.Set("n", 0)
 	b.Get("render").Invoke(b, b.Get("mode"))
 	n := Number(b.Get("n"))
 	limit := Number(b.Get("limit"))
 	if n <= Number(b.Get("page"))*limit && Number(b.Get("page")) > 0 {
-		b.Set("page", 0)
+		b.Set("page", Call("math.max", 0, Number(Call("math.ceil", n/limit))-1))
 		b.Set("n", 0)
+		clearMap(b)
 		b.Get("render").Invoke(b, b.Get("mode"))
 		n = Number(b.Get("n"))
 	}
@@ -119,6 +136,7 @@ func refreshBoard(b V) {
 	for i <= 9 {
 		r := b.Get("rows").Get(i)
 		if r.Do("IsShown").Has() {
+			r.Set("subtitle", nil)
 			r.Set("token", nil)
 			r.Get("left").Do("SetText", "")
 			r.Get("right").Do("SetText", "")
@@ -126,15 +144,50 @@ func refreshBoard(b V) {
 		}
 		i++
 	}
+	if n == 0 {
+		message := b.Get("labels").Get("empty")
+		if b.Get("filter").Has() && Text(b.Get("query")) != "" || b.Get("find").Has() && Text(b.Get("find")) != "" {
+			message = Wrap(localText("No matches. Clear the search to show all rows.", "没有匹配项，清空搜索可查看全部。", "沒有符合的項目，清除搜尋可查看全部。"))
+		}
+		if b.Get("owner") == Wrap("NSGoMail") && !b.Get("mailHasData").Has() {
+			message = b.Get("labels").Get("empty")
+		}
+		if b.Get("emptyHint").Has() && (Text(b.Get("query")) == "" || b.Get("owner") == Wrap("NSGoMail") && !b.Get("mailHasData").Has()) && (!b.Get("find").Has() || b.Get("find") == Wrap("")) {
+			message = b.Get("emptyHint")
+		}
+		b.Get("empty").Do("SetText", message)
+	}
+	if hovered.Has() {
+		tip := World.Get("GameTooltip")
+		if !hovered.Do("IsShown").Has() || !usableTip(tip) || !tip.Do("IsOwned", hovered).Has() {
+			hideDetail(b)
+		} else {
+			showDetail(hovered)
+		}
+	}
 	b.Get("empty").Do("SetShown", n == 0)
+	b.Get("total").Do("SetText", Format("%d", n))
+
+	b.Get("prev").Do("SetAlpha", buttonAlpha(start > 0))
+	b.Get("next").Do("SetAlpha", buttonAlpha(n > start+limit))
 	b.Get("prev").Do("SetEnabled", start > 0)
 	b.Get("next").Do("SetEnabled", n > start+limit)
 	b.Get("pager").Do("SetText", Format("%d / %d", Number(b.Get("page"))+1, Call("math.max", 1, Call("math.ceil", n/limit))))
+	present(b)
+	if b.Get("bindRows").Has() {
+		b.Get("bindRows").Invoke(b)
+	}
 }
-func stopBoard(b V) {
+func cancelAction(b V) {
+	if b.Get("confirm").Has() {
+		b.Get("confirm").Invoke(b)
+	}
 	if b.Get("cancel").Has() {
 		b.Get("cancel").Invoke()
 	}
+}
+func stopBoard(b V) {
+	cancelAction(b)
 	if b.Get("ticker").Has() {
 		b.Get("ticker").Do("Cancel")
 		b.Set("ticker", nil)
@@ -148,25 +201,18 @@ func boardChanged(id V) {
 	}
 }
 func changeMode(b V, mode string) {
+	if b.Get("bindRows").Has() && Call("InCombatLockdown").Has() {
+		return
+	}
+	hideModel(b)
+	expand(b)
 	stopBoard(b)
 	if b.Get("switch").Has() {
 		b.Get("switch").Invoke(b, mode)
 	}
 	b.Set("mode", mode)
 	b.Set("page", 0)
-	i := 1
-	for i <= 4 {
-		btn := b.Get("modes").Get(i)
-		if Text(btn.Get("mode")) == mode {
-			btn.Get("fill").Do("SetColorTexture", 0.12, 0.34, 0.36, 1)
-			btn.Get("label").Do("SetTextColor", 0.53, 0.97, 0.89)
-		} else {
-			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
-			btn.Get("label").Do("SetTextColor", 0.78, 0.85, 0.94)
-		}
-		i++
-	}
-	b.Get("title").Do("SetText", Cat("|cff77e8d6", b.Get("caption"), "|r    ", b.Get("labels").Get(mode)))
+	paintSelection(b)
 	b.Do("Show")
 	refreshBoard(b)
 	if b.Get("tick").Has() {
@@ -178,27 +224,64 @@ func changeMode(b V, mode string) {
 	}
 	boardChanged(b.Get("owner"))
 }
+func paintSelection(b V) {
+	b.Get("title").Do("SetText", b.Get("caption"))
+	db := World.Get("NSGoHubDB")
+	if !db.Has() || !db.Get("personal").Has() {
+		db = World.Get("NSGoRuntimeDB")
+	}
+	if db.Has() && db.Get("theme").Has() {
+		r := 0.47
+		g := 0.91
+		blue := 0.84
+		if db.Get("theme") == Wrap("gold") {
+			r = 1
+			g = 0.82
+			blue = 0.44
+		}
+		if db.Get("theme") == Wrap("violet") {
+			r = 0.84
+			g = 0.73
+			blue = 1
+		}
+		b.Set("toneR", r)
+		b.Set("toneG", g)
+		b.Set("toneB", blue)
+	}
+}
 func rowClick(self V) {
 	b := self.Do("GetParent")
 	if !Call("InCombatLockdown").Has() && b.Get("pick").Has() && self.Get("token").Has() {
+		owner := b.Get("owner")
 		b.Get("pick").Invoke(self.Get("token"), b.Get("mode"), b)
-		refreshBoard(b)
+		if b.Get("owner") == owner && b.Do("IsShown").Has() {
+			refreshBoard(b)
+		}
 	}
 }
 
 // A closed board releases all module state. WoW frames live for the
 // duration of the session, so reuse them across unrelated tools.
 func releaseBoard(b V) {
+	if b.Get("secureRows").Has() && Call("InCombatLockdown").Has() {
+		return
+	}
 	// Hiding UIParent also fires OnHide. A pooled frame must stay hidden
 	// when its parent is shown again.
 	if !b.Get("owner").Has() {
 		return
 	}
+	expand(b)
+	hideDetail(b)
 	stopBoard(b)
 	b.Do("UnregisterAllEvents")
 	owner := b.Get("owner")
+	clearMap(b)
+	unstack(b)
 	windows.Set(owner, nil)
+	b.Set("design", nil)
 	b.Set("owner", nil)
+	b.Set("automatic", nil)
 	if b.Do("IsShown").Has() {
 		b.Do("Hide")
 	}
@@ -206,16 +289,32 @@ func releaseBoard(b V) {
 		b.Get("release").Invoke(b)
 		b.Set("release", nil)
 	}
+	hideModel(b)
 	clearExtras(b)
+	b.Set("operate", nil)
+	b.Set("moreInfo", nil)
+	b.Set("ops", nil)
+	hideOperations(b)
+	b.Set("beforeEvent", nil)
 	b.Set("render", nil)
 	b.Set("pick", nil)
+	b.Set("bindRows", nil)
 	b.Set("cancel", nil)
+	b.Set("confirm", nil)
 	b.Set("labels", nil)
 	b.Set("query", "")
+	b.Set("find", nil)
+	b.Set("skipIcon", nil)
+	b.Set("tick", nil)
+	b.Set("mode", nil)
 	i := 1
 	for i <= 9 {
 		r := b.Get("rows").Get(i)
 		r.Set("token", nil)
+		r.Set("subtitle", nil)
+		if r.Get("sender").Has() {
+			r.Get("sender").Do("SetText", "")
+		}
 		r.Get("left").Do("SetText", "")
 		r.Get("right").Do("SetText", "")
 		i++
@@ -232,13 +331,15 @@ func allocateBoard() V {
 	if World.Get("UISpecialFrames").Has() {
 		Call("table.insert", World.Get("UISpecialFrames"), name)
 	}
-	b.Do("SetPoint", "CENTER", (allocated-1)%6*24, -(allocated-1)%6*24)
+	b.Set("offset", (allocated-1)%6*24)
 	b.Do("SetFrameStrata", "HIGH")
+	b.Do("SetScript", "OnMouseDown", front)
 	b.Do("SetScript", "OnHide", releaseBoard)
-	b.Do("SetScript", "OnEvent", func(self V) {
-		if self.Get("cancel").Has() {
-			self.Get("cancel").Invoke()
+	b.Do("SetScript", "OnEvent", func(self, event, unit, guid, spell V) {
+		if self.Get("beforeEvent").Has() && self.Get("beforeEvent").Invoke(self, event, unit, guid, spell).Has() {
+			return
 		}
+		cancelAction(self)
 		if self.Do("IsShown").Has() {
 			refreshBoard(self)
 		}
@@ -253,14 +354,32 @@ func allocateBoard() V {
 		} else {
 			return
 		}
-		self.Set("page", page)
-		refreshBoard(self)
+		turnPage(self, page)
 	})
-	b.Set("title", textAt(b, 12, 10, 320, "LEFT"))
-	tool(b, 339, 8, 27, "×", Wrap(func() { b.Do("Hide") }))
+	b.Do("SetScript", "OnDragStop", func(self V) {
+		self.Do("StopMovingOrSizing")
+		if self.Get("owner").Has() {
+			self.Set("placed", true)
+			self.Set("letterAnchor", nil)
+			db := settings(Text(self.Get("owner")))
+			db.Set("panelX", self.Do("GetLeft"))
+			db.Set("panelY", self.Do("GetTop"))
+			if self.Get("atlasView").Has() && self.Get("atlasView").Get("active").Has() {
+				refreshBoard(self)
+			}
+		}
+	})
+	b.Set("title", textAt(b, 12, 10, 238, "LEFT"))
+	b.Set("compact", tool(b, 306, 8, 27, "-", Wrap(func() { changeSize(b) })))
+	b.Set("total", textAt(b, 253, 10, 45, "RIGHT"))
+	b.Set("close", tool(b, 339, 8, 27, "×", Wrap(func() {
+		if !b.Get("secureRows").Has() || !Call("InCombatLockdown").Has() {
+			b.Do("Hide")
+		}
+	})))
 	b.Set("modes", Table())
 	i := 1
-	for i <= 4 {
+	for i <= 5 {
 		btn := tool(b, 10+(Number(i)-1)*90, Number(layout.Get("1")), 86, "", Wrap(func(self V) { changeMode(b, Text(self.Get("mode"))) }))
 		b.Get("modes").Set(i, btn)
 		i++
@@ -272,15 +391,21 @@ func allocateBoard() V {
 		r.Do("SetPoint", "TOPLEFT", 10, -Number(layout.Get(Text(i+1))))
 		r.Do("SetSize", 356, 22)
 		bg := r.Do("CreateTexture", nil, "BACKGROUND")
+		r.Set("shade", bg)
 		bg.Do("SetAllPoints")
-		bg.Do("SetColorTexture", 0.1, 0.16, 0.26, 0.9)
+		bg.Do("SetColorTexture", 0.09, 0.145, 0.235, 0.94)
+		if i%2 == 0 {
+			bg.Do("SetColorTexture", 0.066, 0.111, 0.185, 0.94)
+		}
 		bar := Call("CreateFrame", "StatusBar", nil, r)
-		bar.Do("SetAllPoints")
+		bar.Do("SetPoint", "TOPLEFT", 218, 0)
+		bar.Do("SetPoint", "BOTTOMRIGHT", 0, 0)
 		bar.Do("SetStatusBarTexture", "Interface\\Buttons\\WHITE8X8")
 		bar.Do("SetStatusBarColor", 0.12, 0.47, 0.49, 0.76)
 		bar.Do("EnableMouse", false)
 		r.Set("bar", bar)
 		overlay := Call("CreateFrame", "Frame", nil, r)
+		r.Set("overlay", overlay)
 		overlay.Do("SetAllPoints")
 		overlay.Do("SetFrameLevel", Number(bar.Do("GetFrameLevel"))+1)
 		overlay.Do("EnableMouse", false)
@@ -288,6 +413,8 @@ func allocateBoard() V {
 		r.Set("right", textAt(overlay, 222, 0, 129, "RIGHT"))
 		r.Get("right").Do("SetTextColor", 0.65, 0.92, 0.92)
 		r.Do("SetScript", "OnClick", rowClick)
+		r.Do("SetScript", "OnEnter", showDetail)
+		r.Do("SetScript", "OnLeave", func(self V) { hideDetail(self.Do("GetParent")) })
 		hover := r.Do("CreateTexture", nil, "HIGHLIGHT")
 		hover.Do("SetAllPoints")
 		hover.Do("SetColorTexture", 0.42, 0.86, 0.87, 0.18)
@@ -295,16 +422,44 @@ func allocateBoard() V {
 		b.Get("rows").Set(i, r)
 		i++
 	}
-	b.Set("empty", textAt(b, 12, 160, 352, "CENTER"))
+	b.Set("empty", textAt(b, 24, 137, 328, "CENTER"))
+	b.Get("empty").Do("SetHeight", 88)
+	b.Get("empty").Do("SetWordWrap", true)
+	b.Get("empty").Do("SetTextColor", 0.76, 0.83, 0.93)
 
 	y := Number(layout.Get("11"))
-	b.Set("prev", tool(b, 10, y, 40, "<", Wrap(func() { b.Set("page", Number(b.Get("page"))-1); refreshBoard(b) })))
+	b.Set("prev", tool(b, 10, y, 40, "<", Wrap(func() { turnPage(b, Number(b.Get("page"))-1) })))
 	b.Set("pager", textAt(b, 53, y, 70, "CENTER"))
-	b.Set("next", tool(b, 126, y, 40, ">", Wrap(func() { b.Set("page", Number(b.Get("page"))+1); refreshBoard(b) })))
-	b.Set("reload", tool(b, 194, y, 172, "", Wrap(func() { refreshBoard(b) })))
+	b.Set("next", tool(b, 126, y, 40, ">", Wrap(func() { turnPage(b, Number(b.Get("page"))+1) })))
+	b.Set("reload", tool(b, 194, y, 172, "", Wrap(func() { cancelAction(b); refreshBoard(b) })))
+	b.Set("controls", func(a, c, d, note V) {
+		ops := Table()
+		ops.Set(1, a)
+		ops.Set(2, c)
+		ops.Set(3, d)
+		ops.Set("note", note)
+		b.Set("ops", ops)
+	})
 	b.Set("row", func(label, value, token V) { addRow(b, label, value, token, Wrap(nil), false) })
 	b.Set("number", func(label, value, maximum, token V) { addRow(b, label, value, token, maximum, true) })
+	b.Set("pin", func(id, x, y, title V) { addMapPin(b, id, x, y, title) })
+	b.Set("subtitle", func(value V) {
+		pos := Number(b.Get("n")) - 9*Number(b.Get("page"))
+		if pos >= 1 && pos <= 9 && !b.Get("skipIcon").Has() {
+			b.Get("rows").Get(pos).Set("subtitle", value)
+		}
+	})
 	b.Set("icon", func(texture V) { itemIcon(b, texture) })
+	b.Set("progress", func(value, max V) {
+		pos := Number(b.Get("n")) - 9*Number(b.Get("page"))
+		if b.Get("skipIcon").Has() || pos < 1 || pos > 9 || !safe(value) || !safe(max) || !value.Has() || !max.Has() || Number(max) <= 0 {
+			return
+		}
+		bar := b.Get("rows").Get(pos).Get("bar")
+		bar.Do("SetMinMaxValues", 0, max)
+		bar.Do("SetValue", Call("math.min", max, Call("math.max", 0, value)))
+		bar.Do("Show")
+	})
 	b.Set("footer", func(a, c, d, note V) {
 		extra := b.Get("extras")
 		extra.Get(1).Get("label").Do("SetText", a)
@@ -322,10 +477,18 @@ func createBoard(meta, impl V) V {
 	} else {
 		b = allocateBoard()
 	}
+	placeBoard(b, meta.Get("id"))
+	b.Set("n", 0)
 	b.Set("limit", 9)
 	b.Set("owner", meta.Get("id"))
 	b.Set("release", impl.Get("Release"))
+	b.Set("operate", impl.Get("Operate"))
+	b.Set("moreInfo", impl.Get("Detail"))
+	b.Set("beforeEvent", impl.Get("Event"))
 	bindExtras(b, impl)
+	if impl.Get("Confirm").Has() {
+		b.Do("RegisterEvent", "PLAYER_REGEN_DISABLED")
+	}
 	if impl.Get("events").Has() {
 		index := 1
 		for impl.Get("events").Get(index).Has() {
@@ -334,18 +497,28 @@ func createBoard(meta, impl V) V {
 		}
 	}
 	b.Set("cancel", impl.Get("Cancel"))
+	b.Set("confirm", impl.Get("Confirm"))
 	b.Set("labels", meta.Get("messages"))
-	b.Set("caption", Cat("NSGo  ·  ", meta.Get("messages").Get("caption")))
+	b.Set("caption", meta.Get("messages").Get("caption"))
+	beginDesign(b, meta)
 	b.Set("render", impl.Get("Render"))
 	b.Set("pick", impl.Get("Pick"))
+	b.Set("bindRows", impl.Get("BindRows"))
 	b.Set("tick", impl.Get("Tick"))
 	b.Get("empty").Do("SetText", meta.Get("messages").Get("empty"))
-	b.Get("reload").Get("label").Do("SetText", Cat("/", meta.Get("command"), "   ↻"))
+	configureSearch(b)
 	i := 1
-	for i <= 4 {
+	for i <= 5 {
 		btn := b.Get("modes").Get(i)
 		mode := meta.Get(Cat("mode", i))
 		btn.Set("mode", mode)
+		step := 90.0
+		if meta.Get("mode5").Has() {
+			step = 72
+		}
+		btn.Do("ClearAllPoints")
+		btn.Do("SetPoint", "TOPLEFT", 10+Number(i-1)*step, -Number(layout.Get("1")))
+		btn.Do("SetWidth", step-4)
 		if mode.Has() {
 			btn.Get("label").Do("SetText", meta.Get("messages").Get(mode))
 		}
@@ -354,12 +527,31 @@ func createBoard(meta, impl V) V {
 	}
 	return b
 }
+func loadView(meta, impl V) bool {
+	id := meta.Get("id")
+	if impl.Get("deferred").Has() && !impl.Get("Render").Has() {
+		opt := Cat(id, "_Options")
+		Call("C_AddOns.LoadAddOn", opt)
+		if !impl.Get("Render").Has() {
+			Call("print", Cat("NSGo  ", opt, "  ", meta.Get("messages").Get("loadFailure")))
+			return false
+		}
+		// Release the registration-only dictionary and share the full
+		// localized view with Hub and subsequent instances of this panel.
+		meta.Set("messages", impl.Get("messages"))
+		World.Set(opt, true)
+	}
+	return true
+}
 func openBoard(meta, impl V, arg string) {
 	if !windows.Has() {
 		windows = Table()
 		suite.Set("windows", windows)
 	}
 	id := meta.Get("id")
+	if id == Wrap("NSGoMarks") && Call("InCombatLockdown").Has() {
+		return
+	}
 	b := windows.Get(id)
 	if arg == "hide" {
 		if b.Has() {
@@ -367,30 +559,27 @@ func openBoard(meta, impl V, arg string) {
 		}
 		return
 	}
-	if impl.Get("deferred").Has() && !impl.Get("Render").Has() {
-		opt := Cat(id, "_Options")
-		Call("C_AddOns.LoadAddOn", opt)
-		if !impl.Get("Render").Has() {
-			Call("print", Cat("NSGo  ", opt, "  ", meta.Get("messages").Get("loadFailure")))
-			return
-		}
-		// Release the registration-only dictionary and share the full
-		// localized view with Hub and subsequent instances of this panel.
-		meta.Set("messages", impl.Get("messages"))
-		World.Set(opt, true)
+	if !loadView(meta, impl) {
+		return
 	}
 	if !b.Has() {
 		b = createBoard(meta, impl)
 		windows.Set(id, b)
+	}
+	front(b)
+	expand(b)
+	b.Set("automatic", nil)
+	if impl.Get("Open").Has() {
+		arg = Text(impl.Get("Open").Invoke(b, arg))
 	}
 	mode := Text(meta.Get("mode1"))
 	query := arg
 	first := Call("string.match", arg, "^%S+")
 	// Only parse a mode prefix for views that accept a query. Keep actions
 	// such as enabling message capture restricted to exact commands.
-	allow := b.Get("filter").Has() || Text(id) == "NSGoMeter" || Text(id) == "NSGoPins" || Text(id) == "NSGoRange"
+	allow := b.Get("filter").Has() || Text(id) == "NSGoMeter" || Text(id) == "NSGoPins" || Text(id) == "NSGoRange" || Text(id) == "NSGoSlots" || Text(id) == "NSGoRare" || Text(id) == "NSGoEncounter"
 	i := 1
-	for i <= 4 {
+	for i <= 5 {
 		key := meta.Get(Cat("mode", i))
 		if key.Has() && arg == Text(key) {
 			mode = arg
@@ -402,7 +591,13 @@ func openBoard(meta, impl V, arg string) {
 		i++
 	}
 	b.Set("query", query)
-	if b.Get("filter").Has() {
+	if !b.Get("filter").Has() {
+		b.Set("find", "")
+		b.Get("clearFind").Do("Hide")
+		b.Get("searchHint").Do("Show")
+		b.Get("edit").Do("SetText", "")
+	} else {
+		b.Get("clearFind").Do("SetShown", query != "")
 		b.Get("edit").Do("SetText", b.Get("query"))
 		b.Get("searchHint").Do("SetShown", Text(b.Get("query")) == "")
 	}

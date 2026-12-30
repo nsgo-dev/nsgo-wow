@@ -72,6 +72,8 @@ func timer(b, id V, mode string) {
 	cd := Call("C_Spell.GetSpellCooldown", id)
 	label := L("restricted")
 	active := false
+	var progress V
+	var maximum V
 	if readable(cd) {
 		if !cd.Get("isEnabled").Has() {
 			label = L("held")
@@ -81,6 +83,8 @@ func timer(b, id V, mode string) {
 			if left > 0 {
 				active = true
 				label = Text(suite.Get("time").Invoke(left))
+				progress = Wrap(left)
+				maximum = cd.Get("duration")
 			}
 		}
 	}
@@ -95,7 +99,9 @@ func timer(b, id V, mode string) {
 				start := charges.Get("cooldownStartTime")
 				duration := charges.Get("cooldownDuration")
 				if readable(start) && readable(duration) {
-					label = Text(suite.Get("time").Invoke(remaining(start, duration)))
+					progress = Wrap(remaining(start, duration))
+					maximum = duration
+					label = Text(suite.Get("time").Invoke(progress))
 				}
 			}
 			label = Cat(current, "/", max, "  ", label)
@@ -103,6 +109,7 @@ func timer(b, id V, mode string) {
 	}
 	if active || mode == "watch" {
 		entry(b, id, label)
+		b.Get("progress").Invoke(progress, maximum)
 	}
 }
 func render(b V, mode string) {
@@ -117,7 +124,7 @@ func render(b V, mode string) {
 			Call("print", L("bad"))
 		}
 	}
-	if mode == "bars" {
+	if mode == "bars" || mode == "watch" && !db.Get(1).Has() {
 		bars(b, db)
 		return
 	}
@@ -133,7 +140,7 @@ func render(b V, mode string) {
 }
 func pick(id V, mode string) {
 	db := suite.Get("db").Invoke(Name)
-	if mode == "bars" {
+	if mode == "bars" || mode == "watch" && !db.Get(1).Has() {
 		track(db, id)
 	} else if mode == "remove" {
 		i := index(db, id)

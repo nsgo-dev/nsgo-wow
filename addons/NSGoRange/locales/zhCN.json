@@ -11,5 +11,10 @@
   "raid": "团队",
   "outside": "超出距离",
   "counts": "范围内 / 外 / 未知",
-  "invalid": "无效法术编号"
+  "invalid": "无效法术编号",
+  "selectSpell": "用此技能测距",
+  "chooseSpell": "选择技能",
+  "target": "目标与焦点",
+  "group": "当前队伍",
+  "guide": "点选动作条技能，或输入 /nsrange 技能编号"
 }

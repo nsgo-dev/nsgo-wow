@@ -2,12 +2,14 @@
   "title": "NSGo Encounter",
   "category": "Combat",
   "command": "nsboss",
-  "version": "0.3.0",
-  "description": "Game timeline, boss health and encounter attempts",
+  "version": "0.12.0",
+  "description": "Review mechanics, watch the timeline and schedule reminders by encounter and difficulty.",
   "icon": "INV_Misc_Head_Dragon_01",
   "modes": [
     "timeline",
     "boss",
-    "attempts"
+    "attempts",
+    "guide",
+    "plan"
   ]
 }

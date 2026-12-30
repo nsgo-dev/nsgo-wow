@@ -24,6 +24,8 @@ func add(b, rows, link V, mode string) {
 	row := Table()
 	row.Set("link", link)
 	row.Set("gain", gain)
+	row.Set("progress", info.Get("currentLevel"))
+	row.Set("max", info.Get("maxLevel"))
 	val := Cat(info.Get("currentLevel"), "/", info.Get("maxLevel"))
 	if info.Get("trackString").Has() {
 		val = Cat(info.Get("trackString"), " ", val)
@@ -39,6 +41,10 @@ func add(b, rows, link V, mode string) {
 	Call("table.insert", rows, row)
 }
 func render(b V, mode string) {
+	if mode == "records" {
+		bestLevels(b)
+		return
+	}
 	api := World.Get("C_Item")
 	if !api.Has() || !api.Get("GetItemUpgradeInfo").Has() {
 		return
@@ -75,6 +81,10 @@ func render(b V, mode string) {
 	for rows.Get(i).Has() {
 		row := rows.Get(i)
 		b.Get("row").Invoke(row.Get("link"), row.Get("value"), row.Get("link"))
+		b.Get("progress").Invoke(row.Get("progress"), row.Get("max"))
+		if api.Get("GetItemIconByID").Has() {
+			b.Get("icon").Invoke(Call("C_Item.GetItemIconByID", row.Get("link")))
+		}
 		i++
 	}
 }

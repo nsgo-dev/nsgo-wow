@@ -8,5 +8,21 @@
   "rare": "Rares",
   "reset": "All markers",
   "navigate": "Choose a marker to navigate",
-  "closest": "Nearest"
+  "closest": "Nearest",
+  "atlas": "Atlas",
+  "zones": "Choose a map",
+  "back": "Back",
+  "maps": "All maps",
+  "current": "My zone",
+  "blocked": "Waypoint unavailable",
+  "countAtlas": "%d entries",
+  "description": "Search map encounters, save sightings and navigate to reference positions.",
+  "seen": "Sightings",
+  "pending": "Incomplete",
+  "all": "Show all",
+  "observed": "Last seen · click to navigate",
+  "offline": "Reference positions · not live",
+  "offlineZone": "%s · reference positions",
+  "noHistory": "No sightings yet",
+  "noArea": "No reference points here"
 }

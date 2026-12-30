@@ -48,6 +48,12 @@ func render(b V, mode string) {
 					}
 					if mode == "level" || Number(level) < average {
 						row.Invoke(link, level, link)
+						if World.Get("GetInventoryItemTexture").Has() {
+							b.Get("icon").Invoke(Call("GetInventoryItemTexture", "player", i))
+						}
+						if mode == "weak" {
+							b.Get("progress").Invoke(level, average)
+						}
 					}
 				}
 			} else {
@@ -56,6 +62,10 @@ func render(b V, mode string) {
 
 					if max.Has() && Number(max) > 0 {
 						row.Invoke(link, Format("%d / %d  ·  %d%%", value, max, Call("math.floor", Number(value)*100/Number(max))), link)
+						b.Get("progress").Invoke(value, max)
+						if World.Get("GetInventoryItemTexture").Has() {
+							b.Get("icon").Invoke(Call("GetInventoryItemTexture", "player", i))
+						}
 					}
 				}
 			}

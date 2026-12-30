@@ -15,5 +15,19 @@
   "restricted": "Details unavailable during combat",
   "abilities": "Spell details",
   "unavailable": "No readable data",
-  "personal": "My stats"
+  "personal": "My stats",
+  "defense": "Defense",
+  "taken": "Taken",
+  "avoidable": "Avoidable",
+  "dispel": "Dispels",
+  "noFight": "No combat session yet.",
+  "ended": "Session no longer available.",
+  "abilityHint": "Select a spell for targets",
+  "backSpells": "To spells",
+  "targets": "Target totals",
+  "noTargets": "No readable target details.",
+  "attack": "Melee",
+  "noHistory": "No recorded fights this session.",
+  "emptyHistoryHint": "Return to live rankings to see the next fight.",
+  "latest": "Latest fight"
 }

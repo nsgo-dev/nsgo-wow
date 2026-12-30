@@ -2,13 +2,14 @@
   "title": "NSGo Locks",
   "category": "Group",
   "command": "nslocks",
-  "version": "0.2.0",
+  "version": "0.12.0",
   "description": "Saved raids and dungeons, boss progress and reset time",
   "icon": "INV_Misc_Key_14",
   "modes": [
     "raid",
     "dungeon",
     "boss",
-    "remaining"
+    "remaining",
+    "reset"
   ]
 }

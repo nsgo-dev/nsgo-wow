@@ -259,6 +259,9 @@ func profileClick(key string) {
 	} else {
 		recommend(key)
 	}
+	if suite.Get("paintBoards").Has() {
+		suite.Get("paintBoards").Invoke()
+	}
 	if suite.Get("restyle").Has() {
 		suite.Get("restyle").Invoke()
 	}

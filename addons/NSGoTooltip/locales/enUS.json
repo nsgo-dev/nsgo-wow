@@ -10,5 +10,11 @@
   "details": "Details",
   "price": "Vendor price",
   "stack": "Stack limit",
-  "bag": "In bags"
+  "bag": "In bags",
+  "snapshots": "Stock snapshots",
+  "bagSource": "Bags",
+  "personal": "Bank",
+  "guild": "Guild",
+  "shared": "Warband",
+  "more": "%d more sources · /nsbag stock"
 }

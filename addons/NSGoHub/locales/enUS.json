@@ -6,5 +6,7 @@
   "apply": "Language preference saved. Use /reload to apply.",
   "listTitle": "Control Center",
   "suite": "NSGo Suite",
-  "combat": "Open the suite after combat."
+  "combat": "Open the suite after combat.",
+  "checkResult": "NSGo  Registered %d/%d · Panels opened %d · Skipped %d · Failed %d",
+  "auditResult": "NSGo · %d modes rendered, %d empty, %d skipped, %d errors"
 }

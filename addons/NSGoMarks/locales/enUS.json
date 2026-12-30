@@ -10,5 +10,7 @@
   "player": "Self",
   "missing": "No unit selected",
   "marked": "Current",
-  "permission": "Raid leader or assistant required"
+  "permission": "Raid leader or assistant required",
+  "requested": "Last click",
+  "hidden": "State hidden"
 }

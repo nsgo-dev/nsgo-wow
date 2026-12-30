@@ -12,19 +12,26 @@ var events = Table()
 var frame V
 
 func subscribe(event string, dispatch V, fn int) {
+	registerEvent(event, Wrap(func() { dispatch.Invoke(fn) }))
+}
+func registerEvent(event string, fn V) {
 	listeners := events.Get(event)
 	if !listeners.Has() {
 		listeners = Table()
 		events.Set(event, listeners)
 		frame.Do("RegisterEvent", event)
 	}
-	Call("table.insert", listeners, func() { dispatch.Invoke(fn) })
+	Call("table.insert", listeners, fn)
 }
-func deliver(self V, event string) {
+func deliver(self V, event string, arg1, arg2, arg3, arg4, arg5 V) {
 	callbacks := events.Get(event)
 	i := 1
 	for callbacks.Get(i).Has() {
-		Call("xpcall", callbacks.Get(i), Call("geterrorhandler"))
+		if event == "ENCOUNTER_START" || event == "ENCOUNTER_END" {
+			Call("xpcall", func() { callbacks.Get(i).Invoke(self, event, arg1, arg2, arg3, arg4, arg5) }, Call("geterrorhandler"))
+		} else {
+			Call("xpcall", callbacks.Get(i), Call("geterrorhandler"))
+		}
 		i++
 	}
 }
@@ -43,10 +50,12 @@ func makePanel(width, height float64, name V) V {
 	bg := root.Do("CreateTexture", nil, "BACKGROUND")
 	bg.Do("SetAllPoints")
 	bg.Do("SetColorTexture", 0.032, 0.056, 0.09, 0.96)
+	root.Set("surface", bg)
 	edge := root.Do("CreateTexture", nil, "BORDER")
 	edge.Do("SetPoint", "TOPLEFT")
 	edge.Do("SetPoint", "TOPRIGHT")
 	edge.Do("SetHeight", 2)
+	root.Set("accentEdge", edge)
 	edge.Do("SetColorTexture", 0.24, 0.87, 0.74, 1)
 	return root
 }
@@ -67,6 +76,10 @@ func start(meta V, implementation V, program V) {
 		meta.Set("view", implementation)
 	}
 	registry.Set(id, meta)
+	if implementation.Get("EncounterEvent").Has() {
+		registerEvent("ENCOUNTER_START", implementation.Get("EncounterEvent"))
+		registerEvent("ENCOUNTER_END", implementation.Get("EncounterEvent"))
+	}
 	Call("table.insert", order, id)
 
 	// Keep dispatch references in the VM host, separate from the view. A
@@ -88,8 +101,24 @@ func start(meta V, implementation V, program V) {
 				Call("table.insert", implementation.Get("events"), event)
 			})
 			host.Set("Action", func(kind, arg string) {
-				if kind == "open" {
+				if kind == "scene" {
+					meta.Set("scene", arg)
+				} else if kind == "arrive" || kind == "depart" {
+					scene(meta, implementation, kind)
+				} else if kind == "open" {
 					openBoard(meta, implementation, arg)
+				} else if kind == "observe" || kind == "observeLoaded" {
+					if kind == "observe" && !Call("InCombatLockdown").Has() {
+						loadView(meta, implementation)
+					}
+					if implementation.Get("Observe").Has() {
+						implementation.Get("Observe").Invoke(arg)
+					}
+				} else if kind == "restore" {
+					db := World.Get(Cat(id, "DB"))
+					if db.Has() && (db.Get("restore").Has() || id == "NSGoChat" && db.Get("muteEnabled").Has()) && loadView(meta, implementation) && implementation.Get("Restore").Has() {
+						implementation.Get("Restore").Invoke()
+					}
 				} else if kind == "update" {
 					updateBoard(id)
 				}
@@ -112,6 +141,20 @@ func main() {
 	frame = Call("CreateFrame", "Frame")
 	frame.Do("SetScript", "OnEvent", deliver)
 	suite.Set("locale", locale)
+	suite.Set("paintBoards", func() {
+		i := 1
+		for windows.Has() && order.Get(i).Has() {
+			b := windows.Get(order.Get(i))
+			if b.Has() {
+				paintSelection(b)
+				if b.Get("choice").Has() {
+					paintFilters(b)
+				}
+				present(b)
+			}
+			i++
+		}
+	})
 	suite.Set("safe", safe)
 	suite.Set("update", updateBoard)
 	suite.Set("coin", func(amount V) V {
@@ -123,10 +166,20 @@ func main() {
 	suite.Set("matches", func(name, query V) bool {
 		return Text(query) == "" || Call("string.find", Call("string.lower", Text(name)), Call("string.lower", query), 1, true).Has()
 	})
+	suite.Set("position", mapPosition)
+	suite.Set("fields", fields)
+	suite.Set("mapName", mapName)
 	suite.Set("waypoint", waypoint)
 	suite.Set("time", clock)
+	suite.Set("showModel", showModel)
+	suite.Set("hideModel", hideModel)
 	suite.Set("db", settings)
+	suite.Set("clearAccountView", clearAccountView)
+	suite.Set("accountAction", accountAction)
+	suite.Set("accountControls", accountControls)
 	suite.Set("panel", panel)
+	suite.Set("smallButton", tool)
+	suite.Set("floating", floating)
 	suite.Set("start", start)
 	suite.Set("registry", registry)
 	suite.Set("order", order)

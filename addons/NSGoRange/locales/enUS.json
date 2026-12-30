@@ -9,5 +9,10 @@
   "raid": "Raid",
   "outside": "Too far",
   "counts": "In / out / unknown",
-  "invalid": "Invalid spell ID"
+  "invalid": "Invalid spell ID",
+  "selectSpell": "Use for range",
+  "chooseSpell": "Pick spell",
+  "target": "Target / focus",
+  "group": "My group",
+  "guide": "Select a spell from your bars or enter /nsrange ID"
 }

@@ -2,14 +2,15 @@
   "title": "NSGo Finder",
   "category": "Group",
   "command": "nsfind",
-  "version": "0.2.0",
-  "description": "Filter existing group finder results by friends, age or score",
+  "version": "0.12.0",
+  "description": "Filter loaded listings by score, age, friends and estimated five-player role needs.",
   "icon": "INV_Misc_GroupLooking",
   "modes": [
     "all",
     "friends",
     "recent",
-    "score"
+    "score",
+    "random"
   ],
   "deferred": true
 }

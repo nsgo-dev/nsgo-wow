@@ -3,5 +3,7 @@
   "listTitle": "Bag Space",
   "warning": "NSGo Bags  Fewer than %d free slots",
   "threshold": "NSGo Bags  Threshold %d (0 = off)",
-  "bag": "Bag %d   Free %d / %d"
+  "bag": "Bag %d   Free %d / %d",
+  "muted": "NSGo Bags  Alerts disabled",
+  "compact": "Free %d/%d  ·  Mat %d"
 }

@@ -2,8 +2,8 @@
   "title": "NSGo Inventory",
   "category": "Daily",
   "command": "nsbag",
-  "version": "0.3.0",
-  "description": "Search by name, filter gear and junk, click a row for its tooltip",
+  "version": "0.12.0",
+  "description": "Browse bags and banks, move items and check saved stock across characters.",
   "icon": "INV_Misc_Bag_10",
   "modes": [
     "all",

@@ -2,7 +2,7 @@
   "title": "NSGo Auras",
   "category": "Combat",
   "command": "nsaura",
-  "version": "0.2.0",
+  "version": "0.9.0",
   "description": "Player buffs, debuffs and target debuffs with remaining durations when available",
   "icon": "Spell_Holy_MagicalSentry",
   "modes": [

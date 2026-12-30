@@ -15,5 +15,7 @@
   "unavailable": "Waypoint unavailable",
   "hint": "Point at the map and press Shift",
   "savedHint": "Saved positions · Last 20",
-  "saveOK": "Saved point"
+  "saveOK": "Saved point",
+  "showBar": "Show coords",
+  "hideBar": "Hide coords"
 }

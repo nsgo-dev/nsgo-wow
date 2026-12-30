@@ -5,6 +5,7 @@ import "github.com/nsgo-dev/nsgo-wow/packages/api"
 var warned bool
 
 func check() {
+	api.Action("refresh", "")
 	value := api.Count("free")
 	if value < 0 {
 		return
@@ -19,8 +20,13 @@ func check() {
 	}
 }
 func command(arg string) {
+	if arg == "widget" {
+		api.Action("widget", "")
+		return
+	}
 	if arg == "next" || arg == "off" || arg == "default" {
 		api.Action("limit", arg)
+		api.Action("refresh", "")
 		warned = false
 		return
 	}

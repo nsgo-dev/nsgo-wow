@@ -24,6 +24,7 @@ func render(b V, mode string) {
 		if !aura.Has() {
 			break
 		}
+		var elapsed V
 		t := L("active")
 		choice := Number(b.Get("choice"))
 		visible := choice == 1
@@ -31,6 +32,7 @@ func render(b V, mode string) {
 		if suite.Get("safe").Invoke(finish).Has() && finish.Has() && Number(finish) > 0 {
 			left := Number(Call("math.max", 0, Number(finish)-Number(Call("GetTime"))))
 			t = Text(suite.Get("time").Invoke(left))
+			elapsed = Wrap(left)
 			visible = visible || choice == 2 && left <= 30 || choice == 3 && left <= 10
 		}
 		name := aura.Get("name")
@@ -40,6 +42,7 @@ func render(b V, mode string) {
 				t = Cat(Format(L("stacks"), count), "   ", t)
 			}
 			b.Get("row").Invoke(name, t)
+			b.Get("progress").Invoke(elapsed, aura.Get("duration"))
 			if suite.Get("safe").Invoke(aura.Get("icon")).Has() {
 				b.Get("icon").Invoke(aura.Get("icon"))
 			}

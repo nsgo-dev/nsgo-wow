@@ -5,5 +5,12 @@
   "empty": "No missions for this character",
   "listTitle": "Mission tables",
   "summary": "By era",
-  "summaryHint": "Active / ready / offered"
+  "summaryHint": "Active / ready / offered",
+  "team": "Followers needed %d",
+  "drill": "Click an era to inspect",
+  "lootHint": "Hover to see rewards and team size.",
+  "reset": "All eras",
+  "items": "Item rewards",
+  "money": "Currencies",
+  "description": "Inspect missions by expansion, reward type and status."
 }

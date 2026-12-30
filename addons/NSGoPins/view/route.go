@@ -3,6 +3,7 @@ package main
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 func endRoute(b V) {
+	b.Set("pinFeedback", nil)
 	b.Set("routeNote", nil)
 	b.Set("zone", nil)
 	b.Set("last", nil)
@@ -10,6 +11,7 @@ func endRoute(b V) {
 
 // Do not clear a user waypoint owned by the player or another addon.
 func route(b V, action int) {
+	b.Set("pinFeedback", nil)
 	id := Call("C_Map.GetBestMapForUnit", "player")
 	if action != 1 || id != b.Get("zone") {
 		endRoute(b)

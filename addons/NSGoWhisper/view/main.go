@@ -66,6 +66,18 @@ func render(b V, mode string) {
 	}
 }
 func pick(entry V, mode string) {
+	if mode == "senders" {
+		name := entry.Get("name")
+		if suite.Get("safe").Invoke(name).Has() && name.Has() && !Call("string.find", name, "[%s|/]").Has() {
+			util := World.Get("ChatFrameUtil")
+			if util.Has() && util.Get("OpenChat").Has() {
+				util.Get("OpenChat").Invoke(Cat("/w ", name, " "))
+			} else if World.Get("ChatFrame_OpenChat").Has() {
+				Call("ChatFrame_OpenChat", Cat("/w ", name, " "))
+			}
+		}
+		return
+	}
 	Call("print", Cat(entry.Get("time"), "   ", entry.Get("name"), "  ", entry.Get("text")))
 }
 func main() {

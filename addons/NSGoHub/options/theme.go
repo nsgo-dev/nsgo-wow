@@ -143,14 +143,14 @@ func toolbar(x, y, closeX, closeY float64) {
 }
 
 // One direct entry in either layout. A search is always passed as
-// catalog text, never as a third-party command.
+// search text. The action is selected from the local suite registry.
 func bridgeLink(x, y float64) {
 	button := flat(root, x, y, 146, 34, L("bridge"), Wrap(func() {
 		meta := registry.Get("NSGoBridge")
 		if !meta.Has() || Call("InCombatLockdown").Has() {
 			return
 		}
-		arg := "installed"
+		arg := "catalog"
 		if query != "" {
 			arg = Cat("catalog ", query)
 		}

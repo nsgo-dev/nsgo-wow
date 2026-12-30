@@ -3,6 +3,10 @@ package main
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 func render(b V, mode string) {
+	if mode == "reset" {
+		calendar(b)
+		return
+	}
 	if !World.Get("GetNumSavedInstances").Has() {
 		return
 	}
@@ -40,6 +44,7 @@ func render(b V, mode string) {
 }
 func main() {
 	Private.Set("Filter", true)
+	Private.Set("Tick", 30)
 	Private.Set("Render", render)
 	Private.Set("Signal", func(metric string) {
 		if World.Get("RequestRaidInfo").Has() {

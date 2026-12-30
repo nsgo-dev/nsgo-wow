@@ -3,6 +3,18 @@ package main
 import . "github.com/nsgo-dev/nsgo-wow/packages/native"
 
 func render(b V, mode string) {
+	if mode == "return" {
+		destinations(b)
+		return
+	}
+	if mode == "offers" && (talking || questOpen()) {
+		renderRecord(b, collectQuest(), true)
+		return
+	}
+	if mode == "offers" && recent.Get(1).Has() && (!World.Get("GossipFrame").Has() || !World.Get("GossipFrame").Do("IsShown").Has()) {
+		renderRecord(b, recent.Get(recordIndex(b)), false)
+		return
+	}
 	if !World.Get("C_GossipInfo").Has() {
 		return
 	}
@@ -50,7 +62,11 @@ func render(b V, mode string) {
 		i++
 	}
 }
-func pick(id V, mode string) {
+func pick(id V, mode string, b V) {
+	if mode == "return" {
+		openQuest(id, b)
+		return
+	}
 	if Call("C_QuestLog.GetQuestWatchType", id).Has() {
 		Call("C_QuestLog.RemoveQuestWatch", id)
 	} else {
@@ -59,6 +75,16 @@ func pick(id V, mode string) {
 }
 func main() {
 	Private.Set("Filter", true)
+	Private.Set("Observe", observe)
+	Private.Set("Operate", turnRecord)
+	Private.Set("Release", func(b V) { b.Set("recordIndex", nil) })
+	Private.Set("Switch", func(b V, mode string) {
+		b.Set("recordIndex", nil)
+		if b.Get("mode") != Wrap(mode) {
+			b.Set("choice", 1)
+		}
+	})
+	Private.Set("Detail", questTip)
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
 }

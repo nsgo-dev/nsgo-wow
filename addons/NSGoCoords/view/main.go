@@ -19,11 +19,11 @@ func player(id V) V {
 	if !id.Has() {
 		return Wrap(nil)
 	}
-	pos := Call("C_Map.GetPlayerMapPosition", id, "player")
+	pos := World.Get("NSGoWoW").Get("position").Invoke(Call("C_Map.GetPlayerMapPosition", id, "player"))
 	if !pos.Has() {
 		return Wrap(nil)
 	}
-	return point(id, pos.Do("GetX"), pos.Do("GetY"))
+	return point(id, pos.Get("x"), pos.Get("y"))
 }
 func cursor() V {
 	m := World.Get("WorldMapFrame")
@@ -82,7 +82,14 @@ func render(b V, mode string) {
 			}
 		}
 	}
-	b.Get("footer").Invoke(L("save"), L("go"), L("resume"), note)
+	last := L("resume")
+	if mode == "player" {
+		last = L("showBar")
+		if suite.Get("db").Invoke(Name).Get("restore").Has() {
+			last = L("hideBar")
+		}
+	}
+	b.Get("footer").Invoke(L("save"), L("go"), last, note)
 }
 func navigate(p V) {
 	if !suite.Get("waypoint").Invoke(p.Get("map"), p.Get("x"), p.Get("y")).Has() {
@@ -93,7 +100,46 @@ func clear(b V) {
 	b.Set("coordPoint", nil)
 	b.Set("frozen", nil)
 }
+
+var widget V
+var ticker V
+
+func tick() {
+	label := widget.Get(1).Get("label")
+	p := player(Call("C_Map.GetBestMapForUnit", "player"))
+	if !p.Has() {
+		label.Do("SetText", "— , —")
+		return
+	}
+	label.Do("SetText", Format("%.2f  ·  %.2f", Number(p.Get("x"))*100, Number(p.Get("y"))*100))
+}
+func restore() {
+	if !suite.Get("db").Invoke(Name).Get("restore").Has() {
+		if ticker.Has() {
+			ticker.Do("Cancel")
+			ticker = Wrap(nil)
+		}
+		if widget.Has() {
+			widget.Do("Hide")
+		}
+		return
+	}
+	if !widget.Has() {
+		widget = suite.Get("floating").Invoke(Name, 184, 190, -124)
+		widget.Get("button").Invoke(1, 17, 162, "", func() {
+			if !Call("InCombatLockdown").Has() {
+				suite.Get("registry").Get(Name).Get("execute").Invoke("player")
+			}
+		})
+	}
+	widget.Do("Show")
+	tick()
+	if !ticker.Has() {
+		ticker = Call("C_Timer.NewTicker", 0.25, tick)
+	}
+}
 func main() {
+	Private.Set("Restore", restore)
 	Private.Set("Render", render)
 	Private.Set("Release", clear)
 	Private.Set("Switch", func(b V, mode string) {
@@ -109,7 +155,11 @@ func main() {
 	})
 	Private.Set("ActionButton", func(b V, i int) {
 		p := b.Get("coordPoint")
-		if i == 3 {
+		if i == 3 && b.Get("mode") == Wrap("player") {
+			db := suite.Get("db").Invoke(Name)
+			db.Set("restore", !db.Get("restore").Has())
+			restore()
+		} else if i == 3 {
 			clear(b)
 		} else if p.Has() && i == 1 {
 			db := suite.Get("db").Invoke(Name)

@@ -121,6 +121,14 @@ func action(kind, arg string) {
 		return
 	}
 	discover()
+	if kind == "audit" {
+		auditModes()
+		return
+	}
+	if kind == "check" {
+		checkSuite()
+		return
+	}
 	total := 0.0
 	if kind == "mem" {
 		if !World.Get("UpdateAddOnMemoryUsage").Has() || !World.Get("GetAddOnMemoryUsage").Has() {

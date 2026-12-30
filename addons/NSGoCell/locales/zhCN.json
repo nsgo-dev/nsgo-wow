@@ -30,5 +30,6 @@
   "category": "团队",
   "description": "团队框架、职责排序与点击施法",
   "listTitle": "Cell 团队框架",
-  "columns": "每行小队数"
+  "columns": "每行小队数",
+  "wrapGroups": "分列"
 }

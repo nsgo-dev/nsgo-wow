@@ -4,5 +4,7 @@
   "listTitle": "Durability",
   "warning": "NSGo Gear  Equipment durability below %d%%",
   "threshold": "NSGo Gear  Threshold %d%% (0 = off)",
-  "piece": "Slot %d   %d / %d   %d%%"
+  "piece": "Slot %d   %d / %d   %d%%",
+  "muted": "NSGo Gear  Alerts disabled",
+  "compact": "Durability  %d%%"
 }

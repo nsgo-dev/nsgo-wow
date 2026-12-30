@@ -11,5 +11,8 @@
   "results": "Rows · %d",
   "saved": "On list",
   "add": "Add",
-  "source": "No source listed"
+  "source": "No source listed",
+  "ride": "Summon mount",
+  "unavailable": "Mount unavailable.",
+  "description": "Preview mounts, inspect sources, manage a wish list or summon an available mount."
 }

@@ -6,5 +6,7 @@
   "unavailable": "NSGo Map  Coordinates are unavailable here.",
   "listTitle": "Map Coordinates",
   "nav": "Navigation started",
-  "blocked": "Cannot set a waypoint here"
+  "blocked": "Cannot set a waypoint here",
+  "undo": "Location change undone.",
+  "unchanged": "No change to undo."
 }

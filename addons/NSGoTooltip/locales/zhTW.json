@@ -12,5 +12,11 @@
   "details": "詳細設定",
   "price": "出售單價",
   "stack": "堆疊上限",
-  "bag": "隨身數量"
+  "bag": "隨身數量",
+  "snapshots": "跨角色庫存快照",
+  "bagSource": "隨身",
+  "personal": "銀行",
+  "guild": "公會",
+  "shared": "戰隊銀行",
+  "more": "另有 %d 個來源 · /nsbag stock"
 }

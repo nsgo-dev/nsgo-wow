@@ -65,15 +65,11 @@ func add(id, name, command, icon, section string) {
 	item.Set("section", section)
 	item.Set("icon", Number(icon))
 	terms := Cat(name, " ", id, " ", command, " ", section)
-	aliases := cfg.Get(Cat(id, "Aliases"))
-	if aliases.Has() {
-		terms = Cat(terms, aliases)
-	}
 	meta := registry.Get(id)
 	if meta.Has() {
 		terms = Cat(terms, " ", meta.Get("category"))
 		i := 1
-		for i <= 4 {
+		for i <= 5 {
 			mode := meta.Get(Cat("mode", i))
 			if mode.Has() {
 				terms = Cat(terms, " ", command, " ", mode, " ", meta.Get("messages").Get(mode))

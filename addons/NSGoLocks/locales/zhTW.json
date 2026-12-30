@@ -4,7 +4,7 @@
   "boss": "首領詳情",
   "killed": "已擊敗",
   "alive": "未擊敗",
-  "empty": "暫無鎖定，正在同步副本資訊",
+  "empty": "無符合進度，重置頁可查看重置時間。",
   "listTitle": "副本進度",
   "description": "副本鎖定、已擊敗首領及重置倒數",
   "category": "團隊",
@@ -12,5 +12,13 @@
   "option1": "全部進度",
   "option2": "未打完",
   "option3": "24 小時內重置",
-  "results": "共 %d 列"
+  "results": "共 %d 列",
+  "reset": "重置",
+  "timeLeft": "%d小時%d分",
+  "daily": "每日重置",
+  "weekly": "每週重置",
+  "both": "所有時間",
+  "today": "24 小時內",
+  "worldBoss": "世界首領",
+  "noTimers": "目前條件下沒有重置紀錄。"
 }

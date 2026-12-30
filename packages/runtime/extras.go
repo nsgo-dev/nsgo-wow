@@ -17,6 +17,7 @@ func footer(b V) {
 	for i <= 3 {
 		button := tool(extra, Number(i-1)*120, 0, 116, "", Wrap(func(self V) {
 			if b.Get("action").Has() && !Call("InCombatLockdown").Has() {
+				hideModel(b)
 				b.Set("page", 0)
 				b.Get("action").Invoke(b, self.Get("index"))
 				refreshBoard(b)
@@ -31,29 +32,43 @@ func filterBox(b V) {
 	if b.Get("edit").Has() {
 		return
 	}
-	edit := Call("CreateFrame", "EditBox", nil, b.Get("extras"))
+	edit := Call("CreateFrame", "EditBox", nil, b)
 	edit.Do("SetSize", 195, 24)
-	edit.Do("SetPoint", "TOPLEFT", 5, -31)
+	edit.Do("SetTextInsets", 5, 5, 0, 0)
 	edit.Do("SetFontObject", "GameFontHighlight")
 	edit.Do("SetAutoFocus", false)
 	edit.Do("SetMaxLetters", 64)
 	bg := edit.Do("CreateTexture", nil, "BACKGROUND")
 	bg.Do("SetAllPoints")
-	bg.Do("SetColorTexture", 0.15, 0.22, 0.31, 1)
+	bg.Do("SetColorTexture", 0.095, 0.10, 0.12, 1)
 	hint := textAt(edit, 5, 1, 184, "LEFT")
 	hint.Do("SetTextColor", 0.65, 0.76, 0.85)
 	b.Set("searchHint", hint)
 	edit.Do("SetScript", "OnEnterPressed", func(self V) { self.Do("ClearFocus") })
 	edit.Do("SetScript", "OnEscapePressed", func(self V) { self.Do("SetText", ""); self.Do("ClearFocus") })
 	edit.Do("SetScript", "OnTextChanged", func(self V) {
-		hint.Do("SetShown", Text(self.Do("GetText")) == "")
-		if b.Get("filter").Has() && b.Get("query") != self.Do("GetText") {
-			b.Set("query", self.Do("GetText"))
+		value := self.Do("GetText")
+		hint.Do("SetShown", Text(value) == "")
+		b.Get("clearFind").Do("SetShown", Text(value) != "")
+		key := "find"
+		if b.Get("filter").Has() {
+			key = "query"
+		}
+		if b.Get("owner").Has() && b.Get("mode").Has() && b.Get(key) != value {
+			if b.Get("confirm").Has() {
+				b.Get("confirm").Invoke(b)
+			}
+			hideModel(b)
+			b.Set(key, value)
 			b.Set("page", 0)
 			refreshBoard(b)
 		}
 	})
 	b.Set("edit", edit)
+	b.Set("clearFind", tool(b, 0, 0, 22, "×", Wrap(func() {
+		edit.Do("SetText", "")
+		edit.Do("ClearFocus")
+	})))
 }
 func bindExtras(b, impl V) {
 	b.Set("action", impl.Get("ActionButton"))
@@ -65,39 +80,6 @@ func bindExtras(b, impl V) {
 	b.Set("switch", impl.Get("Switch"))
 	if b.Get("action").Has() {
 		footer(b)
-		b.Do("SetHeight", 404)
-		b.Get("extras").Do("Show")
-		i := 1
-		for i <= 3 {
-			btn := b.Get("extras").Get(i)
-			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
-			i++
-		}
-		note := b.Get("note")
-		note.Do("ClearAllPoints")
-		if b.Get("filter").Has() {
-			filterBox(b)
-			hint := b.Get("searchHint")
-			label := impl.Get("messages").Get("search")
-			if label.Has() {
-				hint.Do("SetText", label)
-			} else if locale() == "zhCN" {
-				hint.Do("SetText", "搜索…")
-			} else if locale() == "zhTW" {
-				hint.Do("SetText", "搜尋…")
-			} else {
-				hint.Do("SetText", "Search…")
-			}
-			hint.Do("Show")
-			note.Do("SetPoint", "TOPLEFT", 206, -31)
-			note.Do("SetWidth", 150)
-		} else {
-			note.Do("SetPoint", "TOPLEFT", 0, -31)
-			note.Do("SetWidth", 356)
-		}
-		if b.Get("edit").Has() {
-			b.Get("edit").Do("SetShown", b.Get("filter").Has())
-		}
 	}
 }
 func clearExtras(b V) {
@@ -117,6 +99,9 @@ func clearExtras(b V) {
 	}
 }
 func itemIcon(b, texture V) {
+	if b.Get("skipIcon").Has() {
+		return
+	}
 	pos := Number(b.Get("n")) - 9*Number(b.Get("page"))
 	if pos < 1 || pos > 9 || !texture.Has() {
 		return
@@ -142,13 +127,17 @@ func paintFilters(b V) {
 	i := 1
 	for i <= 3 {
 		btn := extra.Get(i)
-		btn.Get("label").Do("SetText", labels.Get(Cat("option", i)))
-		if Number(b.Get("choice")) == Number(i) {
-			btn.Get("fill").Do("SetColorTexture", 0.12, 0.39, 0.40, 1)
+		if b.Get("filterLabels").Has() {
+			btn.Get("label").Do("SetText", b.Get("filterLabels").Get(i))
 		} else {
-			btn.Get("fill").Do("SetColorTexture", 0.14, 0.21, 0.32, 1)
+			btn.Get("label").Do("SetText", labels.Get(Cat("option", i)))
 		}
+
 		i++
 	}
-	b.Get("note").Do("SetText", Format(Text(labels.Get("results")), b.Get("n")))
+	if b.Get("filterHint").Has() {
+		b.Get("note").Do("SetText", b.Get("filterHint"))
+	} else {
+		b.Get("note").Do("SetText", Format(Text(labels.Get("results")), b.Get("n")))
+	}
 }

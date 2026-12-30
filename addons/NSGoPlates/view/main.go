@@ -22,16 +22,59 @@ func style(l V) {
 		l.Do("SetTextColor", 0.47, 0.91, 0.84)
 	}
 }
+
+// Team and class indicators only use public values. The percentage is
+// passed directly to the font string even when its numeric value is hidden.
+func decorate(unit V) {
+	l := units.Get(unit)
+	if !l.Has() {
+		return
+	}
+	db := suite.Get("db").Invoke(Name)
+	safe := suite.Get("safe")
+	style(l)
+	if db.Get("class").Has() && World.Get("UnitIsPlayer").Has() && World.Get("RAID_CLASS_COLORS").Has() {
+		player := Call("UnitIsPlayer", unit)
+		if safe.Invoke(player).Has() && player.Has() {
+			class := Nth(2, Call("UnitClass", unit))
+			if safe.Invoke(class).Has() && class.Has() {
+				color := World.Get("RAID_CLASS_COLORS").Get(class)
+				if color.Has() {
+					l.Do("SetTextColor", color.Get("r"), color.Get("g"), color.Get("b"))
+				}
+			}
+		}
+	}
+	if db.Get("target").Has() && World.Get("UnitIsUnit").Has() {
+		match := Call("UnitIsUnit", unit, "target")
+		if safe.Invoke(match).Has() && match.Has() {
+			l.Do("SetTextColor", 1, 0.82, 0.23)
+			l.Do("SetFormattedText", ">  %.0f%%  <", Call("UnitHealthPercent", unit, true, World.Get("CurveConstants").Get("ScaleTo100")))
+			highlighted.Set(unit, true)
+			return
+		}
+	}
+	highlighted.Set(unit, nil)
+	update(unit)
+}
+
+var highlighted = Table()
+
 func update(unit V) {
 	label := units.Get(unit)
 	if label.Has() {
-		label.Do("SetFormattedText", "%.0f%%", Call("UnitHealthPercent", unit, true, World.Get("CurveConstants").Get("ScaleTo100")))
+		pattern := "%.0f%%"
+		if highlighted.Get(unit).Has() {
+			pattern = ">  %.0f%%  <"
+		}
+		label.Do("SetFormattedText", pattern, Call("UnitHealthPercent", unit, true, World.Get("CurveConstants").Get("ScaleTo100")))
 	}
 }
 func detach(unit V) {
 	if units.Get(unit).Has() {
 		units.Get(unit).Do("Hide")
 		units.Set(unit, nil)
+		highlighted.Set(unit, nil)
 	}
 }
 func attach(unit V) {
@@ -60,12 +103,19 @@ func attach(unit V) {
 	if font.Has() {
 		l.Do("SetFont", font, size, "OUTLINE")
 	}
-	style(l)
 	units.Set(unit, labels.Get(plate))
-	update(unit)
+	decorate(unit)
 	labels.Get(plate).Do("Show")
 }
 func event(self V, kind string, unit V) {
+	if kind == "PLAYER_TARGET_CHANGED" {
+		i := 1
+		for i <= 60 {
+			decorate(Wrap(Cat("nameplate", i)))
+			i++
+		}
+		return
+	}
 	if !suite.Get("safe").Invoke(unit).Has() {
 		return
 	}
@@ -92,6 +142,9 @@ func configure(enabled bool) {
 			events.Do("RegisterEvent", "NAME_PLATE_UNIT_REMOVED")
 			events.Do("RegisterEvent", "UNIT_HEALTH")
 			events.Do("RegisterEvent", "UNIT_MAXHEALTH")
+			if suite.Get("db").Invoke(Name).Get("target").Has() {
+				events.Do("RegisterEvent", "PLAYER_TARGET_CHANGED")
+			}
 		}
 		i := 1
 		for i <= 60 {
@@ -126,6 +179,16 @@ func render(b V, mode string) {
 		}
 		b.Get("row").Invoke(L("scale"), size, "size")
 		b.Get("row").Invoke(L("place"), place, "below")
+		focus := L("off")
+		tint := L("off")
+		if db.Get("target").Has() {
+			focus = L("on")
+		}
+		if db.Get("class").Has() {
+			tint = L("on")
+		}
+		b.Get("row").Invoke(L("target"), focus, "target")
+		b.Get("row").Invoke(L("classTint"), tint, "class")
 	}
 	if World.Get("C_NamePlate").Has() {
 		plates := Call("C_NamePlate.GetNamePlates")
@@ -144,7 +207,7 @@ func main() {
 		for i <= 60 {
 			label := units.Get(Cat("nameplate", i))
 			if label.Has() {
-				style(label)
+				decorate(Wrap(Cat("nameplate", i)))
 			}
 			i++
 		}
@@ -164,8 +227,8 @@ func main() {
 				size = 11
 			}
 			db.Set("size", size)
-		} else if key == "below" {
-			db.Set("below", !db.Get("below").Has())
+		} else if key == "below" || key == "target" || key == "class" {
+			db.Set(key, !db.Get(key).Has())
 		}
 		if db.Get("enabled").Has() {
 			configure(true)

@@ -2,14 +2,15 @@
   "title": "NSGo Market",
   "category": "Daily",
   "command": "nsah",
-  "version": "0.2.0",
-  "description": "Check owned auctions, per-item prices, bids and expiry",
+  "version": "0.12.0",
+  "description": "Search auctions, track prices and plan shopping from the current offers.",
   "icon": "INV_Misc_Coin_01",
   "modes": [
     "owned",
     "unit",
     "bids",
-    "expires"
+    "expires",
+    "browse"
   ],
   "deferred": true
 }

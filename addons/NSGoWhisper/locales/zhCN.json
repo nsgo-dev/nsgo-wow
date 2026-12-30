@@ -9,7 +9,7 @@
   "listTitle": "密语收件箱",
   "description": "手动开启，仅在本次登录保留 30 条密语。点击查看，关闭记录即清除。",
   "category": "界面",
-  "senders": "按联系人",
+  "senders": "按人回复",
   "option1": "全部内容",
   "option2": "搜索联系人",
   "option3": "搜索内容",

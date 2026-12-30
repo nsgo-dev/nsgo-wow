@@ -25,6 +25,16 @@ func render(b V, mode string) {
 		return
 	}
 	id := Call("C_Map.GetBestMapForUnit", "player")
+	if mode == "regions" {
+		if !b.Get("worldMap").Has() {
+			regions(b, id)
+			return
+		}
+		id = b.Get("worldMap")
+		entry := Table()
+		entry.Set("back", true)
+		b.Get("row").Invoke(L("back"), suite.Get("mapName").Invoke(id), entry)
+	}
 	if !id.Has() {
 		return
 	}
@@ -45,7 +55,7 @@ func render(b V, mode string) {
 		api := World.Get("C_QuestLog")
 		if q.Has() && (!api.Has() || !api.Get("IsWorldQuest").Has() || Call("C_QuestLog.IsWorldQuest", q).Has()) {
 			remaining := Call("C_TaskQuest.GetQuestTimeLeftMinutes", q)
-			if mode == "zone" || (mode == "soon" && remaining.Has() && Number(remaining) <= 60) || (mode == "watched" && ids.Get(q).Has()) {
+			if mode == "regions" || mode == "zone" || (mode == "soon" && remaining.Has() && Number(remaining) <= 60) || (mode == "watched" && ids.Get(q).Has()) {
 				name := Call("C_TaskQuest.GetQuestInfoByQuestID", q)
 				if !name.Has() {
 					name = Wrap(Cat("#", q))
@@ -85,10 +95,18 @@ func render(b V, mode string) {
 	for rows.Get(i).Has() {
 		row := rows.Get(i)
 		b.Get("row").Invoke(row.Get("name"), row.Get("value"), row)
+		b.Get("pin").Invoke(row.Get("map"), row.Get("x"), row.Get("y"), row.Get("name"))
 		i++
 	}
 }
-func pick(dest V, mode string) {
+func pick(dest V, mode string, b V) {
+	if dest.Get("area").Has() || dest.Get("back").Has() {
+		b.Set("worldMap", dest.Get("area"))
+		b.Set("page", 0)
+		b.Set("query", "")
+		b.Get("edit").Do("SetText", "")
+		return
+	}
 	q := dest.Get("watch")
 	if q.Has() {
 		api := World.Get("C_QuestLog")
@@ -107,4 +125,40 @@ func main() {
 	Private.Set("Filter", true)
 	Private.Set("Render", render)
 	Private.Set("Pick", pick)
+	Private.Set("Release", resetArea)
+	Private.Set("Switch", resetArea)
+}
+
+func resetArea(b V) { b.Set("worldMap", nil) }
+func regions(b, current V) {
+	list := suite.Get("fields").Invoke("2395,2437,2413,2405,2444,2512,2613,2248,2214,2215,2255,2346,2371,2022,2023,2024,2025", ",")
+	if current.Has() {
+		Call("table.insert", list, 1, current)
+	}
+	seen := Table()
+	i := 1
+	for list.Get(i).Has() {
+		id := Number(list.Get(i))
+		if !seen.Get(id).Has() {
+			seen.Set(id, true)
+			name := suite.Get("mapName").Invoke(id)
+			if suite.Get("matches").Invoke(name, b.Get("query")).Has() {
+				tasks := Call("C_TaskQuest.GetQuestsOnMap", id)
+				j := 1
+				count := 0
+				for tasks.Has() && tasks.Get(j).Has() {
+					q := tasks.Get(j).Get("questID")
+					api := World.Get("C_QuestLog")
+					if q.Has() && (!api.Has() || !api.Get("IsWorldQuest").Has() || Call("C_QuestLog.IsWorldQuest", q).Has()) {
+						count++
+					}
+					j++
+				}
+				entry := Table()
+				entry.Set("area", id)
+				b.Get("row").Invoke(name, Format(L("available"), count), entry)
+			}
+		}
+		i++
+	}
 }

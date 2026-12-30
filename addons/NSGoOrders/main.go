@@ -4,6 +4,13 @@ import "github.com/nsgo-dev/nsgo-wow/packages/api"
 
 func main() {
 	api.Panel()
+	api.RefreshOn("TRACKED_RECIPE_UPDATE")
+	api.RefreshOn("BAG_UPDATE_DELAYED")
+	api.RefreshOn("CRAFTINGORDERS_CLAIMED_ORDER_ADDED")
+	api.RefreshOn("CRAFTINGORDERS_CLAIMED_ORDER_UPDATED")
+	api.RefreshOn("CRAFTINGORDERS_CLAIMED_ORDER_REMOVED")
+	api.RefreshOn("CRAFTINGORDERS_UPDATE_PERSONAL_ORDER_COUNTS")
+	api.RefreshOn("CRAFTINGORDERS_UPDATE_REWARDS")
 	api.RefreshOn("CRAFTINGORDERS_UPDATE_ORDER_COUNT")
 	api.RefreshOn("CRAFTINGORDERS_SHOW_CRAFTER")
 }

@@ -12,5 +12,7 @@
   "player": "自身标记",
   "missing": "未选择单位",
   "marked": "当前标记",
-  "permission": "需要团长或助理权限"
+  "permission": "需要团长或助理权限",
+  "requested": "上次点击",
+  "hidden": "状态受限"
 }

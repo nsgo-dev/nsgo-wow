@@ -5,5 +5,7 @@
   "listTitle": "背包空間",
   "warning": "NSGo Bags  背包空位少於 %d 格",
   "threshold": "NSGo Bags  剩餘空格提醒臨界值 %d（0 關閉）",
-  "bag": "背包 %d   空閒 %d / %d"
+  "bag": "背包 %d   空閒 %d / %d",
+  "muted": "NSGo Bags  提醒已關閉",
+  "compact": "空格 %d/%d  ·  材料 %d"
 }

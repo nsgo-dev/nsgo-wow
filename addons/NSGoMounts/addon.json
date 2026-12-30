@@ -2,8 +2,8 @@
   "title": "NSGo Mounts",
   "category": "Daily",
   "command": "nsmounts",
-  "version": "0.1.0",
-  "description": "Search the journal. Click for sources or manage a character shortlist.",
+  "version": "0.12.0",
+  "description": "Preview mounts, inspect sources, manage a wish list or summon an available mount.",
   "icon": "Ability_Mount_RidingHorse",
   "modes": [
     "owned",
